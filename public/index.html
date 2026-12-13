@@ -4272,7 +4272,11 @@
           body: JSON.stringify({ url: canvasAuto.url }),
           signal: controller ? controller.signal : undefined
         }).then(function (res) {
-          if (!res.ok) throw new Error("helper said no");
+          if (!res.ok) {
+            return res.text().then(function (t) {
+              throw new Error("helper " + res.status + (t ? ": " + t.slice(0, 120) : ""));
+            });
+          }
           return res.text();
         }).then(function (text) {
           if (timer) clearTimeout(timer);
@@ -4285,9 +4289,10 @@
           renderAll(); // also saves the new last-checked time to the account
           renderCanvasAuto();
           if (added) showCanvasToast("🐝 Canvas updated: " + added + " new event" + (added === 1 ? "" : "s"));
-        }).catch(function () {
+        }).catch(function (err) {
           if (timer) clearTimeout(timer);
-          canvasAuto.lastStatus = "Couldn't check Canvas just now — no worries, DueBee will try again later. The file upload above always works too.";
+          var why = (err && err.message && err.message !== "Failed to fetch") ? " (" + err.message + ")" : "";
+          canvasAuto.lastStatus = "Couldn't check Canvas just now" + why + " — no worries, DueBee will try again later. The file upload above always works too.";
           canvasAutoChecking = false;
           renderAll();
           renderCanvasAuto();
