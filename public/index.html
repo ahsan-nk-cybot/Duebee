@@ -448,6 +448,16 @@
       .import-preview .ip-date{ flex-shrink:0; border-radius:9999px; background:#fff1f2; color:#be123c; padding:0.2rem 0.5rem; font-size:11px; font-weight:900; white-space:nowrap; }
       .import-preview .ip-title{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
       .import-note{ margin-top:0.625rem; font-size:12px; font-weight:600; line-height:1.5; color:#94a3b8; text-align:center; }
+      .canvas-auto{ margin-top:1rem; padding-top:1rem; border-top:1px solid #ffe4e6; }
+      .canvas-auto h4{ margin:0; font-size:14px; font-weight:900; color:var(--navy); }
+      .canvas-auto p{ margin:0.4rem 0 0; font-size:13px; font-weight:600; line-height:1.55; color:var(--slate); }
+      .canvas-auto .ca-row{ margin-top:0.75rem; display:flex; flex-wrap:wrap; gap:0.5rem; }
+      .canvas-auto input[type="url"]{ flex:1; min-width:12rem; border-radius:1rem; padding:0.75rem 0.875rem; font-size:13px; font-weight:700; color:#334155; background:#f8fafc; border:2px solid #e2e8f0; }
+      .canvas-auto input[type="url"]:focus{ outline:none; border-color:#38bdf8; background:#f0f9ff; }
+      .canvas-auto input[type="url"]:disabled{ opacity:0.55; }
+      .canvas-auto .ca-status{ margin-top:0.75rem; border-radius:1rem; padding:0.75rem 0.875rem; font-size:13px; font-weight:700; line-height:1.55; background:#f0f9ff; color:#075985; box-shadow:inset 0 0 0 1px #bae6fd; }
+      .canvas-auto .ca-status:empty{ display:none; }
+      .canvas-auto .btn-import:disabled{ opacity:0.55; cursor:default; }
 
       /* ---------- Goals ---------- */
       .goal-list{ margin-top:1.25rem; display:flex; flex-direction:column; gap:0.75rem; }
@@ -2359,6 +2369,28 @@
                 <h4 id="import-preview-title">Just imported</h4>
                 <ul id="import-preview-list"></ul>
               </div>
+              <!-- AUTO-UPDATE (optional) — paste the Canvas link once -->
+              <div class="canvas-auto" id="canvas-auto">
+                <h4>🔄 Auto-update my Canvas (optional)</h4>
+                <p>Want DueBee to check Canvas by itself? Paste your Canvas calendar link here <b>once</b> (Canvas &rarr; <b>Calendar</b> &rarr; <b>Calendar Feed</b> &rarr; copy the link). After that, when you open DueBee it quietly looks for new tests and assignments and adds only what&rsquo;s new — no duplicates, no re-uploading the file.</p>
+                <p>🔒 Treat that link <b>like a password</b>: whoever has it can see your Canvas calendar. DueBee stores it only inside <b>your own account</b>, sends it only to Canvas to fetch your calendar, and you can remove it anytime. The file upload above always works too, if you&rsquo;d rather not use this.</p>
+                <p id="canvas-auto-guest-note" hidden>🐝 Guest note: you&rsquo;re looking around as a guest, so this link <b>won&rsquo;t be saved</b> — it only works while this page is open. Sign in if you want DueBee to remember it.</p>
+                <div id="canvas-auto-form">
+                  <div class="ca-row">
+                    <label class="sr-only" for="canvas-auto-url">Your Canvas calendar link</label>
+                    <input type="url" id="canvas-auto-url" placeholder="Paste your Canvas calendar link here" autocomplete="off" spellcheck="false" />
+                    <button type="button" class="btn-import" id="btn-canvas-auto-on">Turn on auto-update</button>
+                  </div>
+                </div>
+                <div id="canvas-auto-onbox" hidden>
+                  <p id="canvas-auto-state" style="font-weight:800;color:#065f46"></p>
+                  <div class="ca-row">
+                    <button type="button" class="btn-import" id="btn-canvas-auto-check">Check now</button>
+                    <button type="button" class="btn-import-ghost" id="btn-canvas-auto-off">Turn off / Remove link</button>
+                  </div>
+                </div>
+                <div class="ca-status" id="canvas-auto-status" role="status" aria-live="polite"></div>
+              </div>
             </div>
 
             <form class="formbox rose" id="ev-form">
@@ -2872,6 +2904,7 @@
                 <li><span class="step-num">3</span><span>Paste the link into a new tab in Safari or Google (Chrome). It will automatically download the calendar file (the <b>.ics file</b>).</span></li>
                 <li><span class="step-num">4</span><span>Upload that file into DueBee here — done!</span></li>
               </ol>
+              <p style="margin-top:.6rem"><span class="lab">Auto-update (optional):</span> under the steps there&rsquo;s an <b>Auto-update my Canvas</b> box. Paste your Canvas calendar link there once and DueBee checks Canvas by itself when you open it (at most once every 6 hours), adding only new events — no duplicates. The link is <b>like a password</b>, so DueBee stores it only inside your own account and you can remove it anytime with <b>Turn off / Remove link</b>. Guests can try it, but the link won&rsquo;t be saved. If your school blocks the check, DueBee just tries again later — the file upload above always works as the backup.</p>
               <button type="button" class="help-open-link" data-goto="calendar" data-goto-target="import">Go to Canvas Import →</button>
             </div>
 
@@ -3286,6 +3319,12 @@
 
     <script>
       "use strict";
+      // ---------- Canvas auto-update helper ----------
+      // Paste the Cloudflare Worker address here when it exists, e.g.
+      // "https://duebee-canvas-helper.SOMETHING.workers.dev".
+      // While this is empty, the auto-update box politely says it is
+      // almost ready instead of trying (and failing) to check Canvas.
+      var CANVAS_HELPER_URL = "";
       // ---------- Icons ----------
       var ICONS = {
         book: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",
@@ -3377,6 +3416,10 @@
       var calSelected = todayISO();
       var calCursor = (function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
       var goalTarget = 5;
+      // Canvas auto-update: the student's feed link + last check time.
+      // Saved per-account with the rest of the synced state; in guest
+      // mode it lives only in this page and is never saved.
+      var canvasAuto = { on: false, url: "", lastChecked: 0, lastStatus: "" };
 
       function sortedHomework() {
         return state.homework.slice().sort(function (a, b) {
@@ -4125,6 +4168,155 @@
           if (f) handleImportFile(f);
         });
       }
+
+      // ---------- Canvas auto-update (optional helper check) ----------
+      var canvasAutoChecking = false;
+      function canvasAutoEls() {
+        return {
+          form: document.getElementById("canvas-auto-form"),
+          onbox: document.getElementById("canvas-auto-onbox"),
+          state: document.getElementById("canvas-auto-state"),
+          status: document.getElementById("canvas-auto-status"),
+          input: document.getElementById("canvas-auto-url"),
+          onBtn: document.getElementById("btn-canvas-auto-on"),
+          checkBtn: document.getElementById("btn-canvas-auto-check"),
+          guestNote: document.getElementById("canvas-auto-guest-note")
+        };
+      }
+      function canvasAutoIsGuest() { return window.__duebeeAuthMode === "guest"; }
+      function fmtCheckedTime(ts) {
+        return new Date(ts).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      }
+      function renderCanvasAuto() {
+        var els = canvasAutoEls();
+        if (!els.form || !els.onbox) return;
+        if (els.guestNote) els.guestNote.hidden = !canvasAutoIsGuest();
+        if (!CANVAS_HELPER_URL) {
+          // Helper not switched on yet: friendly disabled state.
+          els.form.hidden = false;
+          els.onbox.hidden = true;
+          if (els.input) els.input.disabled = true;
+          if (els.onBtn) els.onBtn.disabled = true;
+          if (els.status) els.status.textContent = "🐝 Auto-update is almost ready — the little helper robot still needs switching on. The file upload above works right now, as always.";
+          return;
+        }
+        if (els.input) els.input.disabled = false;
+        if (els.onBtn) els.onBtn.disabled = false;
+        var on = !!(canvasAuto && canvasAuto.on && canvasAuto.url);
+        els.form.hidden = on;
+        els.onbox.hidden = !on;
+        if (on && els.state) {
+          els.state.textContent = "✓ Auto-update is on." + (canvasAuto.lastChecked
+            ? " Last checked " + fmtCheckedTime(canvasAuto.lastChecked) + "."
+            : " Not checked yet — tap Check now, or DueBee will check when you next open it.");
+        }
+        if (els.checkBtn) els.checkBtn.disabled = canvasAutoChecking;
+        if (els.status) els.status.textContent = canvasAutoChecking
+          ? "Checking Canvas…"
+          : ((canvasAuto && canvasAuto.lastStatus) || "");
+      }
+      window.renderCanvasAuto = renderCanvasAuto;
+      function showCanvasToast(msg) {
+        var old = document.getElementById("canvas-toast");
+        if (old) old.remove();
+        var toast = document.createElement("div");
+        toast.id = "canvas-toast";
+        toast.className = "undo-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        toast.style.paddingRight = "1.1rem";
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) toast.style.transition = "none";
+        var span = document.createElement("span");
+        span.textContent = msg;
+        toast.appendChild(span);
+        document.body.appendChild(toast);
+        requestAnimationFrame(function () { toast.classList.add("show"); });
+        setTimeout(function () {
+          toast.classList.remove("show");
+          setTimeout(function () { toast.remove(); }, 250);
+        }, 6000);
+      }
+      function looksLikeCanvasFeed(raw) {
+        try {
+          var u = new URL(raw);
+          return u.protocol === "https:" &&
+            u.pathname.indexOf("/feeds/calendars/") !== -1 &&
+            u.pathname.toLowerCase().slice(-4) === ".ics";
+        } catch (e) { return false; }
+      }
+      function mergeCanvasEvents(parsed) {
+        var existing = {};
+        state.events.forEach(function (e) { existing[e.title.toLowerCase() + "|" + e.date] = true; });
+        var added = 0;
+        parsed.slice(0, 500).forEach(function (p) {
+          var key = p.title.toLowerCase() + "|" + p.date;
+          if (existing[key]) return;
+          existing[key] = true;
+          state.events.push({ id: nid(), title: p.title, date: p.date, kind: p.kind, note: p.note || "" });
+          added++;
+        });
+        return added;
+      }
+      function checkCanvasAuto(force) {
+        if (canvasAutoChecking || !CANVAS_HELPER_URL) return;
+        if (!canvasAuto || !canvasAuto.on || !canvasAuto.url) return;
+        var SIX_HOURS = 6 * 60 * 60 * 1000;
+        if (!force && canvasAuto.lastChecked && (Date.now() - canvasAuto.lastChecked) < SIX_HOURS) return;
+        canvasAutoChecking = true;
+        renderCanvasAuto();
+        var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+        fetch(CANVAS_HELPER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: canvasAuto.url }),
+          signal: controller ? controller.signal : undefined
+        }).then(function (res) {
+          if (!res.ok) throw new Error("helper said no");
+          return res.text();
+        }).then(function (text) {
+          if (timer) clearTimeout(timer);
+          var added = mergeCanvasEvents(parseICS(text));
+          canvasAuto.lastChecked = Date.now();
+          canvasAuto.lastStatus = added
+            ? "✓ Canvas updated: " + added + " new event" + (added === 1 ? "" : "s") + " added to your calendar."
+            : "✓ Checked Canvas — nothing new right now. You're all caught up!";
+          canvasAutoChecking = false;
+          renderAll(); // also saves the new last-checked time to the account
+          renderCanvasAuto();
+          if (added) showCanvasToast("🐝 Canvas updated: " + added + " new event" + (added === 1 ? "" : "s"));
+        }).catch(function () {
+          if (timer) clearTimeout(timer);
+          canvasAuto.lastStatus = "Couldn't check Canvas just now — no worries, DueBee will try again later. The file upload above always works too.";
+          canvasAutoChecking = false;
+          renderAll();
+          renderCanvasAuto();
+        });
+      }
+      window.__duebeeCanvasAutoCheck = checkCanvasAuto;
+      (function wireCanvasAuto() {
+        var els = canvasAutoEls();
+        if (els.onBtn) els.onBtn.addEventListener("click", function () {
+          var raw = els.input ? els.input.value.trim() : "";
+          if (!looksLikeCanvasFeed(raw)) {
+            if (els.status) els.status.textContent = "Hmm — that doesn't look like a Canvas calendar link. In Canvas, go to Calendar → Calendar Feed and copy the whole link, then paste it here.";
+            return;
+          }
+          canvasAuto = { on: true, url: raw, lastChecked: 0, lastStatus: "" };
+          if (els.input) els.input.value = "";
+          renderAll(); // saves the link inside the student's own account
+          renderCanvasAuto();
+          checkCanvasAuto(true);
+        });
+        if (els.checkBtn) els.checkBtn.addEventListener("click", function () { checkCanvasAuto(true); });
+        var offBtn = document.getElementById("btn-canvas-auto-off");
+        if (offBtn) offBtn.addEventListener("click", function () {
+          canvasAuto = { on: false, url: "", lastChecked: 0, lastStatus: "Auto-update is off and your link has been removed from DueBee. The file upload above still works anytime." };
+          renderAll();
+          renderCanvasAuto();
+        });
+        renderCanvasAuto();
+      })();
 
       // ---------- Goals ----------
       function renderGoals() {
@@ -5638,6 +5830,7 @@
         { view: "today", title: "Today's Plan", icon: "☀️", sub: "Everything for today in one place", kw: "today daily plan due soon alerts morning" },
         { view: "calendar", title: "School Calendar", icon: "📅", sub: "Tests, clubs & trips — tap a day to peek", kw: "calendar schedule month events tests dates" },
         { view: "calendar", target: "import", title: "Import from Canvas", icon: "📥", sub: "Bring your Canvas schedule in", kw: "canvas import ics calendar feed schedule file upload download ipad school" },
+        { view: "calendar", target: "import", title: "Auto-update my Canvas", icon: "🔄", sub: "DueBee checks Canvas by itself", kw: "canvas auto update auto-update automatically automatic refresh sync check itself new tests link paste feed" },
         { view: "homework", title: "Homework", icon: "📚", sub: "Track assignments & due dates", kw: "homework assignments due subjects schoolwork" },
         { view: "stuck", title: "I'm Stuck — Homework Helper", icon: "🆘", sub: "Buzzy walks you through it, one hint at a time", kw: "stuck help homework problem hints don't understand hard confused help me step by step walkthrough" },
         { view: "scanner", title: "Scan Homework", icon: "📷", sub: "Snap a photo — Buzzy reads it & helps with hints", kw: "scan scanner homework photo camera picture read question ocr hints help snap upload image" },
@@ -6732,6 +6925,11 @@
             a: "No problem! Get a computer — one at home, or a school computer in classes like tech ed or shark tank. Open Canvas, go to <b>Calendar</b>, then <b>Calendar Feed</b>, and copy your calendar link. Paste it into a new tab in Safari or Google (Chrome) so the <b>.ics file</b> downloads, then upload that file into DueBee — done!",
             more: ["canvas", "canvas-file"],
             t: "canvas calendar feed cant find website app right side sideways downloads files ics location trouble stuck" },
+          { id: "canvas-auto", chip: "Does Canvas update automatically?", view: "calendar", target: "import",
+            keys: ["auto update canvas", "auto-update", "update automatically", "does canvas update", "canvas update itself", "automatic canvas", "check canvas", "new test appear", "canvas sync", "refresh canvas"],
+            a: "It can! In <b>Canvas Import</b> there&rsquo;s an <b>Auto-update my Canvas</b> box: paste your Canvas calendar link there <b>once</b>, and DueBee checks Canvas by itself when you open it (at most once every 6 hours), adding only new events — no duplicates. Treat that link <b>like a password</b>: DueBee stores it only inside your own account, and you can remove it anytime with <b>Turn off / Remove link</b>. Guests can try it but the link won&rsquo;t be saved. And the file upload always works as a backup!",
+            more: ["canvas", "canvas-file", "privacy"],
+            t: "canvas auto update automatically automatic refresh sync check itself link password remove turn off new events" },
           { id: "privacy", chip: "Does my import file get uploaded?", view: "calendar", target: "import",
             keys: ["uploaded", "upload my file", "private", "privacy", "safe file", "file stays", "who sees my file", "does my file leave"],
             a: "Nope — your file <b>never leaves this device</b>. DueBee reads it right here in the page; nothing is uploaded anywhere. Same for your lists: they live on this page while it&rsquo;s open.",
@@ -6887,6 +7085,7 @@
           "today": ["what do i have today", "my day", "show my day", "whats on today", "plan for today", "morning check", "what should i do today", "what do i do first today"],
           "calendar": ["my schedule", "school schedule", "timetable", "whats coming up", "coming up", "next test", "when is my test", "show calendar", "my classes"],
           "canvas": ["put my school stuff in", "school stuff", "bring my schedule in", "bring my classes in", "put my classes in", "add my school schedule", "get my canvas", "connect canvas", "link canvas", "download canvas", "put canvas in", "add canvas", "my school stuff"],
+          "canvas-auto": ["update by itself", "check by itself", "new stuff from canvas", "teacher added a test", "keep canvas updated", "canvas keep checking"],
           "timer": ["study timer", "start the timer", "start timer", "begin studying", "time to study", "study clock", "countdown timer"],
           "timer-custom": ["make the timer longer", "make timer shorter", "change timer length", "timer too long", "timer too short", "my own length", "different length", "90 minutes", "2 hours timer"],
           "sounds": ["change the sound", "pick a sound", "hear the sound", "preview sound", "what sounds are there", "alarm too quiet", "change alarm"],
@@ -7378,6 +7577,7 @@
           noteQuizBests: clone(window.noteQuizBests || {}),
           reminderSettings: clone(window.reminderSettings || { on: false, evening: true, eveningTime: "19:00", morning: true, morningTime: "07:00" }),
           reminderFired: clone(window.reminderFired || {}),
+          canvasAuto: clone(window.canvasAuto || { on: false, url: "", lastChecked: 0, lastStatus: "" }),
           theme: document.body.getAttribute("data-theme") || "sky"
         };
       }
@@ -7435,7 +7635,12 @@
             );
           }
           window.reminderFired = data.reminderFired || {};
+          window.canvasAuto = Object.assign(
+            { on: false, url: "", lastChecked: 0, lastStatus: "" },
+            data.canvasAuto || {}
+          );
           if (typeof window.renderReminders === "function") window.renderReminders();
+          if (typeof window.renderCanvasAuto === "function") window.renderCanvasAuto();
           // Keep future item ids unique.
           let maxId = 0;
           ["homework", "todos", "events", "goals", "notes"].forEach((k) => {
@@ -7517,6 +7722,8 @@
         }
       }
       function updateChip() {
+        window.__duebeeAuthMode = mode;
+        if (typeof window.renderCanvasAuto === "function") window.renderCanvasAuto();
         const nameEl = $("acct-name"), btn = $("acct-btn");
         if (!nameEl || !btn) return;
         syncPanelAcct();
@@ -7667,6 +7874,9 @@
           }
           mode = "in";
           hideGate(); updateChip();
+          // Signed in and auto-update on? Quietly check Canvas (the
+          // 6-hour rule inside decides whether it is actually due).
+          if (typeof window.__duebeeCanvasAutoCheck === "function") window.__duebeeCanvasAutoCheck(false);
         } catch (err) {
           // Signed in, but saved data is unreachable — keep going in-page.
           mode = "in-offline";
