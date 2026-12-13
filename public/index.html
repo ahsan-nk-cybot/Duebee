@@ -2487,7 +2487,7 @@
 #garden .sec-head .left{flex:1;min-width:0}
 #garden .sec-head h2{white-space:nowrap}
 #garden .badge{flex:0 0 auto}
-.garden-scene{height:min(66vh,40rem);min-height:340px;border-radius:28px}
+.garden-scene{height:auto;aspect-ratio:4/3;max-width:1080px;margin-inline:auto;border-radius:28px;background:linear-gradient(180deg,#BFE6FB,#FFF3D2)}
 .garden-scene svg.garden-backdrop{width:100%;height:100%}
 .garden-weather-pill{position:absolute;bottom:.7rem;left:.7rem;z-index:5;display:inline-flex;align-items:center;gap:.4rem;max-width:calc(100% - 1.4rem);background:rgba(255,251,235,.94);color:#5C430F;font-weight:900;font-size:13px;padding:.45rem .8rem;border-radius:999px;border:1.5px solid #EFDBA0}
 .garden-weather-pill .pic-icon{width:17px;height:17px;flex:0 0 auto}
@@ -2575,7 +2575,7 @@
 @media (max-width:560px){
   #garden .sec-head{flex-wrap:wrap}
   #garden .badge{display:none}
-  .garden-scene{height:min(48vh,24rem);min-height:320px;border-radius:22px}
+  .garden-scene{height:auto;aspect-ratio:4/3;min-height:0;border-radius:22px}
   .garden-plants{grid-template-columns:repeat(2,1fr)}
   .garden-shop{grid-template-columns:repeat(2,1fr)}
   .garden-wildlife{grid-template-columns:repeat(2,1fr)}
@@ -2597,12 +2597,31 @@
 .garden-confetti{position:absolute;z-index:7;width:10px;height:16px;border-radius:3px;pointer-events:none;animation:gardenConfetti 2.6s ease-in forwards}
 @keyframes gwPetal{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(70px,36px) rotate(70deg)}100%{transform:translate(150px,84px) rotate(150deg)}}
 @keyframes gardenConfetti{0%{transform:translateY(-30px) rotate(0deg);opacity:0}12%{opacity:1}100%{transform:translateY(320px) rotate(560deg);opacity:0}}
-@media (max-width:560px){.garden-time-pill{font-size:12px;bottom:3.2rem}}
+@media (max-width:560px){.garden-time-pill{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.gw-petal,.gw-firefly,.garden-confetti,.garden-zzz{animation:none!important}.garden-confetti{display:none}}
 .garden-bee{width:64px;height:64px}
 .garden-species-card .sp-bee{width:66px;height:66px}
 .garden-job-card .sp-bee{width:62px;height:62px}
 @media (max-width:560px){.garden-bee{width:44px;height:44px}}
+/* Garden v3 art pass: whole scene visible, cute bees, crisp painterly SVG */
+.garden-scene svg.garden-backdrop{width:100%;height:100%;display:block;shape-rendering:geometricPrecision}
+.garden-bee{width:56px;height:56px;filter:drop-shadow(0 3px 4px rgba(56,38,10,.22))}
+.garden-queen{right:15%;top:29%}
+.garden-queen-tag{right:calc(15% - 10px);top:calc(29% + 72px)}
+.garden-sleeping-bee{width:42px;height:42px}
+@keyframes gardenFlyA{0%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(30px,-16px) rotate(3deg)}100%{transform:translate(52px,2px) rotate(-2deg)}}
+@keyframes gardenFlyB{0%{transform:translate(0,0) rotate(3deg)}50%{transform:translate(-32px,-12px) rotate(-3deg)}100%{transform:translate(-54px,6px) rotate(2deg)}}
+@keyframes gardenFlyC{0%{transform:translate(0,0)}33%{transform:translate(20px,-20px)}66%{transform:translate(42px,-4px)}100%{transform:translate(22px,10px)}}
+@media (max-width:560px){
+  .garden-bee{width:38px;height:38px}
+  .garden-sleeping-bee{width:34px;height:34px}
+  .garden-season-pill{font-size:11px;padding:.3rem .6rem;top:.45rem;left:.45rem}
+  .garden-nectar-pill{font-size:11.5px;padding:.3rem .6rem;top:.45rem;right:.45rem}
+  .garden-wallet-pill{font-size:11px;padding:.3rem .6rem;top:2.35rem;right:.45rem}
+  .garden-weather-pill{font-size:11px;padding:.32rem .6rem;bottom:.45rem;left:.45rem}
+  .garden-time-pill{font-size:11px;padding:.32rem .6rem;bottom:.45rem;right:.45rem}
+  .garden-queen{right:13%;top:27%}
+}
 
 @media (max-width:560px){
   .garden-stats{grid-template-columns:repeat(2,1fr)}
@@ -6896,57 +6915,67 @@
           rareJoined: rareJoined ? rareJoined.species : null, joinedBee: joinedBee ? joinedBee.species : null,
           questDone: questDone, treeLeveledTo: treeLeveledTo, visitor: visitor ? visitor.type : null, notes: notes };
       }
-      // Detailed friendly bee: fuzzy layered body, shaded stripes,
-      // translucent veined wings, big eyes with highlights, a smile
-      // and rosy cheeks. `accessory` may be "skin:starry|rainbow|golden".
-      function gardenBeeSvg(sp, accessory) {
+      // Cute front-facing bee, Buzzy-style: round chubby body, big
+      // soft eyes with highlights, tiny smile, rosy cheeks, small
+      // translucent wings. No spikes, no stinger, nothing creepy.
+      // `accessory` may be "skin:starry|rainbow|golden"; mood "sleep"
+      // closes the eyes. Unique gradient/clip ids per bee.
+      var gardenBeeUid = 0;
+      function gardenBeeSvg(sp, accessory, mood) {
+        var uid = "gb" + (++gardenBeeUid);
         var acc = "";
-        if (sp.id === "scholar") acc = '<path d="M24 4l16 6-16 6-16-6z" fill="#38260A"/><path d="M38 12v8" stroke="#F5B81E" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="22" r="3" fill="#F5B81E"/>';
-        else if (sp.id === "worker" || sp.id === "builder") acc = '<path d="M12 15a13 11 0 0 1 24 0z" fill="' + (sp.id === "builder" ? "#5BA8D9" : "#E8912D") + '"/><rect x="9" y="14" width="30" height="4.5" rx="2.2" fill="' + (sp.id === "builder" ? "#3E7FB8" : "#C96A12") + '"/>';
-        else if (sp.id === "scout") acc = '<path d="M10 38q14 8 28 0l-3 8q-11 5-22 0z" fill="#E86A5E"/><path d="M34 44l6 10-8 2-4-9z" fill="#D9534A"/>';
-        else if (sp.id === "sprinter") acc = '<path d="M27 2L15 20h8l-3 12L34 14h-8z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.6" stroke-linejoin="round"/>';
-        else if (sp.id === "rose") acc = '<g fill="#E86A8A"><circle cx="24" cy="7" r="7"/><circle cx="15" cy="12" r="5.4" fill="#F2A0B5"/><circle cx="33" cy="12" r="5.4" fill="#F2A0B5"/></g><path d="M20 6a5 5 0 1 1 8 3" fill="none" stroke="#C94F73" stroke-width="2.2" stroke-linecap="round"/>';
-        else if (sp.id === "coin") acc = '<circle cx="24" cy="8" r="9" fill="#FFD968" stroke="#C99612" stroke-width="2.6"/><text x="24" y="13" text-anchor="middle" font-size="12" font-weight="900" fill="#8A6A2F">$</text>';
-        else if (sp.id === "wildflower") acc = '<g fill="#9B8BD4"><circle cx="24" cy="4" r="4.6"/><circle cx="16" cy="8" r="4.6"/><circle cx="32" cy="8" r="4.6"/><circle cx="18" cy="15" r="4.2"/><circle cx="30" cy="15" r="4.2"/></g><circle cx="24" cy="10" r="3.6" fill="#FFD968"/>';
-        else if (sp.id === "frost") acc = '<g stroke="#5BA8D9" stroke-width="2.6" stroke-linecap="round"><path d="M24 2v12M18 5l12 6M30 5l-12 6"/></g>';
-        else if (sp.id === "blossom") acc = '<g fill="#F2A0B5"><circle cx="24" cy="5" r="4.4"/><circle cx="17" cy="10" r="4.4"/><circle cx="31" cy="10" r="4.4"/></g><circle cx="24" cy="9" r="3.2" fill="#FFD968"/>';
-        else if (sp.id === "sunflower") acc = '<g fill="#F5B81E"><circle cx="24" cy="3.5" r="3.6"/><circle cx="15" cy="7" r="3.6"/><circle cx="33" cy="7" r="3.6"/><circle cx="12" cy="14" r="3.6"/><circle cx="36" cy="14" r="3.6"/></g><circle cx="24" cy="10" r="4.6" fill="#7A4A12"/>';
-        else if (sp.id === "maple") acc = '<path d="M24 1l3 7 7-3-4 7 7 2-8 4 3 7-8-4-8 4 3-7-8-4 7-2-4-7 7 3z" fill="#E86A2E" transform="scale(.72) translate(9 -2)"/>';
-        else if (sp.id === "queen") acc = '<path d="M13 13l3-9 6 6 5-8 5 8 6-6 3 9z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27" cy="6" r="2.6" fill="#9B8BD4"/><circle cx="18" cy="10" r="2" fill="#E86A5E"/><circle cx="36" cy="10" r="2" fill="#5BA8D9"/>';
+        if (sp.id === "scholar") acc = '<g transform="rotate(-8 32 13)"><path d="M32 6l17 6.5L32 19 15 12.5z" fill="#4A3421"/><path d="M32 19v-6.5" stroke="#38260A" stroke-width="2"/><path d="M47 14v9" stroke="#F5B81E" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="25" r="3.2" fill="#F5B81E"/></g>';
+        else if (sp.id === "worker" || sp.id === "builder") acc = '<path d="M17 20a15 12 0 0 1 30 0z" fill="' + (sp.id === "builder" ? "#6FB3E0" : "#F2A93B") + '"/><path d="M21 15a13 10 0 0 1 9-5" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"/><rect x="14" y="19" width="36" height="5" rx="2.5" fill="' + (sp.id === "builder" ? "#3E7FB8" : "#D97E26") + '"/>';
+        else if (sp.id === "scout") acc = '<path d="M16 50q16 7 32 0l-2.5 7q-13.5 5-27 0z" fill="#F0836B"/><path d="M43 55l5 8-7 2-3.5-8z" fill="#E86A5E"/>';
+        else if (sp.id === "sprinter") acc = '<path d="M46 4L36 20h7l-3 11 12-17h-7z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.8" stroke-linejoin="round"/>';
+        else if (sp.id === "rose") acc = '<g transform="translate(45 13)"><circle r="8" fill="#E86A8A"/><circle cx="-5" cy="3" r="5.6" fill="#F2A0B5"/><circle cx="5" cy="3" r="5.6" fill="#F2A0B5"/><path d="M-4-2a5 5 0 1 1 7 3" fill="none" stroke="#C94F73" stroke-width="2.2" stroke-linecap="round"/></g>';
+        else if (sp.id === "coin") acc = '<circle cx="32" cy="9" r="9" fill="#FFE066" stroke="#C99612" stroke-width="2.6"/><text x="32" y="14" text-anchor="middle" font-size="12" font-weight="900" fill="#8A6A2F">$</text>';
+        else if (sp.id === "wildflower") acc = '<g fill="#B7A6E3"><circle cx="20" cy="13" r="4.6"/><circle cx="28" cy="9" r="4.8"/><circle cx="37" cy="9" r="4.8"/><circle cx="45" cy="13" r="4.6"/></g><g fill="#FFD968"><circle cx="24" cy="11" r="2.4"/><circle cx="32" cy="9" r="2.6"/><circle cx="41" cy="11" r="2.4"/></g>';
+        else if (sp.id === "frost") acc = '<g transform="translate(45 12)" stroke="#7FB8DD" stroke-width="2.6" stroke-linecap="round"><path d="M0-8v16M-7-4l14 8M7-4l-14 8"/></g><circle cx="45" cy="12" r="2.6" fill="#FFFFFF"/>';
+        else if (sp.id === "blossom") acc = '<g transform="translate(45 13)" fill="#F6B8C8"><circle cy="-6" r="5"/><circle cx="-6" cy="1" r="5"/><circle cx="6" cy="1" r="5"/><circle cx="-3.6" cy="6" r="4.6"/><circle cx="3.6" cy="6" r="4.6"/></g><circle cx="45" cy="13" r="3.4" fill="#FFD968"/>';
+        else if (sp.id === "sunflower") acc = '<g transform="translate(45 13)" fill="#F5B81E"><circle cy="-8" r="4"/><circle cx="-7" cy="-4" r="4"/><circle cx="7" cy="-4" r="4"/><circle cx="-8" cy="4" r="4"/><circle cx="8" cy="4" r="4"/><circle cy="8" r="4"/></g><circle cx="45" cy="13" r="5.4" fill="#7A4A12"/>';
+        else if (sp.id === "maple") acc = '<path d="M45 3l2.6 6 6.4-2.4-3.4 6 6 1.8-7 3.6 2.4 6.2-7-3.4-7 3.4 2.4-6.2-7-3.6 6-1.8-3.4-6 6.4 2.4z" fill="#F2994A" stroke="#D97E26" stroke-width="1.4" stroke-linejoin="round"/>';
+        else if (sp.id === "queen") acc = '<path d="M19 17l2.6-10 6.4 6.4L32 4l3.8 9.4L42.4 7 45 17z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.8" stroke-linejoin="round"/><circle cx="32" cy="6" r="2.8" fill="#B7A6E3"/><circle cx="22" cy="10" r="2.2" fill="#F2A0B5"/><circle cx="42" cy="10" r="2.2" fill="#8FC3E0"/><rect x="19" y="16" width="26" height="4.6" rx="2.3" fill="#F5B81E"/>';
         var skin = "";
         if (accessory === "skin:starry") {
-          skin = '<g fill="#FFF3D2"><path d="M14 22l1.6 4 4 1.6-4 1.6L14 33l-1.6-3.8-4-1.6 4-1.6z"/><path d="M38 30l1.3 3.2 3.2 1.3-3.2 1.3L38 39l-1.3-3.2-3.2-1.3 3.2-1.3z"/><circle cx="30" cy="20" r="1.8"/><circle cx="20" cy="40" r="1.6"/></g>';
+          skin = '<g fill="#FFF6DE"><path d="M18 30l1.7 4.2 4.2 1.7-4.2 1.7L18 42l-1.7-4.4-4.2-1.7 4.2-1.7z"/><path d="M47 38l1.4 3.4 3.4 1.4-3.4 1.4L47 48l-1.4-3.8-3.4-1.4 3.4-1.4z"/><circle cx="40" cy="27" r="1.9"/><circle cx="25" cy="50" r="1.7"/></g>';
         } else if (accessory === "skin:rainbow") {
-          skin = '<path d="M18 19q-3 11 0 22" stroke="#E86A5E" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>' +
-            '<path d="M24 17.6q-3 12.4 0 24.8" stroke="#F2A93B" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>' +
-            '<path d="M30 18.4q-2.6 11.6 0 23.2" stroke="#5BA8D9" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>';
+          skin = '<path d="M13 45q19 8 38 0l-1 6q-18 7-36 0z" fill="#E86A5E" opacity=".8"/>' +
+            '<path d="M15 52q17 7 34 0l-1.4 5.4q-15.6 6-31.2 0z" fill="#5BA8D9" opacity=".8"/>';
         } else if (accessory === "skin:golden") {
-          skin = '<circle cx="24" cy="30" r="19" fill="#FFD968" opacity=".38" class="gw-glow"/>';
+          skin = '<circle cx="32" cy="37" r="27" fill="#FFD968" opacity=".32" class="gw-glow"/>';
         }
-        // Soft fuzz: short strokes around the body edge.
-        var fuzz = '<g stroke="' + sp.body + '" stroke-width="2.2" stroke-linecap="round" opacity=".9">';
-        for (var fi = 0; fi < 14; fi++) {
-          var ang = (fi / 14) * Math.PI * 2;
-          var fx = 24 + Math.cos(ang) * 14.6, fy = 30 + Math.sin(ang) * 12.6;
-          fuzz += '<path d="M' + fx.toFixed(1) + ' ' + fy.toFixed(1) + 'l' + (Math.cos(ang) * 3.4).toFixed(1) + ' ' + (Math.sin(ang) * 3.4).toFixed(1) + '"/>';
-        }
-        fuzz += '</g>';
-        return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-          '<ellipse cx="33" cy="13" rx="11" ry="6.4" fill="' + sp.wing + '" opacity=".72" transform="rotate(-26 33 13)"/>' +
-          '<path d="M25 17q9-7 17-8M26 19q8-3 15-2" stroke="#B9CBD6" stroke-width="1.3" fill="none" opacity=".8"/>' +
-          '<ellipse cx="28" cy="19" rx="8.6" ry="5" fill="' + sp.wing + '" opacity=".5" transform="rotate(-14 28 19)"/>' +
-          fuzz +
-          '<ellipse cx="24" cy="30" rx="15" ry="13" fill="' + sp.body + '"/>' +
-          '<ellipse cx="19" cy="23" rx="9" ry="6" fill="#FFFFFF" opacity=".38"/>' +
-          '<path d="M17 19q-3 11 0 22M28 17.5q-3 12.5 0 25" stroke="' + sp.stripe + '" stroke-width="4.8" fill="none" stroke-linecap="round"/>' +
-          '<path d="M17 19q-3 11 0 22M28 17.5q-3 12.5 0 25" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".28" transform="translate(-1.6 0)"/>' +
+        var face = mood === "sleep"
+          ? '<path d="M20 35q4 3.4 8 0M36 35q4 3.4 8 0" stroke="#4A3421" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+            '<path d="M29 42q3 2.6 6 0" stroke="#4A3421" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+          : '<ellipse cx="24" cy="34" rx="3.9" ry="5" fill="#3A2812"/><ellipse cx="40" cy="34" rx="3.9" ry="5" fill="#3A2812"/>' +
+            '<circle cx="25.4" cy="32" r="1.55" fill="#FFFFFF"/><circle cx="41.4" cy="32" r="1.55" fill="#FFFFFF"/>' +
+            '<circle cx="23" cy="36.6" r=".85" fill="#FFFFFF" opacity=".85"/><circle cx="39" cy="36.6" r=".85" fill="#FFFFFF" opacity=".85"/>' +
+            '<path d="M27 41.5q5 4.6 10 0" stroke="#4A3421" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+        return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+          '<defs><radialGradient id="' + uid + 'b" cx=".38" cy=".3" r=".95">' +
+          '<stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".45" stop-color="' + sp.body + '"/><stop offset="1" stop-color="' + sp.body + '"/></radialGradient>' +
+          '<clipPath id="' + uid + 'c"><ellipse cx="32" cy="38" rx="20.5" ry="19.5"/></clipPath></defs>' +
           skin +
-          '<circle cx="13.5" cy="27" r="3.1" fill="#38260A"/><circle cx="14.6" cy="25.8" r="1.15" fill="#FFFFFF"/>' +
-          '<path d="M9.5 32.5q3.6 3.4 8 .6" stroke="#38260A" stroke-width="2.3" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="10" cy="31" r="3" fill="#F2A0B5" opacity=".8"/>' +
-          '<path d="M15 18q-4-6-9-7M21 17q-1-7-5-10" stroke="#5C430F" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="6" cy="11" r="2.4" fill="#F5B81E"/><circle cx="16" cy="7" r="2.4" fill="#F5B81E"/>' +
-          acc + '</svg>';
+          '<ellipse cx="13" cy="19" rx="11" ry="6.6" fill="' + sp.wing + '" opacity=".82" transform="rotate(-32 13 19)"/>' +
+          '<ellipse cx="51" cy="19" rx="11" ry="6.6" fill="' + sp.wing + '" opacity=".82" transform="rotate(32 51 19)"/>' +
+          '<path d="M20 24q-8-6-13-6M44 24q8-6 13-6" stroke="#D8E6EE" stroke-width="1.6" fill="none" opacity=".9"/>' +
+          '<path d="M26 20q-3-8-9-10M38 20q3-8 9-10" stroke="#7A5B17" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="16.5" cy="9.5" r="3.4" fill="' + sp.body + '" stroke="#7A5B17" stroke-width="1.4"/>' +
+          '<circle cx="47.5" cy="9.5" r="3.4" fill="' + sp.body + '" stroke="#7A5B17" stroke-width="1.4"/>' +
+          '<ellipse cx="12.5" cy="44" rx="5.4" ry="3.6" fill="' + sp.body + '" transform="rotate(38 12.5 44)"/>' +
+          '<ellipse cx="51.5" cy="44" rx="5.4" ry="3.6" fill="' + sp.body + '" transform="rotate(-38 51.5 44)"/>' +
+          '<ellipse cx="23" cy="58" rx="6" ry="3.4" fill="#7A5B17"/><ellipse cx="41" cy="58" rx="6" ry="3.4" fill="#7A5B17"/>' +
+          '<ellipse cx="32" cy="38" rx="20.5" ry="19.5" fill="url(#' + uid + 'b)"/>' +
+          '<g clip-path="url(#' + uid + 'c)">' +
+          '<path d="M10 46q22 9 44 0v7q-22 9-44 0z" fill="' + sp.stripe + '" opacity=".92"/>' +
+          '<path d="M13 55q19 7.6 38 0v8H13z" fill="' + sp.stripe + '" opacity=".92"/>' +
+          '<ellipse cx="32" cy="38" rx="20.5" ry="19.5" fill="none" stroke="#7A5B17" stroke-width="2.6" opacity=".16"/>' +
+          '</g>' +
+          '<ellipse cx="24" cy="27" rx="9" ry="5.6" fill="#FFFFFF" opacity=".4" transform="rotate(-18 24 27)"/>' +
+          '<ellipse cx="17.5" cy="40.5" rx="4.6" ry="3" fill="#F6A8B8" opacity=".85"/>' +
+          '<ellipse cx="46.5" cy="40.5" rx="4.6" ry="3" fill="#F6A8B8" opacity=".85"/>' +
+          face + acc + '</svg>';
       }
       function gardenFlowerSvg(f, x, y, scale, isNew) {
         var petals = "";
@@ -6979,10 +7008,10 @@
           // Snow blanket over the ground.
           s += '<ellipse cx="400" cy="452" rx="460" ry="58" fill="#FFFFFF" opacity=".92"/>';
           s += '<ellipse cx="150" cy="428" rx="190" ry="34" fill="#FFFFFF" opacity=".8"/>';
-          s += '<g transform="translate(76 236)"><path d="M0 0l34 68H-34zM0 44l42 80H-42zM0 92l50 92H-50z" fill="#2F6B4F"/><path d="M0 0l34 68H0zM0 44l42 80H0zM0 92l50 92H0z" fill="#FFFFFF" opacity=".55"/><path d="M-30 66q30-14 60 0M-38 122q38-16 76 0" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="-8" y="180" width="16" height="28" fill="#7A4A12"/></g>';
-          s += '<g transform="translate(184 392)"><circle cy="36" r="34" fill="#FFFFFF"/><circle cy="-12" r="24" fill="#FFFFFF"/><circle cx="-8" cy="-16" r="3.6" fill="#38260A"/><circle cx="8" cy="-16" r="3.6" fill="#38260A"/><path d="M0 -8l20 4-20 6z" fill="#E8912D"/><path d="M-24 4h48" stroke="#E86A5E" stroke-width="10" stroke-linecap="round"/></g>';
+          s += '<g transform="translate(94 236)"><path d="M0 0l34 68H-34zM0 44l42 80H-42zM0 92l50 92H-50z" fill="#2F6B4F"/><path d="M0 0l34 68H0zM0 44l42 80H0zM0 92l50 92H0z" fill="#FFFFFF" opacity=".55"/><path d="M-30 66q30-14 60 0M-38 122q38-16 76 0" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="-8" y="180" width="16" height="28" fill="#7A4A12"/></g>';
+          s += '<g transform="translate(204 392)"><circle cy="36" r="34" fill="#FFFFFF"/><circle cy="-12" r="24" fill="#FFFFFF"/><circle cx="-8" cy="-16" r="3.6" fill="#38260A"/><circle cx="8" cy="-16" r="3.6" fill="#38260A"/><path d="M0 -8l20 4-20 6z" fill="#E8912D"/><path d="M-24 4h48" stroke="#E86A5E" stroke-width="10" stroke-linecap="round"/></g>';
         } else if (season === "spring") {
-          s += '<g transform="translate(88 192)"><path d="M0 256V88" stroke="#7A4A12" stroke-width="18" stroke-linecap="round"/><path d="M0 140q-52-28-68-72M0 116q48-32 60-76" stroke="#7A4A12" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#F2A9BE"><circle cx="-68" cy="56" r="34"/><circle cx="-24" cy="24" r="38"/><circle cx="28" cy="16" r="36"/><circle cx="68" cy="52" r="32"/><circle cx="0" cy="60" r="34" fill="#EC8FA9"/></g><g fill="#F9CFDB" opacity=".9"><circle cx="-52" cy="38" r="13"/><circle cx="-8" cy="10" r="15"/><circle cx="42" cy="34" r="12"/><circle cx="6" cy="48" r="13"/><circle cx="-84" cy="66" r="10"/><circle cx="80" cy="62" r="10"/></g><g fill="#E87E9C" opacity=".8"><circle cx="-30" cy="58" r="9"/><circle cx="24" cy="66" r="9"/><circle cx="58" cy="18" r="8"/></g></g>';
+          s += '<g transform="translate(122 192)"><path d="M0 256V88" stroke="#7A4A12" stroke-width="18" stroke-linecap="round"/><path d="M0 140q-52-28-68-72M0 116q48-32 60-76" stroke="#7A4A12" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#F2A9BE"><circle cx="-68" cy="56" r="34"/><circle cx="-24" cy="24" r="38"/><circle cx="28" cy="16" r="36"/><circle cx="68" cy="52" r="32"/><circle cx="0" cy="60" r="34" fill="#EC8FA9"/></g><g fill="#F9CFDB" opacity=".9"><circle cx="-52" cy="38" r="13"/><circle cx="-8" cy="10" r="15"/><circle cx="42" cy="34" r="12"/><circle cx="6" cy="48" r="13"/><circle cx="-84" cy="66" r="10"/><circle cx="80" cy="62" r="10"/></g><g fill="#E87E9C" opacity=".8"><circle cx="-30" cy="58" r="9"/><circle cx="24" cy="66" r="9"/><circle cx="58" cy="18" r="8"/></g></g>';
           // Cherry blossom petals drifting across the scene.
           s += '<g fill="#F6B8C8" opacity=".9">';
           for (var pi = 0; pi < 14; pi++) {
@@ -6992,7 +7021,7 @@
         } else if (season === "summer") {
           s += '<g transform="translate(104 104)"><g stroke="#F5B81E" stroke-width="10" stroke-linecap="round"><path d="M0-76v20M0 56v20M-76 0h20M56 0h20M-54-54l14 14M40 40l14 14M54-54L40-40M-40 40l14-14"/></g><circle r="48" fill="#FFD968"/><circle cx="-16" cy="-6" r="5" fill="#5C430F"/><circle cx="16" cy="-6" r="5" fill="#5C430F"/><path d="M-18 14q18 16 36 0" stroke="#5C430F" stroke-width="6" fill="none" stroke-linecap="round"/></g>';
         } else {
-          s += '<g transform="translate(92 184)"><path d="M0 264V92" stroke="#7A4A12" stroke-width="18" stroke-linecap="round"/><path d="M0 144q-52-28-68-72M0 120q48-32 60-76" stroke="#7A4A12" stroke-width="12" fill="none" stroke-linecap="round"/><g><circle cx="-64" cy="60" r="34" fill="#E8912D"/><circle cx="-20" cy="24" r="38" fill="#E86A2E"/><circle cx="30" cy="18" r="36" fill="#F2A93B"/><circle cx="68" cy="56" r="32" fill="#D9534A"/><circle cx="0" cy="64" r="34" fill="#E8912D"/></g></g>';
+          s += '<g transform="translate(124 184)"><path d="M0 264V92" stroke="#7A4A12" stroke-width="18" stroke-linecap="round"/><path d="M0 144q-52-28-68-72M0 120q48-32 60-76" stroke="#7A4A12" stroke-width="12" fill="none" stroke-linecap="round"/><g><circle cx="-64" cy="60" r="34" fill="#E8912D"/><circle cx="-20" cy="24" r="38" fill="#E86A2E"/><circle cx="30" cy="18" r="36" fill="#F2A93B"/><circle cx="68" cy="56" r="32" fill="#D9534A"/><circle cx="0" cy="64" r="34" fill="#E8912D"/></g></g>';
           s += '<g fill="#E8912D" opacity=".9"><ellipse cx="260" cy="140" rx="12" ry="7" transform="rotate(30 260 140)"/><ellipse cx="370" cy="210" rx="12" ry="7" fill="#D9534A" transform="rotate(-24 370 210)"/><ellipse cx="210" cy="270" rx="12" ry="7" fill="#F2A93B" transform="rotate(48 210 270)"/></g>';
         }
         // Earned seasonal decorations from other seasons stay on display.
@@ -7032,7 +7061,8 @@
         }
         comb += '</g>';
         return '<g transform="translate(612 296) scale(' + (tier.scale * 1.55) + ')">' +
-          '<path d="M0-58q34 10 34 44 0 40-34 52-34-12-34-52 0-34 34-44z" fill="#F2A93B"/>' +
+          '<path d="M0-58q34 10 34 44 0 40-34 52-34-12-34-52 0-34 34-44z" fill="url(#garden-hive)"/>' +
+          '<path d="M18-48q16 14 16 42 0 28-18 42 10-44 2-84z" fill="#B96A10" opacity=".28"/>' +
           '<ellipse cx="-12" cy="-28" rx="15" ry="30" fill="#FFE9A8" opacity=".55" transform="rotate(14 -12 -28)"/>' +
           '<path d="M-33-30q33 12 66 0M-35-4q35 13 70 0M-30 24q30 11 60 0" fill="none" stroke="#D98E04" stroke-width="5" stroke-linecap="round"/>' +
           comb +
@@ -7050,30 +7080,33 @@
         var sc = sizes[idx];
         var leaf = idx === 4 ? "#7E6BB8" : season === "autumn" ? "#D97E26" : season === "spring" ? "#6FB457" : "#4C8A3E";
         var leaf2 = idx === 4 ? "#A68FD8" : season === "autumn" ? "#C94A3E" : "#5E9A4C";
-        var s = '<g transform="translate(400 428) scale(' + sc + ')">';
+        var s = '<defs><radialGradient id="garden-leafgrad" cx=".38" cy=".28" r=".95"><stop offset="0" stop-color="' + leaf2 + '"/><stop offset=".62" stop-color="' + leaf + '"/><stop offset="1" stop-color="' + leaf + '"/></radialGradient>' +
+          '<linearGradient id="garden-trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A6836"/><stop offset=".5" stop-color="#7A4A12"/><stop offset="1" stop-color="#5C3408"/></linearGradient></defs>' +
+          '<g transform="translate(400 428) scale(' + sc + ')">';
         if (idx === 4) s += '<circle class="gw-glow" cx="0" cy="-190" r="150" fill="#FFD968" opacity=".35"/>';
-        s += '<path d="M-14 0q4-90 10-150l8 0q6 60 10 150z" fill="#7A4A12"/>';
+        s += '<path d="M-14 0q4-90 10-150l8 0q6 60 10 150z" fill="url(#garden-trunk)"/>';
         s += '<g stroke="#5C3408" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"><path d="M-7-8q3-60 6-118M3-6q1-54 2-104M-11-40q6-8 12-10M-9-86q7-7 13-8"/></g>';
         s += '<path d="M-12-4q3-80 8-140" stroke="#A8743F" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>';
         s += '<path d="M0-120q-70-30-96-92M0-140q64-36 88-98M0-160q-8-60 6-104" stroke="#7A4A12" stroke-width="17" fill="none" stroke-linecap="round"/>';
         if (idx === 0) {
           s += '<g fill="' + leaf2 + '"><ellipse cx="-30" cy="-196" rx="34" ry="20" transform="rotate(-28 -30 -196)"/><ellipse cx="32" cy="-206" rx="36" ry="21" transform="rotate(24 32 -206)"/><ellipse cx="2" cy="-232" rx="30" ry="20"/></g>';
         } else {
-          s += '<g><circle cx="-96" cy="-216" r="66" fill="' + leaf + '"/><circle cx="96" cy="-222" r="68" fill="' + leaf + '"/>' +
-            '<circle cx="-40" cy="-272" r="76" fill="' + leaf2 + '"/><circle cx="48" cy="-278" r="78" fill="' + leaf2 + '"/>' +
-            '<circle cx="0" cy="-216" r="72" fill="' + leaf + '"/></g>';
+          s += '<g fill="url(#garden-leafgrad)"><circle cx="-96" cy="-216" r="66"/><circle cx="96" cy="-222" r="68"/>' +
+            '<circle cx="-40" cy="-272" r="76"/><circle cx="48" cy="-278" r="78"/>' +
+            '<circle cx="0" cy="-216" r="72"/>' +
+            '<circle cx="-138" cy="-182" r="38"/><circle cx="140" cy="-188" r="40"/><circle cx="-84" cy="-300" r="42"/><circle cx="92" cy="-306" r="44"/></g>';
         }
         if (idx > 0) {
           // Textured leaf clusters: many small shaded leaves.
           var leafCols = [leaf, leaf2, "#74B45E", "#3F7531", "#5E9A4C"];
           s += '<g opacity=".85">';
-          for (var li2 = 0; li2 < 64; li2++) {
+          for (var li2 = 0; li2 < 120; li2++) {
             var lx2 = -150 + (li2 * 67) % 300;
             var ly2 = -330 + (li2 * 43) % 170;
             if (Math.abs(lx2) > 118 && ly2 > -240) continue;
-            s += '<ellipse cx="' + lx2 + '" cy="' + ly2 + '" rx="' + (7 + (li2 % 4) * 2.2) + '" ry="' + (5 + (li2 % 3) * 1.6) + '" fill="' + leafCols[li2 % 5] + '" opacity=".5" transform="rotate(' + (li2 * 37 % 80 - 40) + ' ' + lx2 + ' ' + ly2 + ')"/>';
+            s += '<ellipse cx="' + lx2 + '" cy="' + ly2 + '" rx="' + (7 + (li2 % 4) * 2.2) + '" ry="' + (5 + (li2 % 3) * 1.6) + '" fill="' + leafCols[li2 % 5] + '" opacity=".34" transform="rotate(' + (li2 * 37 % 80 - 40) + ' ' + lx2 + ' ' + ly2 + ')"/>';
           }
-          s += '</g><ellipse cx="-52" cy="-286" rx="86" ry="44" fill="#FFFFFF" opacity=".16"/>';
+          s += '</g><ellipse cx="-52" cy="-286" rx="86" ry="44" fill="#FFFFFF" opacity=".16"/><ellipse cx="58" cy="-196" rx="92" ry="42" fill="#1E4620" opacity=".18"/><g fill="#FFF6DE" opacity=".5"><circle cx="-96" cy="-252" r="4"/><circle cx="-20" cy="-310" r="4.6"/><circle cx="72" cy="-286" r="4"/><circle cx="118" cy="-228" r="3.6"/></g>';
         }
         if (season === "winter" && idx > 0) {
           s += '<g fill="#FFFFFF" opacity=".95"><ellipse cx="-70" cy="-262" rx="52" ry="17"/><ellipse cx="66" cy="-270" rx="56" ry="18"/><ellipse cx="0" cy="-322" rx="58" ry="18"/><ellipse cx="-118" cy="-196" rx="34" ry="12"/><ellipse cx="120" cy="-202" rx="36" ry="12"/></g>';
@@ -7111,7 +7144,8 @@
       // One category plant, drawn at a spot. Rain adds droplet sparkles,
       // morning adds dew sparkles.
       function gardenPlantSvg(cat, x, y, scale, sparkle) {
-        var s = '<g class="gw-sway" transform="translate(' + x + ' ' + y + ') scale(' + scale + ')">';
+        var s = '<ellipse cx="' + x + '" cy="' + (y + 4) + '" rx="' + (34 * scale) + '" ry="' + (8 * scale) + '" fill="#38260A" opacity=".13"/>' +
+          '<g class="gw-sway" transform="translate(' + x + ' ' + y + ') scale(' + scale + ')">';
         var i;
         if (cat === "school") {
           s += '<path d="M0 0V-52" stroke="#5E8F4C" stroke-width="5" stroke-linecap="round"/><path d="M0-24q-18-4-22-20 16 0 22 12z" fill="#7FB069"/><g fill="#F5B81E">';
@@ -7151,7 +7185,7 @@
         return s + '</g>';
       }
       function gardenPlantClustersSvg(g, weather, tod) {
-        var zones = { school: 120, work: 205, fitness: 292, personal: 508, finance: 680, creativity: 745 };
+        var zones = { school: 112, work: 198, fitness: 284, personal: 502, finance: 652, creativity: 716 };
         var sparkle = (weather && weather.id === "rain") || (tod && tod.id === "morning");
         var s = "";
         GARDEN_CAT_KEYS.forEach(function (cat) {
@@ -7186,7 +7220,7 @@
         else if (id === "beehotel") s = '<g><path d="M0-44l34 22v44H-34V-22z" fill="#C98F4E"/><path d="M0-50l42 28H-42z" fill="#7A4A12"/><g fill="#5C430F">' +
           [-20, 0, 20].map(function (x) { return [-14, 4].map(function (y) { return '<circle cx="' + x + '" cy="' + y + '" r="6.4"/>'; }).join(""); }).join("") +
           '</g><path d="M-24 28v14M24 28v14" stroke="#7A4A12" stroke-width="7" stroke-linecap="round"/></g>';
-        else if (id === "windmill") s = '<g><path d="M-18 40L-7-24h14L18 40z" fill="#FFF3D2" stroke="#E3C98F" stroke-width="3"/><path d="M-14-24L0-42l14 18z" fill="#C94F4F"/><rect x="-7" y="12" width="14" height="28" rx="6" fill="#7A4A12"/><g class="gw-sway" transform="translate(0 -30)"><g fill="#F2E3C2" stroke="#C9A86A" stroke-width="2.4"><path d="M0 0L-8-44h16z"/><path d="M0 0L44-8v16z"/><path d="M0 0L8 44H-8z"/><path d="M0 0L-44 8V-8z"/></g><circle r="7" fill="#5C430F"/></g></g>';
+        else if (id === "windmill") s = '<g><path d="M-18 40L-7-24h14L18 40z" fill="#FFF3D2" stroke="#E3C98F" stroke-width="3"/><path d="M-14-24L0-42l14 18z" fill="#C94F4F"/><rect x="-7" y="12" width="14" height="28" rx="6" fill="#7A4A12"/><g class="gw-sway" transform="translate(0 -30)"><g fill="#FFFDF4" stroke="#B07A3F" stroke-width="3.6" stroke-linejoin="round"><path d="M0 0L-8-44h16z"/><path d="M0 0L44-8v16z"/><path d="M0 0L8 44H-8z"/><path d="M0 0L-44 8V-8z"/></g><circle r="7" fill="#5C430F"/></g></g>';
         else if (id === "pond") s = '<g><ellipse cx="0" cy="8" rx="46" ry="22" fill="#8FC3E0"/><ellipse cx="0" cy="4" rx="38" ry="17" fill="#BFE6FB"/><path d="M-24 2a13 9 0 0 1 24-4l-11 7z" fill="#5E9A4C"/><circle cx="-13" cy="-6" r="6" fill="#F2A0B5"/><path d="M18 10a11 8 0 0 1 20-3l-9 6z" fill="#7FB069"/><g stroke="#5E8F4C" stroke-width="4" stroke-linecap="round"><path d="M-42 8q-4-24 4-36M42 8q4-24-4-36"/></g></g>';
         else if (id === "fountain") s = '<g><ellipse cx="0" cy="24" rx="42" ry="14" fill="#B9CBD6"/><ellipse cx="0" cy="20" rx="34" ry="10" fill="#8FC3E0"/><path d="M-6 20V-16h12v36z" fill="#9FB4C2"/><ellipse cx="0" cy="-18" rx="24" ry="8" fill="#B9CBD6"/><g stroke="#8FC3E0" stroke-width="4" fill="none" stroke-linecap="round"><path d="M0-34q-22 4-26 18M0-34q22 4 26 18M0-38v14"/></g><circle cy="-40" r="6" fill="#F5B81E"/></g>';
         else if (id === "bridge") s = '<g><path d="M-48 22q48-40 96 0" fill="none" stroke="#B07A3F" stroke-width="13" stroke-linecap="round"/><path d="M-48 2q48-40 96 0" fill="none" stroke="#7A4A12" stroke-width="6" stroke-linecap="round"/><path d="M-36 2v14M-12-12v16M12-12v16M36 2v14" stroke="#7A4A12" stroke-width="5.4" stroke-linecap="round"/><ellipse cx="0" cy="34" rx="48" ry="10" fill="#8FC3E0" opacity=".8"/></g>';
@@ -7196,7 +7230,7 @@
         else if (id === "pumpkins") s = '<g>' + [[-28, 14, 22], [8, 18, 27], [36, 10, 17]].map(function (p) {
           return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><ellipse rx="' + p[2] + '" ry="' + (p[2] * 0.82) + '" fill="#E8912D"/><path d="M0-' + (p[2] * 0.82) + 'q2-12 10-14" stroke="#5E8F4C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-' + (p[2] * 0.5) + ' ' + (-p[2] * 0.6) + 'q-' + (p[2] * 0.3) + ' ' + (p[2] * 0.6) + ' 0 ' + (p[2] * 1.2) + 'M' + (p[2] * 0.5) + ' ' + (-p[2] * 0.6) + 'q' + (p[2] * 0.3) + ' ' + (p[2] * 0.6) + ' 0 ' + (p[2] * 1.2) + '" stroke="#C96A12" stroke-width="3" fill="none"/></g>';
         }).join("") + '</g>';
-        else if (id.indexOf("skin-") === 0) s = '<g transform="translate(-24 -24) scale(1)">' + gardenBeeSvg({ id: "worker", body: "#F5B81E", stripe: "#38260A", wing: "#FFF3D2" }, "skin:" + id.replace("skin-", "")) + '</g>';
+        else if (id.indexOf("skin-") === 0) s = '<g transform="translate(-29 -29) scale(.9)">' + gardenBeeSvg({ id: "worker", body: "#F5B81E", stripe: "#38260A", wing: "#FFF3D2" }, "skin:" + id.replace("skin-", "")) + '</g>';
         else if (id.indexOf("theme-") === 0) {
           var th = GARDEN_THEMES[id.replace("theme-", "")] || GARDEN_THEMES.dawn;
           s = '<g><rect x="-42" y="-36" width="84" height="72" rx="14" fill="' + (th.sky1 || "#BFE6FB") + '"/><ellipse cx="0" cy="40" rx="52" ry="24" fill="' + (th.hill2 || "#7FB069") + '"/><circle cx="-18" cy="-14" r="11" fill="#FFD968"/><path d="M8 22q10-22 22-24-2 16-12 24z" fill="' + (th.hill || "#A8D98D") + '"/></g>';
@@ -7206,7 +7240,7 @@
         return s;
       }
       function gardenPlacedDecorSvg(g, season) {
-        var spots = [[70, 404], [160, 420], [250, 406], [330, 424], [478, 420], [560, 404], [648, 424], [732, 402]];
+        var spots = [[78, 404], [164, 420], [252, 406], [332, 424], [476, 420], [558, 404], [644, 424], [714, 402]];
         var placed = GARDEN_SHOP.filter(function (it) {
           return (it.kind === "decor" || it.kind === "seasonal") && g.shopOwned[it.id] && g.placed[it.id];
         }).slice(0, 8);
@@ -7280,7 +7314,7 @@
           s += '<g transform="translate(104 428) scale(.75)">' + gardenShopDecoSvg("pumpkins") + '</g>';
         }
         if (weather.id === "ramadan") {
-          s += '<path d="M712 44a44 44 0 1 0 30 74 54 54 0 0 1-30-74z" fill="#FFD968"/>';
+          s += '<path d="M688 44a44 44 0 1 0 30 74 54 54 0 0 1-30-74z" fill="#FFD968"/>';
           s += '<g>' + [120, 250, 560].map(function (lx) {
             return '<g transform="translate(' + lx + ' 92)"><path d="M0-60v34" stroke="#5C430F" stroke-width="3.4"/><circle class="gw-glow" cy="6" r="30" fill="#FFD968" opacity=".4"/><rect x="-15" y="-22" width="30" height="46" rx="12" fill="#F5B81E"/><rect x="-15" y="-22" width="30" height="10" rx="5" fill="#5C430F"/><circle cy="2" r="7" fill="#FFF3D2"/></g>';
           }).join("") + '</g>';
@@ -7618,21 +7652,21 @@
         var shown = g.flowers.slice(-36);
         var flowersSvg = shown.map(function (f, i) {
           var x = 36 + ((i * 97) % 728);
-          var y = 404 + ((i * 29) % 34);
+          var y = 402 + ((i * 29) % 76);
           var scale = 0.78 + ((i * 13) % 40) / 100;
           return gardenFlowerSvg(f, x, y, scale, i === shown.length - 1);
         }).join("");
         var bud = '<g transform="translate(452 430)"><path d="M0 26V4" stroke="#5E8F4C" stroke-width="3.4" stroke-linecap="round"/><path d="M0 4q-9-12 0-20 9 8 0 20z" fill="#9CCB86"/><path d="M0 4q-2-10 0-16" stroke="#5E8F4C" stroke-width="2" fill="none"/></g>';
         var grass = '<g stroke="#5E8F4C" stroke-width="3" stroke-linecap="round" opacity=".55">';
         for (var gi = 0; gi < 36; gi++) {
-          var gx = 18 + (gi * 61) % 770, gy = 438 + (gi * 17) % 10;
+          var gx = 18 + (gi * 61) % 770, gy = 440 + (gi * 23) % 72;
           grass += '<path d="M' + gx + ' ' + gy + 'q-3-13-8-18M' + gx + ' ' + gy + 'q0-15 3-21M' + gx + ' ' + gy + 'q4-12 10-16"/>';
         }
         grass += '</g>';
-        var farTrees = '<g opacity=".5" filter="url(#garden-soft)">' +
+        var farTrees = '<g opacity=".55">' +
           [40, 150, 660, 756].map(function (x, i) {
             var h = 96 + i * 18;
-            return '<g transform="translate(' + x + ' 360)"><path d="M0 0V-' + h + '" stroke="#6B4A26" stroke-width="11" stroke-linecap="round"/>' +
+            return '<g transform="translate(' + x + ' 360)"><path d="M0 0V-' + h + '" stroke="#6B4A26" stroke-width="11" opacity=".55" stroke-linecap="round"/>' +
               '<circle cy="-' + (h + 26) + '" r="46" fill="' + hill2 + '"/><circle cx="-34" cy="-' + (h + 4) + '" r="34" fill="' + hill + '"/><circle cx="34" cy="-' + (h + 6) + '" r="36" fill="' + hill + '"/></g>';
           }).join("") + '</g>';
         scene.innerHTML =
@@ -7641,17 +7675,20 @@
           '<span class="garden-wallet-pill"><span>' + pic('sparkles') + " " + g.pollen + ' pollen</span><span>' + pic('honey') + " " + g.honey + ' honey</span></span>' +
           '<span class="garden-weather-pill">' + pic(weather.icon) + " " + esc(weather.label) + '</span>' +
           '<span class="garden-time-pill">' + pic(tod.icon) + " " + esc(tod.label) + (tod.id === "evening" ? " — fireflies are out" : tod.id === "night" ? " — bees are asleep" : tod.id === "morning" ? " — dew sparkles" : " — bright and busy") + '</span>' +
-          '<svg class="garden-backdrop" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<svg class="garden-backdrop" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
           '<defs>' +
           '<linearGradient id="garden-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky1 + '"/><stop offset="1" stop-color="' + sky2 + '"/></linearGradient>' +
           '<linearGradient id="garden-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + hill + '"/><stop offset="1" stop-color="' + hill2 + '"/></linearGradient>' +
           '<radialGradient id="garden-light" cx=".5" cy=".32" r=".85"><stop offset="0" stop-color="#FFF6DE" stop-opacity=".30"/><stop offset=".55" stop-color="#FFF6DE" stop-opacity="0"/></radialGradient>' +
           '<radialGradient id="garden-vignette" cx=".5" cy=".45" r=".9"><stop offset=".62" stop-color="#38260A" stop-opacity="0"/><stop offset="1" stop-color="#38260A" stop-opacity=".20"/></radialGradient>' +
-          '<filter id="garden-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
+          '<linearGradient id="garden-hive" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD968"/><stop offset=".55" stop-color="#F2A93B"/><stop offset="1" stop-color="#D97E26"/></linearGradient>' +
+          '<radialGradient id="garden-sunglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".85"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient>' +
           '</defs>' +
-          '<g transform="scale(1.5)">' +
-          '<rect width="800" height="450" fill="url(#garden-sky)"/>' +
-          '<g opacity=".75" fill="#FFFFFF"><ellipse cx="150" cy="74" rx="74" ry="22"/><ellipse cx="196" cy="60" rx="52" ry="19"/><ellipse cx="640" cy="58" rx="84" ry="24"/><ellipse cx="694" cy="44" rx="54" ry="19"/></g>' +
+          '<g transform="translate(0 112) scale(1.5)">' +
+          '<rect y="-75" width="800" height="600" fill="url(#garden-sky)"/>' +
+          '<circle cx="660" cy="30" r="190" fill="url(#garden-sunglow)"/>' +
+          '<rect y="392" width="800" height="133" fill="url(#garden-hill)"/>' +
+          '<g fill="#FFFFFF"><g opacity=".55"><ellipse cx="150" cy="80" rx="86" ry="20"/><ellipse cx="648" cy="64" rx="96" ry="22"/></g><g opacity=".9"><ellipse cx="150" cy="70" rx="70" ry="24"/><ellipse cx="198" cy="56" rx="50" ry="20"/><ellipse cx="112" cy="58" rx="42" ry="17"/><ellipse cx="640" cy="52" rx="80" ry="26"/><ellipse cx="696" cy="38" rx="52" ry="20"/><ellipse cx="596" cy="40" rx="44" ry="17"/></g></g>' +
           farTrees +
           '<ellipse cx="140" cy="456" rx="420" ry="122" fill="url(#garden-hill)"/>' +
           '<ellipse cx="680" cy="466" rx="440" ry="132" fill="' + hill2 + '"/>' +
@@ -7665,21 +7702,22 @@
           gardenPlantClustersSvg(g, weather, tod) +
           gardenWildlifeSceneSvg(g) +
           bud + flowersSvg + grass +
+          '<ellipse cx="400" cy="548" rx="470" ry="42" fill="' + hill2 + '" opacity=".35"/>' +
           gardenSkyOverlaySvg(weather, tod) +
-          '<rect width="800" height="450" fill="url(#garden-light)"/>' +
-          '<rect width="800" height="450" fill="url(#garden-vignette)"/>' +
+          '<rect y="-75" width="800" height="600" fill="url(#garden-light)"/>' +
+          '<rect y="-75" width="800" height="600" fill="url(#garden-vignette)"/>' +
           '</g></svg>';
         // Bees: flying by day, tucked in asleep at night. The Queen
         // watches over the streak, crown glow growing with it.
         var skinAcc = g.skin ? "skin:" + g.skin.replace("skin-", "") : null;
         if (tod.id === "night") {
-          var sleepSpots = [[64, 46], [70, 54], [58, 56]];
+          var sleepSpots = [[67, 55], [73, 61], [62, 62]];
           sleepSpots.forEach(function (spot, i) {
             var bee = document.createElement("span");
             bee.className = "garden-sleeping-bee";
             bee.style.left = spot[0] + "%";
             bee.style.top = spot[1] + "%";
-            bee.innerHTML = gardenBeeSvg(GARDEN_SPECIES[i % 3], skinAcc);
+            bee.innerHTML = gardenBeeSvg(GARDEN_SPECIES[i % 3], skinAcc, "sleep");
             scene.appendChild(bee);
             var zzz = document.createElement("span");
             zzz.className = "garden-zzz";
@@ -7691,7 +7729,7 @@
         } else {
           var flySpecies = [];
           GARDEN_SPECIES.forEach(function (sp) { if (gardenHasSpecies(sp.id)) flySpecies.push(sp.id); });
-          var spots = [[13, 26], [56, 14], [31, 44], [68, 38], [6, 50], [82, 20], [44, 28], [60, 56], [22, 62], [76, 58], [38, 12]];
+          var spots = [[10, 30], [52, 20], [28, 46], [63, 40], [7, 54], [85, 37], [41, 32], [57, 58], [18, 64], [74, 60], [35, 18]];
           flySpecies.slice(0, 11).forEach(function (speciesId, i) {
             var bee = document.createElement("span");
             bee.className = "garden-bee fly-" + ["a", "b", "c"][i % 3];
@@ -7703,7 +7741,7 @@
           });
           var queen = document.createElement("span");
           queen.className = "garden-queen";
-          var queenSize = 62 + Math.min(30, streakDays);
+          var queenSize = 54 + Math.min(22, streakDays);
           queen.style.width = queenSize + "px";
           queen.style.height = queenSize + "px";
           queen.innerHTML = gardenBeeSvg(gardenSpeciesById("queen"), skinAcc);
