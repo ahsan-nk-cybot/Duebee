@@ -2495,6 +2495,18 @@
 .garden-wallet-pill .pic-icon{width:16px;height:16px;vertical-align:-3px}
 .garden-queen{position:absolute;z-index:4;right:19%;top:25%;pointer-events:none;filter:drop-shadow(0 0 10px rgba(245,184,30,.75)) drop-shadow(0 5px 6px rgba(56,38,10,.3));animation:gardenFlyC 12s ease-in-out infinite alternate}
 .garden-queen svg{width:100%;height:100%;display:block}
+.garden-arrange-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:.7rem;background:linear-gradient(160deg,#FFFDF4,#FFF6DE);border:1.5px solid #EFDBA0;border-radius:999px;padding:.45rem .55rem .45rem 1rem}
+.garden-arrange-bar .ga-hint{display:inline-flex;align-items:center;gap:.45rem;font-size:13px;font-weight:900;color:#5C430F;flex:1;min-width:12rem}
+.garden-arrange-bar .ga-hint .pic-icon{width:19px;height:19px;flex:0 0 auto}
+.garden-arrange-bar .garden-btn{margin-top:0}
+@media (max-width:560px){.garden-arrange-bar{padding-right:5.2rem}}
+.garden-season-pill,.garden-nectar-pill,.garden-wallet-pill,.garden-weather-pill,.garden-time-pill,.garden-queen-tag{pointer-events:none}
+.garden-draggable{cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+.garden-draggable:active{cursor:grabbing}
+.garden-draggable .drag-ring{opacity:0;transition:opacity .18s ease;pointer-events:none}
+.garden-draggable:hover .drag-ring,.garden-draggable:focus .drag-ring,.garden-draggable.dragging .drag-ring{opacity:1}
+.garden-draggable.dragging{filter:drop-shadow(0 16px 12px rgba(56,38,10,.38))}
+@media (prefers-reduced-motion:reduce){.garden-draggable .drag-ring{transition:none}}
 .garden-queen-tag{position:absolute;right:calc(19% - 8px);top:calc(25% + 78px);z-index:5;background:rgba(56,38,10,.85);color:#FFD968;font-weight:900;font-size:11.5px;padding:.28rem .65rem;border-radius:999px;white-space:nowrap}
 .garden-topgrid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:.7rem;margin-top:.9rem}
 .garden-panel{background:linear-gradient(160deg,#FFFDF4,#FFF6DE);border:1.5px solid #EFDBA0;border-radius:20px;padding:.9rem 1rem}
@@ -2628,6 +2640,18 @@
 .garden-queen-tag{right:calc(25.5% + 46px);top:calc(29% + 50px)}
 .garden-sleeping-bee{width:32px;height:32px}
 @media (max-width:560px){.garden-bee{width:30px;height:30px}.garden-sleeping-bee{width:26px;height:26px}}
+/* Garden bees 30% smaller (Ahsan's pick): 40->28px, 36->25px mobile. */
+.garden-bee{width:28px;height:28px}
+.garden-sleeping-bee{width:22px;height:22px}
+@media (max-width:560px){.garden-bee{width:25px;height:25px}.garden-sleeping-bee{width:18px;height:18px}}
+/* Queen bee: soft golden magical glow + gentle sparkles. */
+.garden-queen::before{content:"";position:absolute;inset:-62%;border-radius:50%;background:radial-gradient(circle,rgba(255,217,104,.85) 0%,rgba(245,184,30,.45) 42%,rgba(245,184,30,0) 72%);filter:blur(2px);z-index:-1;animation:gardenQueenGlow 2.8s ease-in-out infinite}
+.garden-queen::after{content:"";position:absolute;inset:-48%;border-radius:50%;z-index:-1;background-image:radial-gradient(circle at 18% 26%,#FFF3C4 0 2.4px,transparent 3.4px),radial-gradient(circle at 82% 20%,#FFD968 0 2px,transparent 3px),radial-gradient(circle at 88% 74%,#FFF3C4 0 2.6px,transparent 3.6px),radial-gradient(circle at 12% 80%,#FFD968 0 1.8px,transparent 2.8px),radial-gradient(circle at 52% 6%,#FFFFFF 0 1.7px,transparent 2.7px);animation:gardenQueenSparkle 2.1s ease-in-out infinite alternate}
+@keyframes gardenQueenGlow{0%,100%{opacity:.75;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes gardenQueenSparkle{0%{opacity:.35;transform:scale(.96) rotate(-3deg)}100%{opacity:1;transform:scale(1.05) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.garden-queen::before,.garden-queen::after{animation:none}}
+.garden-queen-tag{right:calc(25.5% - 6px);top:calc(29% + 42px)}
+@media (max-width:560px){.garden-queen-tag{right:calc(13% - 6px);top:calc(27% + 40px)}}
 
 @media (max-width:560px){
   .garden-stats{grid-template-columns:repeat(2,1fr)}
@@ -2636,6 +2660,9 @@
   .garden-story{grid-template-columns:repeat(2,1fr)}
   .garden-bee{width:36px;height:36px}
 }
+/* Bee size override must win over the mobile rule above. */
+.garden-bee{width:28px;height:28px}
+@media (max-width:560px){.garden-bee{width:25px;height:25px}}
 @media (prefers-reduced-motion:reduce){
   .garden-bee,.garden-flower-new,.garden-drop{animation:none!important}
   .garden-jarbar .jb-fill{transition:none}
@@ -3520,7 +3547,11 @@
           <!-- BEE GARDEN — a living ecosystem that grows with finished work -->
           <section class="card garden-card" id="garden" aria-label="Bee Garden">
             <div class="sec-head"><div class="left"><span class="sec-ico amber"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-blossom"/></svg></span><div><h2>Bee Garden</h2><p class="sub">Your living hive — finish work, flowers bloom, bees collect nectar, pollen and honey</p></div></div><span class="badge amber" id="garden-badge">Your hive</span></div>
-            <div class="garden-scene" id="garden-scene" role="img" aria-label="Your bee garden scene"></div>
+            <div class="garden-scene" id="garden-scene" role="group" aria-label="Your bee garden scene"></div>
+            <div class="garden-arrange-bar">
+              <span class="ga-hint"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-tools"/></svg> Drag your decorations to arrange your garden</span>
+              <button type="button" class="garden-btn ghost" data-garden-action="reset-layout"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg> Reset layout</button>
+            </div>
             <div class="garden-topgrid">
               <div class="garden-panel garden-quest-card" id="garden-quest"></div>
               <div class="garden-panel" id="garden-tree"></div>
@@ -3740,6 +3771,7 @@
               <p><span class="lab">What it does:</span> your living hive on its own big page! Every time you finish homework, a to-do, a focus session, a quiz or a new note, a <b>flower blooms</b> — colored by the subject — and you earn <b>nectar</b> (100 fills a honey jar and grows your hive), <b>pollen</b> to grow your category plants, and <b>honey</b> to spend in the Honey Shop. Flowers never die, even if you miss a day.</p>
               <p><span class="lab">Plants, tree &amp; weather:</span> school grows <b>sunflowers</b>, work grows <b>oak trees</b>, fitness grows <b>bamboo</b>, personal grows <b>roses</b>, finance grows <b>money trees</b> and creativity grows <b>wildflowers</b> — pick a category when you add a to-do. Your <b>giant tree</b> grows from sapling to Magical Tree, celebrates, then levels up and starts again (everything else stays). Garden <b>weather</b> mirrors your day — sunshine when you finish, gentle rain when lots is overdue, a rainbow for a huge streak, plus holiday touches — and the garden changes with the <b>time of day</b>: dew in the morning, fireflies in the evening, sleeping bees at night.</p>
               <p><span class="lab">Bees, quests &amp; shop:</span> bees have <b>jobs</b> — Worker, Builder, Scout and the Queen who watches your streak — and baby bees <b>hatch at streak milestones</b>. A gentle <b>care quest</b> always waits (water a thirsty plant, help the Worker bee), wild friends like butterflies and rabbits move in as you finish more, and visitors sometimes leave gifts. Spend honey on <b>seeds, decorations, bee skins, themes, music and seasonal treasures</b> — never real money.</p>
+              <p><span class="lab">Arrange it your way:</span> <b>drag any decoration</b> in the garden scene to move it — bench, fountain, lanterns, all of them — with your finger or mouse. DueBee remembers where you put everything. Tap <b>Reset layout</b> under the garden to put decorations back in their starting spots.</p>
               <p><span class="lab">Friends:</span> tap <b>Share my hive</b> in the garden to make a snapshot card you can send to friends — it shows your garden and stats only, never your homework. Real friend visits, where friends can walk around your hive, are coming soon.</p>
               <button type="button" class="help-open-link" data-goto="garden">Open Bee Garden →</button>
             </div>
@@ -6561,6 +6593,7 @@
           catCounts: {},
           shopOwned: {},
           placed: {},
+          decorPos: {},
           skin: null,
           theme: "dawn",
           musicTrack: null,
@@ -6603,6 +6636,19 @@
         if (g.seeds && typeof g.seeds === "object") {
           GARDEN_CAT_KEYS.forEach(function (cat) { seeds[cat] = Math.max(0, Number(g.seeds[cat]) || 0); });
         }
+        var decorPos = {};
+        if (g.decorPos && typeof g.decorPos === "object") {
+          GARDEN_SHOP.forEach(function (it) {
+            if (it.kind !== "decor" && it.kind !== "seasonal") return;
+            var dp = g.decorPos[it.id];
+            if (dp && typeof dp === "object" && isFinite(Number(dp.x)) && isFinite(Number(dp.y))) {
+              decorPos[it.id] = {
+                x: Math.min(96, Math.max(4, Number(dp.x))),
+                y: Math.min(97.5, Math.max(35, Number(dp.y)))
+              };
+            }
+          });
+        }
         var lastFlower = flowers.length ? flowers[flowers.length - 1] : null;
         var out = {
           started: typeof g.started === "string" ? g.started : d.started,
@@ -6626,6 +6672,7 @@
           catCounts: catCounts,
           shopOwned: (g.shopOwned && typeof g.shopOwned === "object") ? g.shopOwned : {},
           placed: (g.placed && typeof g.placed === "object") ? g.placed : {},
+          decorPos: decorPos,
           skin: typeof g.skin === "string" ? g.skin : null,
           theme: (typeof g.theme === "string" && GARDEN_THEMES[g.theme]) ? g.theme : "dawn",
           musicTrack: typeof g.musicTrack === "string" ? g.musicTrack : null,
@@ -7620,15 +7667,31 @@
         var placed = GARDEN_SHOP.filter(function (it) {
           return (it.kind === "decor" || it.kind === "seasonal") && g.shopOwned[it.id] && g.placed[it.id];
         }).slice(0, 8);
-        var items = placed.map(function (it) { return { it: it, spot: layout[it.id] || [400, 440, 1.3] }; });
+        var items = placed.map(function (it) {
+          var spot = (layout[it.id] || [400, 440, 1.3]).slice();
+          var saved = g.decorPos && g.decorPos[it.id];
+          if (saved) {
+            // Saved as percent of the whole scene; convert back to
+            // the scene's 800-wide drawing coordinates.
+            spot[0] = saved.x / 100 * 800;
+            spot[1] = ((saved.y / 100 * 900) - 112) / 1.5;
+          }
+          return { it: it, spot: spot };
+        });
+        // Depth: lower in the scene = in front.
         items.sort(function (a, b) { return a.spot[1] - b.spot[1]; });
-        return items.map(function (entry) {
+        return '<g id="garden-decor-layer">' + items.map(function (entry) {
           var b = base[entry.it.id] || [36, 44];
           var flat = (entry.it.id === "stonepath" || entry.it.id === "pond" || entry.it.id === "bridge");
-          return '<g transform="translate(' + entry.spot[0] + ' ' + entry.spot[1] + ') scale(' + entry.spot[2] + ')">' +
+          return '<g class="garden-draggable" data-decor="' + entry.it.id + '" data-x="' + entry.spot[0].toFixed(1) +
+            '" data-y="' + entry.spot[1].toFixed(1) + '" data-scale="' + entry.spot[2] + '" tabindex="0" role="button" aria-label="' +
+            esc(entry.it.name) + ' decoration. Drag to move it, or focus it and use the arrow keys." transform="translate(' +
+            entry.spot[0].toFixed(1) + ' ' + entry.spot[1].toFixed(1) + ') scale(' + entry.spot[2] + ')">' +
+            '<ellipse class="drag-ring" cx="0" cy="-2" rx="63" ry="53" fill="none" stroke="#F5B81E" stroke-width="3.4" stroke-dasharray="8 7" stroke-linecap="round"/>' +
             gardenBlendWrap(gardenShopDecoSvg(entry.it.id, season), b[0], b[1],
-              (entry.spot[0] % 9) + 1, flat ? 0.55 : 1) + '</g>';
-        }).join("");
+              (Math.round(entry.spot[0]) % 9) + 1, flat ? 0.55 : 1) +
+            '<ellipse cx="0" cy="-2" rx="59" ry="49" fill="#FFFFFF" opacity="0"/></g>';
+        }).join("") + '</g>';
       }
       // Storybook wildlife: soft shading and friendly rounded forms.
       function gardenWildlifeSvg(id) {
@@ -8025,6 +8088,10 @@
             return;
           }
           if (action === "claim-visitor") { gardenClaimVisitor(); return; }
+          if (action === "reset-layout") {
+            g.decorPos = {};
+            gardenToast(pic('refresh') + " Garden layout reset — decorations are back in their spots.");
+          } else
           if (action === "buy-seed") {
             var seedCat = btn.getAttribute("data-cat");
             if (g.honey < 6) return;
@@ -8089,6 +8156,93 @@
           if (typeof renderAll === "function") renderAll(); else renderGarden();
         });
       }
+
+      // Drag-to-arrange garden decorations. Positions save as
+      // percent x/y of the whole scene in garden state, so they
+      // sync with the account and survive reloads. Only placed
+      // shop decorations drag — bees, wildlife, plants, flowers,
+      // the tree and hive stay put.
+      (function wireGardenDrag() {
+        var scene = document.getElementById("garden-scene");
+        if (!scene) return;
+        var drag = null;
+        function clampSpot(x, y) {
+          return [Math.min(764, Math.max(36, x)), Math.min(508, Math.max(150, y))];
+        }
+        function saveSpot(id, x, y) {
+          var g = gardenEnsure();
+          if (!g.decorPos || typeof g.decorPos !== "object") g.decorPos = {};
+          g.decorPos[id] = {
+            x: Math.round((x / 800 * 100) * 10) / 10,
+            y: Math.round(((112 + y * 1.5) / 900 * 100) * 10) / 10
+          };
+        }
+        function setSpot(el, x, y, lift) {
+          var scale = Number(el.getAttribute("data-scale")) || 1.3;
+          el.setAttribute("data-x", x.toFixed(1));
+          el.setAttribute("data-y", y.toFixed(1));
+          el.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + (scale * (lift ? 1.05 : 1)).toFixed(3) + ")");
+        }
+        scene.addEventListener("pointerdown", function (e) {
+          var el = e.target.closest ? e.target.closest(".garden-draggable") : null;
+          if (!el || drag) return;
+          e.preventDefault();
+          drag = {
+            el: el, id: el.getAttribute("data-decor"), pointerId: e.pointerId,
+            startX: e.clientX, startY: e.clientY,
+            x: Number(el.getAttribute("data-x")) || 400,
+            y: Number(el.getAttribute("data-y")) || 440,
+            moved: false
+          };
+          el.classList.add("dragging");
+          if (el.parentNode) el.parentNode.appendChild(el); // bring to front
+          setSpot(el, drag.x, drag.y, true);
+          try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        scene.addEventListener("pointermove", function (e) {
+          if (!drag || e.pointerId !== drag.pointerId) return;
+          var rect = scene.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var dx = (e.clientX - drag.startX) * 800 / rect.width;
+          var dy = (e.clientY - drag.startY) * 600 / rect.height;
+          if (Math.abs(e.clientX - drag.startX) + Math.abs(e.clientY - drag.startY) > 3) drag.moved = true;
+          var spot = clampSpot(drag.x + dx, drag.y + dy);
+          drag.curX = spot[0]; drag.curY = spot[1];
+          setSpot(drag.el, spot[0], spot[1], true);
+        });
+        function endDrag(e) {
+          if (!drag || e.pointerId !== drag.pointerId) return;
+          var d = drag; drag = null;
+          d.el.classList.remove("dragging");
+          if (d.moved && typeof d.curX === "number") {
+            saveSpot(d.id, d.curX, d.curY);
+            if (typeof renderAll === "function") renderAll(); else renderGarden();
+          } else {
+            setSpot(d.el, d.x, d.y, false);
+          }
+        }
+        scene.addEventListener("pointerup", endDrag);
+        scene.addEventListener("pointercancel", endDrag);
+        scene.addEventListener("keydown", function (e) {
+          var el = e.target.closest ? e.target.closest(".garden-draggable") : null;
+          if (!el) return;
+          var step = e.shiftKey ? 24 : 8;
+          var x = Number(el.getAttribute("data-x")) || 400;
+          var y = Number(el.getAttribute("data-y")) || 440;
+          if (e.key === "ArrowLeft") x -= step;
+          else if (e.key === "ArrowRight") x += step;
+          else if (e.key === "ArrowUp") y -= step;
+          else if (e.key === "ArrowDown") y += step;
+          else return;
+          e.preventDefault();
+          var spot = clampSpot(x, y);
+          var id = el.getAttribute("data-decor");
+          saveSpot(id, spot[0], spot[1]);
+          if (typeof renderAll === "function") renderAll(); else renderGarden();
+          var again = scene.querySelector('.garden-draggable[data-decor="' + id + '"]');
+          if (again) again.focus();
+        });
+      })();
       function gardenWalletHtml(g) {
         return '<span class="garden-wallet">' + pic('sparkles') + ' ' + g.pollen + ' pollen' +
           '<span>' + pic('honey') + ' ' + g.honey + ' honey</span></span>';
@@ -8297,9 +8451,9 @@
           gardenWildlifeSceneSvg(g) +
           gardenVisitorSceneSvg(g) +
           '<g filter="url(#garden-blend)">' + flowersSvg + '</g>' +
-          gardenSkyOverlaySvg(weather, tod) +
+          '<g pointer-events="none">' + gardenSkyOverlaySvg(weather, tod) +
           '<rect y="-75" width="800" height="600" fill="url(#garden-light)"/>' +
-          '<rect y="-75" width="800" height="600" fill="url(#garden-vignette)"/>' +
+          '<rect y="-75" width="800" height="600" fill="url(#garden-vignette)"/></g>' +
           '</g></svg>';
         // Bees: flying by day, tucked in asleep at night. The Queen
         // watches over the streak, crown glow growing with it.
@@ -8335,7 +8489,7 @@
           });
           var queen = document.createElement("span");
           queen.className = "garden-queen";
-          var queenSize = 38 + Math.min(12, streakDays);
+          var queenSize = Math.round((38 + Math.min(12, streakDays)) * 0.7);
           queen.style.width = queenSize + "px";
           queen.style.height = queenSize + "px";
           queen.innerHTML = gardenBeeSvg(gardenSpeciesById("queen"), skinAcc);
@@ -9061,7 +9215,7 @@
         { view: "goals", title: "Weekly Goals", icon: pic('target'), sub: "Set a goal & watch the bar fill up", kw: "goals weekly targets progress aim" },
         { view: "rewards", title: "Streaks & Rewards", icon: pic('flame'), sub: "Your streak, XP, level & badges", kw: "streak rewards xp level badges points fire" },
         { view: "rewards", title: "Buzzy's Wardrobe", icon: pic('dress'), sub: "Dress Buzzy with XP — hats, glasses, scarves & more", kw: "wardrobe outfits dress buzzy hat glasses scarf cape costume clothes buy xp party beanie graduation flower crown sunglasses star bow tie superhero" },
-        { view: "garden", title: "Bee Garden", icon: pic('blossom'), sub: "Your living hive — plants, giant tree, quests, weather & Honey Shop", kw: "bee garden hive flowers bloom nectar pollen honey shop seeds decorations skins themes music tree weather quest care wildlife visitors bees hatch species rare seasonal share snapshot friends visit ecosystem sunflower oak bamboo roses money wildflowers queen worker builder scout" },
+        { view: "garden", title: "Bee Garden", icon: pic('blossom'), sub: "Your living hive — plants, giant tree, quests, weather & Honey Shop", kw: "bee garden hive flowers bloom nectar pollen honey shop seeds decorations skins themes music tree weather quest care wildlife visitors bees hatch species rare seasonal share snapshot friends visit ecosystem sunflower oak bamboo roses money wildflowers queen worker builder scout drag arrange move decorations layout reset" },
         { view: "stats", title: "Study Stats", icon: pic('chart'), sub: "Your focus minutes chart for this week", kw: "study stats chart graph focus minutes week time progress" },
         { view: "games", title: "Games — Learn & Play", icon: pic('controller'), sub: "Study games first, break games after studying", kw: "games play fun learn arcade" },
         { view: "games", game: "flash", title: "Flashcard Flip", icon: pic('cards'), sub: "Games · Make your own study cards", kw: "flashcard flip cards quiz yourself study cards" },
@@ -10010,8 +10164,8 @@
             a: "XP is how DueBee cheers you on! You earn <b>+10 XP</b> per homework checked off, <b>+15</b> per finished focus timer, <b>+5</b> per to-do, plus bonus XP from games and the Reward Wheel. XP fills your <b>level bar</b> — level up and you unlock new <b>badges</b>! You can also <b>spend XP</b> in my wardrobe — see the outfits question below!",
             more: ["streaks", "wheel", "unlock", "outfits"] },
           { id: "garden", chip: "What is the Bee Garden?", view: "garden",
-            keys: ["bee garden", "garden", "hive", "flowers", "flower", "nectar", "pollen", "honey shop", "shop", "seeds", "plant", "plants", "sunflower", "oak", "bamboo", "roses", "money tree", "wildflower", "giant tree", "tree level", "weather", "rain", "rainbow", "quest", "care quest", "wildlife", "butterflies", "visitor", "visitors", "bee skin", "skins", "garden theme", "garden music", "worker bee", "builder bee", "scout bee", "queen bee", "honey jar", "hatch", "rare bee", "species", "seasonal", "decorations", "share my hive", "friends visit", "visit my hive"],
-            a: "The <b>Bee Garden</b> is your living hive on its own big page! " + pic('blossom') + " Finish homework, a to-do, a focus session, a quiz or a new note and a <b>flower blooms</b> while you earn <b>nectar</b> (100 fills a honey jar), <b>pollen</b> to grow your category plants — sunflowers for school, oaks for work, bamboo for fitness, roses for personal, money trees for finance, wildflowers for creativity — and <b>honey</b> to spend in the <b>Honey Shop</b> on seeds, decorations, bee skins, themes and gentle music. Your <b>giant tree</b> grows to a Magical Tree, celebrates, then levels up and starts again as a sapling (everything else stays). Garden <b>weather</b> mirrors your day, a gentle <b>care quest</b> always waits, wildlife moves in, and visitors leave gifts. The <b>Queen</b> watches your streak, and the legendary Aurora Queen hatches at 30 days. Flowers never die, even on a missed day!",
+            keys: ["bee garden", "garden", "hive", "flowers", "flower", "nectar", "pollen", "honey shop", "shop", "seeds", "plant", "plants", "sunflower", "oak", "bamboo", "roses", "money tree", "wildflower", "giant tree", "tree level", "weather", "rain", "rainbow", "quest", "care quest", "wildlife", "butterflies", "visitor", "visitors", "bee skin", "skins", "garden theme", "garden music", "worker bee", "builder bee", "scout bee", "queen bee", "honey jar", "hatch", "rare bee", "species", "seasonal", "decorations", "share my hive", "friends visit", "visit my hive", "move decorations", "drag", "arrange", "rearrange", "layout", "move bench", "move fountain"],
+            a: "The <b>Bee Garden</b> is your living hive on its own big page! " + pic('blossom') + " Finish homework, a to-do, a focus session, a quiz or a new note and a <b>flower blooms</b> while you earn <b>nectar</b> (100 fills a honey jar), <b>pollen</b> to grow your category plants — sunflowers for school, oaks for work, bamboo for fitness, roses for personal, money trees for finance, wildflowers for creativity — and <b>honey</b> to spend in the <b>Honey Shop</b> on seeds, decorations, bee skins, themes and gentle music. Your <b>giant tree</b> grows to a Magical Tree, celebrates, then levels up and starts again as a sapling (everything else stays). Garden <b>weather</b> mirrors your day, a gentle <b>care quest</b> always waits, wildlife moves in, and visitors leave gifts. The <b>Queen</b> watches your streak, and the legendary Aurora Queen hatches at 30 days. Flowers never die, even on a missed day! And you can <b>drag your decorations</b> around the garden to arrange it your way — DueBee remembers your layout, and <b>Reset layout</b> under the garden puts everything back.",
             more: ["streaks", "xp", "rewards"] },
           { id: "outfits", chip: "How do Buzzy's outfits work?", view: "rewards",
             keys: ["outfit", "outfits", "wardrobe", "dress buzzy", "buzzy clothes", "hat for buzzy", "buy outfit", "costume", "dress up", "party hat", "sunglasses for buzzy"],
