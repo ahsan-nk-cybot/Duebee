@@ -2480,6 +2480,130 @@
 .garden-share p{margin:0;font-size:13.5px;font-weight:700;line-height:1.55;color:#FFE9A8}
 .garden-share .btn-add{margin-top:.8rem}
 .garden-share-preview{margin-top:.85rem;max-width:230px;border-radius:16px;border:2px solid #FFD968;display:block}
+/* ---------- Bee Garden v2: immersive page, economy, quests ---------- */
+#view-garden{width:min(97vw,112rem);max-width:none;margin-left:calc(50% - min(48.5vw,56rem))}
+#view-garden .garden-card{padding:1rem clamp(.6rem,2vw,1.4rem) 1.4rem}
+#garden .sec-head{align-items:flex-start;gap:.7rem}
+#garden .sec-head .left{flex:1;min-width:0}
+#garden .sec-head h2{white-space:nowrap}
+#garden .badge{flex:0 0 auto}
+.garden-scene{height:min(66vh,40rem);min-height:340px;border-radius:28px}
+.garden-scene svg.garden-backdrop{width:100%;height:100%}
+.garden-weather-pill{position:absolute;bottom:.7rem;left:.7rem;z-index:5;display:inline-flex;align-items:center;gap:.4rem;max-width:calc(100% - 1.4rem);background:rgba(255,251,235,.94);color:#5C430F;font-weight:900;font-size:13px;padding:.45rem .8rem;border-radius:999px;border:1.5px solid #EFDBA0}
+.garden-weather-pill .pic-icon{width:17px;height:17px;flex:0 0 auto}
+.garden-wallet-pill{position:absolute;top:3.1rem;right:.7rem;z-index:5;display:inline-flex;align-items:center;gap:.55rem;background:rgba(56,38,10,.85);color:#FFE9A8;font-weight:900;font-size:13px;padding:.42rem .8rem;border-radius:999px}
+.garden-wallet-pill .pic-icon{width:16px;height:16px;vertical-align:-3px}
+.garden-queen{position:absolute;z-index:4;right:19%;top:25%;pointer-events:none;filter:drop-shadow(0 0 10px rgba(245,184,30,.75)) drop-shadow(0 5px 6px rgba(56,38,10,.3));animation:gardenFlyC 12s ease-in-out infinite alternate}
+.garden-queen svg{width:100%;height:100%;display:block}
+.garden-queen-tag{position:absolute;right:calc(19% - 8px);top:calc(25% + 78px);z-index:5;background:rgba(56,38,10,.85);color:#FFD968;font-weight:900;font-size:11.5px;padding:.28rem .65rem;border-radius:999px;white-space:nowrap}
+.garden-topgrid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:.7rem;margin-top:.9rem}
+.garden-panel{background:linear-gradient(160deg,#FFFDF4,#FFF6DE);border:1.5px solid #EFDBA0;border-radius:20px;padding:.9rem 1rem}
+.garden-panel h3{margin:0 0 .35rem;font-size:15.5px;color:#38260A;display:flex;align-items:center;gap:.45rem}
+.garden-panel h3 .pic-icon{width:21px;height:21px}
+.garden-panel p{margin:.2rem 0;font-size:13.5px;font-weight:700;color:#5C430F;line-height:1.55}
+.garden-panel .gp-small{font-size:12.5px;color:#8A6A2F}
+.garden-quest-card{background:linear-gradient(135deg,#FFF3D2,#FFE3A3);border:2px solid #E9B44C}
+.garden-progress{height:13px;border-radius:999px;background:#F3E3B3;overflow:hidden;margin:.55rem 0 .35rem}
+.garden-progress>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#FFD968,#F5B81E,#7FB069);transition:width .7s ease}
+.garden-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1rem;border-radius:999px;border:1.5px solid #E9B44C;background:linear-gradient(180deg,#FFD968,#F5B81E);color:#38260A;font-weight:900;font-size:13.5px;cursor:pointer;margin-top:.55rem}
+.garden-btn:hover{filter:brightness(1.05)}
+.garden-btn.ghost{background:#FFFDF4;color:#5C430F}
+.garden-btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.35)}
+.garden-btn .pic-icon{width:17px;height:17px}
+.garden-plants{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
+.garden-plant-card{border:1.5px solid #EFDBA0;background:#FFFDF4;border-radius:20px;padding:.8rem;text-align:center}
+.garden-plant-card .pl-ico{width:64px;height:64px;margin:0 auto}
+.garden-plant-card .pl-ico svg{width:100%;height:100%}
+.garden-plant-card h4{margin:.3rem 0 .15rem;font-size:14.5px;color:#38260A}
+.garden-plant-card p{margin:.15rem 0;font-size:12.5px;font-weight:700;color:#7A5B17;line-height:1.45}
+.garden-plant-card .garden-btn{width:100%;padding:.5rem .4rem;font-size:12.5px}
+.garden-shop-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.2rem 0 .7rem}
+.garden-wallet{display:inline-flex;gap:.8rem;align-items:center;background:#38260A;color:#FFE9A8;font-weight:900;font-size:14px;padding:.55rem 1rem;border-radius:999px}
+.garden-wallet .pic-icon{width:18px;height:18px;vertical-align:-4px}
+.garden-shop-tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.garden-shop-tab{min-height:44px;padding:.5rem .95rem;border-radius:999px;border:1.5px solid #EFDBA0;background:#FFFDF4;color:#5C430F;font-weight:900;font-size:13px;cursor:pointer}
+.garden-shop-tab.on{background:linear-gradient(180deg,#FFD968,#F5B81E);border-color:#E9B44C;color:#38260A}
+.garden-shop{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}
+.garden-shop-item{text-align:center;border:1.5px solid #EFDBA0;background:#FFFDF4;border-radius:20px;padding:.8rem .55rem;display:flex;flex-direction:column;align-items:center}
+.garden-shop-item.locked{opacity:.72;background:#FAF6EA}
+.garden-shop-item .dc-ico{width:58px;height:58px}
+.garden-shop-item .dc-ico svg{width:100%;height:100%}
+.garden-shop-item strong{display:block;font-size:13.5px;color:#38260A;margin-top:.35rem;line-height:1.3}
+.garden-shop-item small{display:block;font-size:11.5px;font-weight:700;color:#8A6A2F;margin-top:.2rem;line-height:1.4;flex:1}
+.garden-shop-item .garden-btn{width:100%;font-size:12.5px;padding:.5rem .35rem}
+.garden-jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}
+.garden-job-card{border:1.5px solid #EFDBA0;background:#FFFDF4;border-radius:20px;padding:.8rem;text-align:center}
+.garden-job-card .sp-bee{width:54px;height:54px;margin:0 auto;display:block}
+.garden-job-card .sp-bee svg{width:100%;height:100%}
+.garden-job-card h4{margin:.3rem 0 .15rem;font-size:14px;color:#38260A}
+.garden-job-card p{margin:.15rem 0;font-size:12.5px;font-weight:700;color:#7A5B17;line-height:1.45}
+.garden-wildlife{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}
+.garden-wild-item{text-align:center;border:1.5px solid #EFDBA0;background:#FFFDF4;border-radius:18px;padding:.7rem .4rem}
+.garden-wild-item.locked{opacity:.65;background:#FAF6EA}
+.garden-wild-item .dc-ico{width:54px;height:54px;margin:0 auto}
+.garden-wild-item .dc-ico svg{width:100%;height:100%}
+.garden-wild-item.locked .dc-ico svg{filter:grayscale(1) opacity(.5)}
+.garden-wild-item strong{display:block;font-size:13px;color:#38260A;margin-top:.3rem}
+.garden-wild-item small{display:block;font-size:11.5px;font-weight:700;color:#8A6A2F;margin-top:.15rem;line-height:1.35}
+.garden-species{grid-template-columns:repeat(3,1fr)}
+.todo-cat-chip{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;background:#FFF3D2;color:#8A6A2F;border:1px solid #EFDBA0;border-radius:999px;padding:.12rem .5rem;margin-left:.45rem;vertical-align:2px;white-space:nowrap}
+.todo-form{flex-wrap:wrap}
+#todo-category{min-height:44px;border-radius:999px;border:1.5px solid #EFDBA0;background:#FFFDF4;color:#5C430F;font-weight:800;font-size:13.5px;padding:.5rem .7rem}
+.gw-drift{animation:gwDrift 6s ease-in-out infinite alternate}
+.gw-hop{animation:gwHop 2.6s ease-in-out infinite}
+.gw-sway{transform-box:fill-box;transform-origin:50% 100%;animation:gwSway 5s ease-in-out infinite alternate}
+.gw-glow{animation:gwGlow 3.2s ease-in-out infinite alternate}
+.gw-rain{animation:gwRain 1.1s linear infinite}
+.gw-snow{animation:gwSnow 5s linear infinite}
+.gw-leaf-fall{animation:gwLeaf 6s ease-in-out infinite}
+.quest-glow-ring{animation:gwGlow 1.6s ease-in-out infinite alternate}
+@keyframes gwDrift{from{transform:translate(0,0)}to{transform:translate(26px,-10px)}}
+@keyframes gwHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes gwSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes gwGlow{from{opacity:.45}to{opacity:1}}
+@keyframes gwRain{from{transform:translateY(-14px)}to{transform:translateY(26px)}}
+@keyframes gwSnow{from{transform:translateY(-10px)}to{transform:translateY(34px)}}
+@keyframes gwLeaf{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-22px,44px) rotate(40deg)}100%{transform:translate(6px,92px) rotate(80deg)}}
+@media (max-width:900px){
+  .garden-topgrid{grid-template-columns:1fr}
+  .garden-plants{grid-template-columns:repeat(2,1fr)}
+  .garden-shop{grid-template-columns:repeat(3,1fr)}
+  .garden-jobs{grid-template-columns:repeat(2,1fr)}
+  .garden-wildlife{grid-template-columns:repeat(3,1fr)}
+  .garden-species{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  #garden .sec-head{flex-wrap:wrap}
+  #garden .badge{display:none}
+  .garden-scene{height:min(48vh,24rem);min-height:320px;border-radius:22px}
+  .garden-plants{grid-template-columns:repeat(2,1fr)}
+  .garden-shop{grid-template-columns:repeat(2,1fr)}
+  .garden-wildlife{grid-template-columns:repeat(2,1fr)}
+  .garden-species{grid-template-columns:1fr}
+  .garden-queen-tag{display:none}
+  .garden-weather-pill{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .garden-queen,.gw-drift,.gw-hop,.gw-sway,.gw-glow,.gw-rain,.gw-snow,.gw-leaf-fall,.quest-glow-ring{animation:none!important}
+  .garden-progress>div{transition:none}
+}
+.garden-time-pill{position:absolute;bottom:.7rem;right:.7rem;z-index:5;display:inline-flex;align-items:center;gap:.4rem;background:rgba(56,38,10,.85);color:#FFE9A8;font-weight:900;font-size:13px;padding:.45rem .8rem;border-radius:999px}
+.garden-time-pill .pic-icon{width:17px;height:17px}
+.garden-sleeping-bee{position:absolute;z-index:4;width:40px;height:40px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(20,26,60,.4))}
+.garden-sleeping-bee svg{width:100%;height:100%;display:block}
+.garden-zzz{position:absolute;z-index:5;color:#DCE6FF;font-weight:900;font-size:15px;letter-spacing:.08em;text-shadow:0 2px 6px rgba(20,26,60,.7);animation:gwGlow 2.6s ease-in-out infinite alternate}
+.gw-petal{animation:gwPetal 9s ease-in-out infinite}
+.gw-firefly{animation:gwGlow 2.2s ease-in-out infinite alternate}
+.garden-confetti{position:absolute;z-index:7;width:10px;height:16px;border-radius:3px;pointer-events:none;animation:gardenConfetti 2.6s ease-in forwards}
+@keyframes gwPetal{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(70px,36px) rotate(70deg)}100%{transform:translate(150px,84px) rotate(150deg)}}
+@keyframes gardenConfetti{0%{transform:translateY(-30px) rotate(0deg);opacity:0}12%{opacity:1}100%{transform:translateY(320px) rotate(560deg);opacity:0}}
+@media (max-width:560px){.garden-time-pill{font-size:12px;bottom:3.2rem}}
+@media (prefers-reduced-motion:reduce){.gw-petal,.gw-firefly,.garden-confetti,.garden-zzz{animation:none!important}.garden-confetti{display:none}}
+.garden-bee{width:64px;height:64px}
+.garden-species-card .sp-bee{width:66px;height:66px}
+.garden-job-card .sp-bee{width:62px;height:62px}
+@media (max-width:560px){.garden-bee{width:44px;height:44px}}
+
 @media (max-width:560px){
   .garden-stats{grid-template-columns:repeat(2,1fr)}
   .garden-species{grid-template-columns:1fr}
@@ -2811,7 +2935,7 @@
             <button type="button" class="home-tile ht-amber" data-goto="notes"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-note"/></svg></span><strong>Notes</strong><small>Quick notes by subject — so good ideas don&rsquo;t get lost</small><span class="ht-count" id="tile-count-notes" hidden></span></button>
             <button type="button" class="home-tile ht-amber" data-goto="goals"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span><strong>Weekly Goals</strong><small>Set a goal and watch the bar fill up</small><span class="ht-count" id="tile-count-goals" hidden></span></button>
             <button type="button" class="home-tile ht-amber" data-goto="rewards"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span><strong>Streaks &amp; Rewards</strong><small>Your streak, XP, level &amp; badges</small></button>
-            <button type="button" class="home-tile ht-amber" data-goto="garden"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-blossom"/></svg></span><strong>Bee Garden</strong><small>Your living hive — flowers bloom as you finish work</small></button>
+            <button type="button" class="home-tile ht-amber" data-goto="garden"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-blossom"/></svg></span><strong>Bee Garden</strong><small id="garden-tile-nudge">Your living hive — flowers bloom as you finish work</small></button>
             <button type="button" class="home-tile ht-green" data-goto="stats"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg></span><strong>Study Stats</strong><small>Your focus minutes this week, day by day</small><span class="ht-count" id="tile-count-stats" hidden></span></button>
             <button type="button" class="home-tile ht-purple" data-goto="games"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-controller"/></svg></span><strong>Games</strong><small>Learning games — study first, play second</small></button>
             <button type="button" class="home-tile ht-rose" data-goto="calendar" data-goto-target="import"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg></span><strong>Import from Canvas</strong><small>Bring your school schedule in</small></button>
@@ -3035,6 +3159,15 @@
               <form class="todo-form" id="todo-form" style="margin-top:1.25rem">
                 <label class="sr-only" for="todo-input">New to-do</label>
                 <input class="input grow" id="todo-input" type="text" maxlength="120" placeholder="Add a task — e.g. Pack gym clothes" />
+                <label class="sr-only" for="todo-category">To-do category for your Bee Garden plant</label>
+                <select id="todo-category" aria-label="To-do category">
+                  <option value="work" selected>Work</option>
+                  <option value="personal">Personal</option>
+                  <option value="finance">Finance</option>
+                  <option value="fitness">Fitness</option>
+                  <option value="creativity">Creativity</option>
+                  <option value="school">School</option>
+                </select>
                 <button type="submit" class="btn-add btn-green">+ Add</button>
               </form>
               <p class="err" id="todo-err" hidden></p>
@@ -3361,27 +3494,45 @@
           <div style="margin-top:1.25rem">
           <!-- BEE GARDEN — a living ecosystem that grows with finished work -->
           <section class="card garden-card" id="garden" aria-label="Bee Garden">
-            <div class="sec-head"><div class="left"><span class="sec-ico amber"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-blossom"/></svg></span><div><h2>Bee Garden</h2><p class="sub">Your living hive — finish work, flowers bloom, bees collect nectar</p></div></div><span class="badge amber" id="garden-badge">Your hive</span></div>
+            <div class="sec-head"><div class="left"><span class="sec-ico amber"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-blossom"/></svg></span><div><h2>Bee Garden</h2><p class="sub">Your living hive — finish work, flowers bloom, bees collect nectar, pollen and honey</p></div></div><span class="badge amber" id="garden-badge">Your hive</span></div>
             <div class="garden-scene" id="garden-scene" role="img" aria-label="Your bee garden scene"></div>
+            <div class="garden-topgrid">
+              <div class="garden-panel garden-quest-card" id="garden-quest"></div>
+              <div class="garden-panel" id="garden-tree"></div>
+              <div class="garden-panel" id="garden-visitor"></div>
+            </div>
             <div class="garden-stats" id="garden-stats"></div>
             <div class="garden-jarbar" id="garden-jarbar"></div>
             <div class="garden-hatch" id="garden-hatch"></div>
+            <h3 class="garden-subhead"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg> Your category plants</h3>
+            <p class="garden-subnote">Each kind of work grows its own plant: school grows sunflowers, work grows oak trees, fitness grows bamboo, personal grows roses, finance grows money trees, and creativity grows wildflowers. Finish work to grow them, or spend pollen to help them along. Plant extra seeds from the shop.</p>
+            <div class="garden-plants" id="garden-plants"></div>
+            <h3 class="garden-subhead"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-honey"/></svg> Honey Shop</h3>
+            <p class="garden-subnote">Spend honey — never real money — on seeds, decorations, bee skins, garden themes, gentle music and seasonal treasures. Your Builder bee unlocks fancier decorations as you collect more of them.</p>
+            <div id="garden-shop"></div>
+            <h3 class="garden-subhead"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-tools"/></svg> Bee jobs</h3>
+            <p class="garden-subnote">Every bee has a job. Worker bees love busy days, the Builder bee unlocks decorations, the Scout bee finds hidden treasures, and the Queen watches over your streak. Baby bees hatch at streak milestones.</p>
+            <div class="garden-jobs" id="garden-jobs"></div>
+            <h3 class="garden-subhead"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-butterfly"/></svg> Garden wildlife</h3>
+            <p class="garden-subnote">As your garden grows, wild friends move in — butterflies first, then ladybugs, frogs, rabbits, birds, foxes and even deer. They are a picture of how much you have finished.</p>
+            <div class="garden-wildlife" id="garden-wildlife"></div>
             <h3 class="garden-subhead"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-bee"/></svg> Your bee species</h3>
-            <p class="garden-subnote">Different bees look after different parts of your day. School bees love homework and quizzes, Work bees love to-dos and chores, and Fitness bees love focus sessions and active breaks. Feed a species nectar to level it up. Rare bees only appear in their season — and one legendary bee is waiting for a very special streak.</p>
+            <p class="garden-subnote" id="garden-species-note">Different bees look after different parts of your day. Feed a species nectar to level it up. Rare bees only appear in their season — and one legendary bee is waiting for a very special streak.</p>
             <div class="garden-species" id="garden-species"></div>
             <h3 class="garden-subhead"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg> Seasonal decorations shelf</h3>
             <p class="garden-subnote" id="garden-decor-note">Every season brings a special decoration. Finish work during a season to earn it — decorations are yours forever, even after the season changes.</p>
             <div class="garden-decor" id="garden-decor"></div>
             <h3 class="garden-subhead"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-honey"/></svg> Your hive story</h3>
-            <p class="garden-subnote">No two hives grow the same way. Your flowers keep the colors of the subjects you finished, your hive grows as you fill honey jars, and this story remembers how it all happened.</p>
+            <p class="garden-subnote">No two hives grow the same way. Your flowers keep the colors of the subjects you finished, your giant tree and hive grow as you work, and this story remembers how it all happened.</p>
             <div class="garden-story" id="garden-story"></div>
             <ul class="garden-timeline" id="garden-timeline"></ul>
             <div class="garden-share">
               <h4><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-family"/></svg> Share my hive</h4>
-              <p>Make a snapshot card of your garden to send to friends. It shows your hive, flowers, bees and stats only — never your homework. Friend visits, where friends can walk around your real hive, are coming soon.</p>
+              <p>Make a snapshot card of your garden to send to friends. It shows your tree, hive, flowers, bees and stats only — never your homework. Friend visits, where friends can walk around your real hive, are coming soon.</p>
               <button type="button" class="btn-add btn-amber" id="garden-share-btn">Make my hive snapshot</button>
               <div id="garden-share-out"></div>
             </div>
+          </section>
           </section>
           </div>
 
@@ -3561,8 +3712,9 @@
             </div>
             <div class="help-block">
               <h3><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-blossom"/></svg> Bee Garden</h3>
-              <p><span class="lab">What it does:</span> your living hive! Every time you finish homework, a to-do, a focus session or a quiz, a <b>flower blooms</b> in your garden — colored by the subject you finished — and your bees collect <b>nectar</b>. Every 100 nectar fills a <b>honey jar</b>, and jars grow your hive through tiers, from Cozy Hive to Royal Hive. Flowers never die, even if you miss a day.</p>
-              <p><span class="lab">Bees &amp; seasons:</span> <b>School bees</b> collect from homework and quizzes, <b>Work bees</b> from to-dos, and <b>Fitness bees</b> from focus sessions and active breaks — feed a species nectar to level it up. New bees <b>hatch at streak milestones</b> (3, 7, 14, 30 days and beyond). Each season changes the garden scene and brings a special decoration to earn, plus a <b>rare seasonal bee</b> — and one legendary queen bee waits for a 30-day streak. Over the months your hive becomes completely unique: a picture of your productivity history.</p>
+              <p><span class="lab">What it does:</span> your living hive on its own big page! Every time you finish homework, a to-do, a focus session, a quiz or a new note, a <b>flower blooms</b> — colored by the subject — and you earn <b>nectar</b> (100 fills a honey jar and grows your hive), <b>pollen</b> to grow your category plants, and <b>honey</b> to spend in the Honey Shop. Flowers never die, even if you miss a day.</p>
+              <p><span class="lab">Plants, tree &amp; weather:</span> school grows <b>sunflowers</b>, work grows <b>oak trees</b>, fitness grows <b>bamboo</b>, personal grows <b>roses</b>, finance grows <b>money trees</b> and creativity grows <b>wildflowers</b> — pick a category when you add a to-do. Your <b>giant tree</b> grows from sapling to Magical Tree, celebrates, then levels up and starts again (everything else stays). Garden <b>weather</b> mirrors your day — sunshine when you finish, gentle rain when lots is overdue, a rainbow for a huge streak, plus holiday touches — and the garden changes with the <b>time of day</b>: dew in the morning, fireflies in the evening, sleeping bees at night.</p>
+              <p><span class="lab">Bees, quests &amp; shop:</span> bees have <b>jobs</b> — Worker, Builder, Scout and the Queen who watches your streak — and baby bees <b>hatch at streak milestones</b>. A gentle <b>care quest</b> always waits (water a thirsty plant, help the Worker bee), wild friends like butterflies and rabbits move in as you finish more, and visitors sometimes leave gifts. Spend honey on <b>seeds, decorations, bee skins, themes, music and seasonal treasures</b> — never real money.</p>
               <p><span class="lab">Friends:</span> tap <b>Share my hive</b> in the garden to make a snapshot card you can send to friends — it shows your garden and stats only, never your homework. Real friend visits, where friends can walk around your hive, are coming soon.</p>
               <button type="button" class="help-open-link" data-goto="garden">Open Bee Garden →</button>
             </div>
@@ -4275,7 +4427,8 @@
           return '<li class="todo-item' + (t.done ? " done" : "") + '">' +
             '<input type="checkbox" data-todo-toggle="' + t.id + '"' + (t.done ? " checked" : "") +
               ' aria-label="Mark ' + esc(t.text) + ' done" />' +
-            '<span class="txt">' + esc(t.text) + "</span>" +
+            '<span class="txt">' + esc(t.text) +
+              '<span class="todo-cat-chip">' + esc({school:"School",work:"Work",fitness:"Fitness",personal:"Personal",finance:"Finance",creativity:"Creativity"}[t.category] || "Work") + '</span></span>' +
             '<button type="button" class="del" data-todo-del="' + t.id + '" aria-label="Delete ' + esc(t.text) + '">' + pic('close') + '</button></li>';
         }).join("");
       }
@@ -4283,7 +4436,7 @@
         var id = e.target.getAttribute("data-todo-toggle");
         if (id) {
           var t = state.todos.find(function (x) { return x.id === Number(id); });
-          if (t) { var wasTodoDone = t.done; t.done = e.target.checked; if (t.done && !wasTodoDone) gardenReward("work", "To-Do", 3, "to-do"); renderAll(); }
+          if (t) { var wasTodoDone = t.done; t.done = e.target.checked; if (t.done && !wasTodoDone) gardenReward(t.category || "work", "To-Do", 3, "to-do"); renderAll(); }
         }
       });
       document.getElementById("todo-list").addEventListener("click", function (e) {
@@ -4303,7 +4456,7 @@
         var text = todoInput.value.trim();
         if (!text) { todoErr.textContent = "Oops — type a little task first, then tap Add."; todoErr.hidden = false; return; }
         todoErr.hidden = true;
-        state.todos.push({ id: nid(), text: text, done: false });
+        state.todos.push({ id: nid(), text: text, done: false, category: (document.getElementById("todo-category") || {}).value || "work" });
         todoInput.value = "";
         renderAll();
       });
@@ -4384,14 +4537,18 @@
         if (!title) { noteErr.textContent = "Oops — give your note a short title first, then tap Add."; noteErr.hidden = false; return; }
         if (!text) { noteErr.textContent = "Oops — write a few words for your note first, then tap Add."; noteErr.hidden = false; return; }
         noteErr.hidden = true;
+        var createdNote = false;
         if (editingNoteId !== null) {
           var existing = state.notes.find(function (x) { return x.id === editingNoteId; });
           if (existing) { existing.subject = noteSubjectSel.value; existing.title = title; existing.text = text; }
         } else {
           state.notes.push({ id: nid(), subject: noteSubjectSel.value, title: title, text: text });
+          createdNote = true;
         }
+        var newNoteSubject = noteSubjectSel.value;
         resetNoteForm();
         renderAll();
+        if (createdNote) gardenReward("creativity", newNoteSubject, 3, "new note");
       });
       noteCancelBtn.addEventListener("click", function () { resetNoteForm(); });
       document.getElementById("note-search").addEventListener("input", function (e) {
@@ -5935,7 +6092,7 @@
         var isBest = !prev || score > prev.score;
         if (isBest) noteQuizBests[nqState.noteId] = { score: score, total: total };
         if (score > 0) bonusXP += score * 5;
-        gardenReward("school", note ? note.subject : "Quiz", 8, "Quiz Me");
+        gardenReward("creativity", note ? note.subject : "Quiz", 8, "Quiz Me");
         var best = noteQuizBests[nqState.noteId];
         document.getElementById("nq-best").innerHTML = "Quiz Me · " + esc(note ? note.title : "Your note") + " · " + pic('trophy') + " Best: " + best.score + "/" + best.total;
         document.getElementById("nq-body").innerHTML =
@@ -6092,15 +6249,18 @@
       // nothing is ever taken away for a missed day.
       var GARDEN_SPECIES = [
         { id: "scholar", name: "Scholar Bee", cat: "school", rarity: "common", body: "#FFD968", stripe: "#5C430F", wing: "#FFFFFF", role: "School bee — collects nectar from homework and quizzes.", hint: "Lives in your hive from day one." },
-        { id: "worker", name: "Worker Bee", cat: "work", rarity: "common", body: "#F5B81E", stripe: "#38260A", wing: "#FFF3D2", role: "Work bee — collects nectar from to-dos and chores.", hint: "Lives in your hive from day one." },
+        { id: "worker", name: "Worker Bee", cat: "work", rarity: "common", body: "#F5B81E", stripe: "#38260A", wing: "#FFF3D2", role: "Work bee — collects nectar from to-dos and chores.", job: "Worker — 3 completions in a day earns a +6 honey bonus.", hint: "Lives in your hive from day one." },
         { id: "sprinter", name: "Sprinter Bee", cat: "fitness", rarity: "common", body: "#7FC8BC", stripe: "#1F5C52", wing: "#FFFFFF", role: "Fitness bee — collects nectar from focus sessions and active breaks.", hint: "Lives in your hive from day one." },
+        { id: "rose", name: "Rose Bee", cat: "personal", rarity: "common", body: "#F6B8C8", stripe: "#A63D5E", wing: "#FFFFFF", role: "Personal bee — tends your roses when you finish personal to-dos.", hint: "Finish a personal to-do and she will join." },
+        { id: "coin", name: "Coin Bee", cat: "finance", rarity: "common", body: "#FFE066", stripe: "#8A6A2F", wing: "#FFF3D2", role: "Finance bee — guards your money trees and honey savings.", hint: "Finish a finance to-do and he will join." },
+        { id: "wildflower", name: "Wildflower Bee", cat: "creativity", rarity: "common", body: "#C9BFF0", stripe: "#5B4A8A", wing: "#FFFFFF", role: "Creativity bee — dances over wildflowers when you write notes and quiz yourself.", hint: "Write a note or finish Quiz Me and she will join." },
         { id: "frost", name: "Frost Bee", cat: "winter", rarity: "rare", body: "#D9EEF9", stripe: "#2F5D8A", wing: "#FFFFFF", role: "Winter visitor — appears when your garden is busy in the snow.", hint: "Finish 15 things during winter." },
         { id: "blossom", name: "Blossom Bee", cat: "spring", rarity: "rare", body: "#F6B8C8", stripe: "#A63D5E", wing: "#FFFFFF", role: "Spring visitor — arrives with the first blossoms.", hint: "Finish 15 things during spring." },
         { id: "sunflower", name: "Sunflower Bee", cat: "summer", rarity: "rare", body: "#FFC93C", stripe: "#7A4A12", wing: "#FFF3D2", role: "Summer visitor — follows the sunflowers.", hint: "Finish 15 things during summer." },
         { id: "maple", name: "Maple Bee", cat: "autumn", rarity: "rare", body: "#F2994A", stripe: "#7A3410", wing: "#FFE9A8", role: "Autumn visitor — drifts in with the falling leaves.", hint: "Finish 15 things during autumn." },
-        { id: "queen", name: "Aurora Queen Bee", cat: "legendary", rarity: "legendary", body: "#FFD968", stripe: "#6B4FA1", wing: "#EDE7FB", role: "Legendary queen — hatches for a truly royal streak.", hint: "Reach a 30-day study streak." }
+        { id: "queen", name: "Aurora Queen Bee", cat: "legendary", rarity: "legendary", body: "#FFD968", stripe: "#6B4FA1", wing: "#EDE7FB", role: "Legendary Aurora Queen — the Queen\u2019s royal form, hatching for a truly royal streak.", job: "Queen — represents your streak; her crown glows brighter every day.", hint: "Reach a 30-day study streak." }
       ];
-      var GARDEN_CAT_SPECIES = { school: "scholar", work: "worker", fitness: "sprinter" };
+      var GARDEN_CAT_SPECIES = { school: "scholar", work: "worker", fitness: "sprinter", personal: "rose", finance: "coin", creativity: "wildflower" };
       var GARDEN_SEASON_SPECIES = { winter: "frost", spring: "blossom", summer: "sunflower", autumn: "maple" };
       var GARDEN_HATCH_MILESTONES = [3, 7, 14, 30, 60, 100];
       var GARDEN_BEE_NAMES = ["Pip", "Mabel", "Juno", "Clover", "Waffle", "Poppy", "Sunny", "Maple", "Biscuit", "Hazel", "Pesto", "Daisy", "Miso", "Bramble", "Toffee", "Wren"];
@@ -6119,9 +6279,9 @@
         "Other": { petal: "#FFD968", center: "#E8912D", type: "round" }
       };
       var GARDEN_SEASONS = {
-        winter: { label: "Winter in the garden", deco: "Snowy Pine", decoHint: "Finish 5 things this winter", sky1: "#DCEFFB", sky2: "#FFF6DE", hill: "#EFF6EE", hill2: "#DCEBDC" },
-        spring: { label: "Spring in the garden", deco: "Blossom Arch", decoHint: "Finish 5 things this spring", sky1: "#D9F2E4", sky2: "#FFF3D2", hill: "#BFE3B4", hill2: "#9CCB86" },
-        summer: { label: "Summer in the garden", deco: "Sunflower Patch", decoHint: "Finish 5 things this summer", sky1: "#BFE6FB", sky2: "#FFF0C2", hill: "#A8D98D", hill2: "#7FB069" },
+        winter: { label: "Winter in the garden", deco: "Snowy Pine", decoHint: "Finish 5 things this winter", sky1: "#BCDCF2", sky2: "#FFF6DE", hill: "#E4F0E2", hill2: "#C4DCC2" },
+        spring: { label: "Spring in the garden", deco: "Blossom Arch", decoHint: "Finish 5 things this spring", sky1: "#AEDCF2", sky2: "#FFF3D2", hill: "#A9D68F", hill2: "#76AC5E" },
+        summer: { label: "Summer in the garden", deco: "Sunflower Patch", decoHint: "Finish 5 things this summer", sky1: "#93D2F7", sky2: "#FFF0C2", hill: "#9BD184", hill2: "#6FA85A" },
         autumn: { label: "Autumn in the garden", deco: "Maple Leaf Pile", decoHint: "Finish 5 things this autumn", sky1: "#FBE3C2", sky2: "#FFF3D2", hill: "#E8C98F", hill2: "#D9A05E" }
       };
       function gardenSeasonOf(date) {
@@ -6138,10 +6298,225 @@
         if (season === "winter" && d.getMonth() === 11) year += 1; // Dec belongs to the winter ending next year
         return season + "-" + year;
       }
+      // ---------- Bee Garden v2: pollen + honey, plants, tree, weather ----------
+      var GARDEN_CATS = {
+        school: { label: "School", plant: "Sunflowers", plantOne: "sunflower", color: "#F5B81E" },
+        work: { label: "Work", plant: "Oak Trees", plantOne: "oak tree", color: "#5E8F4C" },
+        fitness: { label: "Fitness", plant: "Bamboo", plantOne: "bamboo", color: "#3E9C8F" },
+        personal: { label: "Personal", plant: "Roses", plantOne: "rose", color: "#E86A8A" },
+        finance: { label: "Finance", plant: "Money Trees", plantOne: "money tree", color: "#C99612" },
+        creativity: { label: "Creativity", plant: "Wildflowers", plantOne: "wildflower", color: "#9B8BD4" }
+      };
+      var GARDEN_CAT_KEYS = ["school", "work", "fitness", "personal", "finance", "creativity"];
+      var GARDEN_TREE_STAGES = [
+        { at: 0, name: "Sapling", line: "A tiny sapling, just waking up." },
+        { at: 60, name: "Small Tree", line: "Your tree is stretching its branches." },
+        { at: 200, name: "Mature Tree", line: "A strong, shady tree the bees love." },
+        { at: 500, name: "Fruit Tree", line: "Sweet fruit is ripening in the branches." },
+        { at: 1000, name: "Magical Tree", line: "Your tree glows with garden magic." }
+      ];
+      var GARDEN_THEMES = {
+        dawn: { name: "Honey Dawn", price: 0, sky1: null, sky2: null, hill: null, hill2: null, line: "Warm gold mornings, the classic garden." },
+        twilight: { name: "Twilight", price: 50, sky1: "#4A4470", sky2: "#E8A87C", hill: "#5E7A5A", hill2: "#48634A", line: "Purple dusk with a peachy glow." },
+        mint: { name: "Mint Meadow", price: 50, sky1: "#CDEEDD", sky2: "#FFF6DE", hill: "#A9DDB5", hill2: "#7FBF92", line: "Fresh mint greens all day long." },
+        berry: { name: "Berry Dusk", price: 50, sky1: "#7A4A7E", sky2: "#F2B8C6", hill: "#7A9A6B", hill2: "#5E7F52", line: "Berry-pink skies over the hive." }
+      };
+      var GARDEN_WILDLIFE = [
+        { id: "butterflies", name: "Butterflies", at: 5, line: "Fluttering over your first flowers." },
+        { id: "ladybugs", name: "Ladybugs", at: 15, line: "Tiny red garden guards." },
+        { id: "frogs", name: "Frogs", at: 30, line: "Hopping by the pond edge." },
+        { id: "rabbits", name: "Rabbits", at: 50, line: "Nibbling clover in the shade." },
+        { id: "birds", name: "Birds", at: 80, line: "Singing in your giant tree." },
+        { id: "foxes", name: "Foxes", at: 120, line: "A shy fox visits at golden hour." },
+        { id: "deer", name: "Deer", at: 180, line: "A gentle deer grazes by the fence." }
+      ];
+      // Shop catalog. Decor tiers are unlocked by the Builder bee:
+      // tier 1 needs 1 decoration owned, tier 2 needs 3, tier 3 needs 5.
+      var GARDEN_SHOP = [
+        { id: "bench", kind: "decor", name: "Garden Bench", price: 15, tier: 0, line: "A cozy seat for watching bees." },
+        { id: "lanterns", kind: "decor", name: "Honey Lanterns", price: 18, tier: 0, line: "Warm lights for dusky evenings." },
+        { id: "birdbath", kind: "decor", name: "Bird Bath", price: 20, tier: 0, line: "Birds splash, bees sip." },
+        { id: "stonepath", kind: "decor", name: "Stone Path", price: 22, tier: 0, line: "Stepping stones to the hive." },
+        { id: "beehotel", kind: "decor", name: "Bee Hotel", price: 30, tier: 1, line: "Tiny rooms for visiting bees." },
+        { id: "windmill", kind: "decor", name: "Windmill", price: 45, tier: 1, line: "Slow sails turn in the breeze." },
+        { id: "pond", kind: "decor", name: "Lily Pond", price: 50, tier: 2, line: "Frogs and dragonflies love it." },
+        { id: "fountain", kind: "decor", name: "Fountain", price: 60, tier: 2, line: "Sparkly water, happy bees." },
+        { id: "bridge", kind: "decor", name: "Little Bridge", price: 70, tier: 3, line: "Cross the stream in style." },
+        { id: "gazebo", kind: "decor", name: "Gazebo", price: 90, tier: 3, line: "A shady spot for lemonade." },
+        { id: "snowlanterns", kind: "seasonal", season: "winter", name: "Snowy Lanterns", price: 30, tier: 0, line: "Winter lights in the snow." },
+        { id: "blossomswing", kind: "seasonal", season: "spring", name: "Blossom Swing", price: 30, tier: 0, line: "Swing under spring blossoms." },
+        { id: "lemonade", kind: "seasonal", season: "summer", name: "Lemonade Stand", price: 30, tier: 0, line: "Summer sips for thirsty bees." },
+        { id: "pumpkins", kind: "seasonal", season: "autumn", name: "Pumpkin Patch", price: 30, tier: 0, line: "Round pumpkins for harvest days." },
+        { id: "skin-starry", kind: "skin", name: "Starry Wings", price: 40, line: "Your bees sparkle like the night sky." },
+        { id: "skin-rainbow", kind: "skin", name: "Rainbow Stripes", price: 40, line: "Rainbow stripes on every bee." },
+        { id: "skin-golden", kind: "skin", name: "Golden Glow", price: 40, line: "A warm golden halo for the hive." },
+        { id: "theme-twilight", kind: "theme", theme: "twilight", name: "Twilight Theme", price: 50, line: "Purple dusk skies." },
+        { id: "theme-mint", kind: "theme", theme: "mint", name: "Mint Meadow Theme", price: 50, line: "Fresh mint-green meadows." },
+        { id: "theme-berry", kind: "theme", theme: "berry", name: "Berry Dusk Theme", price: 50, line: "Berry-pink evening skies." },
+        { id: "music-meadow", kind: "music", name: "Morning Meadow Music", price: 35, notes: [523.25, 587.33, 659.25, 783.99, 659.25, 587.33], line: "Gentle morning chimes." },
+        { id: "music-rain", kind: "music", name: "Rainy Leaves Music", price: 35, notes: [392, 440, 523.25, 440, 349.23, 440], line: "Soft, sleepy leaf-drop tones." },
+        { id: "music-starlight", kind: "music", name: "Starlight Hum Music", price: 35, notes: [659.25, 783.99, 880, 783.99, 659.25, 587.33], line: "A twinkly evening hum." }
+      ];
+      var GARDEN_VISITORS = {
+        bluebird: { name: "Bluebird", icon: "bird", line: "A bluebird landed by the hive and left you a gift of honey.", claim: "Claim +8 honey" },
+        hedgehog: { name: "Hedgehog", icon: "sprout", line: "A hedgehog shuffled in carrying seeds on its spines.", claim: "Claim 2 seeds" },
+        butterfly: { name: "Butterfly", icon: "butterfly", line: "A butterfly danced over the flowerbeds and woke a special flower.", claim: "Claim the flower" },
+        frog: { name: "Frog", icon: "controller", line: "A frog hopped in, ready for a mini-game. Study first, play second!", claim: "Play a game" }
+      };
+      var gardenShopTab = "decor";
+      var gardenHourOverride = null;
+      var gardenWeatherOverride = null;
+      var gardenSeasonOverride = null;
+      var gardenConfettiUntil = 0;
+      var gardenQuestGlowUntil = 0;
+      var gardenMusic = { ctx: null, timer: null, playingId: null };
+      function gardenHash(str) {
+        var h = 0;
+        for (var i = 0; i < str.length; i++) h = ((h * 31) + str.charCodeAt(i)) >>> 0;
+        return h;
+      }
+      function gardenTreeThresholds(level) {
+        var scale = Math.pow(1.6, Math.max(0, (level || 1) - 1));
+        return GARDEN_TREE_STAGES.map(function (st) { return Math.round(st.at * scale); });
+      }
+      function gardenTreeStage(xp, level) {
+        var thresholds = gardenTreeThresholds(level || 1);
+        var idx = 0;
+        for (var i = 0; i < thresholds.length; i++) if (xp >= thresholds[i]) idx = i;
+        var cur = GARDEN_TREE_STAGES[idx];
+        var next = GARDEN_TREE_STAGES[idx + 1] || null;
+        return { idx: idx, name: cur.name, line: cur.line, at: thresholds[idx], level: level || 1,
+          magicalAt: thresholds[thresholds.length - 1],
+          nextAt: next ? thresholds[idx + 1] : null, nextName: next ? next.name : null };
+      }
+      function gardenTimeOfDay() {
+        var h = gardenHourOverride !== null ? gardenHourOverride : new Date().getHours();
+        if (h >= 5 && h < 10) return { id: "morning", hour: h, icon: "sun", label: "Morning", line: "Morning — flowers are opening and dew sparkles on the leaves." };
+        if (h >= 10 && h < 17) return { id: "day", hour: h, icon: "sun", label: "Daytime", line: "Daytime — bright sunshine and busy bees." };
+        if (h >= 17 && h < 21) return { id: "evening", hour: h, icon: "sparkles", label: "Evening", line: "Evening — fireflies are out." };
+        return { id: "night", hour: h, icon: "moon", label: "Night", line: "Night — the bees are asleep in the hive. Shhh." };
+      }
+      function gardenPlantStage(plant) {
+        if (!plant || !plant.count) return 0;
+        return Math.min(5, 1 + Math.floor((plant.growth || 0) / 4));
+      }
+      function gardenBuilderLevel(g) {
+        return GARDEN_SHOP.filter(function (it) {
+          return (it.kind === "decor" || it.kind === "seasonal") && g.shopOwned[it.id];
+        }).length;
+      }
+      function gardenTierNeed(tier) { return [0, 1, 3, 5][tier] || 0; }
+      function gardenShopItem(id) {
+        for (var i = 0; i < GARDEN_SHOP.length; i++) if (GARDEN_SHOP[i].id === id) return GARDEN_SHOP[i];
+        return null;
+      }
+      function gardenMostGrownCat(g) {
+        var best = "school", bestN = -1;
+        GARDEN_CAT_KEYS.forEach(function (cat) {
+          var n = (g.catCounts && g.catCounts[cat]) || 0;
+          if (n > bestN) { bestN = n; best = cat; }
+        });
+        return best;
+      }
+      // One gentle care quest at a time. It never punishes: an unfinished
+      // quest simply makes way for a fresh one tomorrow.
+      function gardenMakeQuest(g, seq) {
+        var today = todayISO();
+        var dayNum = Math.floor(new Date(today + "T12:00:00").getTime() / 86400000);
+        var cat = gardenMostGrownCat(g);
+        var plant = GARDEN_CATS[cat].plantOne;
+        var templates = [
+          { id: "thirsty", goal: 1, cat: cat, title: "Water the " + plant, text: "Your " + plant + " is thirsty — complete 1 small task to water it.", pollen: 8, honey: 5 },
+          { id: "worker", goal: 2, cat: "work", title: "Help the Worker bee", text: "The Worker bee needs help collecting nectar — finish 2 tasks.", pollen: 12, honey: 7 },
+          { id: "queen", goal: 1, cat: cat, title: "Keep the Queen shining", text: "The Queen wants your streak to shine — finish 1 thing today.", pollen: 8, honey: 5 },
+          { id: "scout", goal: 3, cat: "fitness", title: "Scout expedition", text: "The Scout bee is off exploring — finish 3 tasks to guide it home with treasure.", pollen: 16, honey: 10 },
+          { id: "tree", goal: 2, cat: "school", title: "Feed the giant tree", text: "Your giant tree is hungry for XP — finish 2 tasks to feed it.", pollen: 12, honey: 7 }
+        ];
+        var t = templates[(dayNum + (seq || 0)) % templates.length];
+        return { id: t.id, date: today, seq: seq || 0, title: t.title, text: t.text, goal: t.goal, progress: 0, cat: t.cat, pollen: t.pollen, honey: t.honey };
+      }
+      function gardenEnsureQuest(g) {
+        if (!g.quest || typeof g.quest !== "object" || g.quest.date !== todayISO()) {
+          g.quest = gardenMakeQuest(g, 0);
+        }
+        return g.quest;
+      }
+      function gardenHolidayOf(date) {
+        var d = date || new Date();
+        var iso = toISO(d);
+        var m = d.getMonth(), day = d.getDate(), y = d.getFullYear();
+        if (m === 11 && day >= 24 && day <= 26) return "christmas";
+        // Thanksgiving: 4th Thursday of November, plus a day either side.
+        var first = new Date(y, 10, 1);
+        var offset = (4 - first.getDay() + 7) % 7;
+        var thanks = new Date(y, 10, 1 + offset + 21);
+        if (Math.abs(Math.round((new Date(y, m, day) - thanks) / 86400000)) <= 1) return "thanksgiving";
+        var ramadan = [["2026-02-18", "2026-03-19"], ["2027-02-08", "2027-03-08"]];
+        for (var i = 0; i < ramadan.length; i++) {
+          if (iso >= ramadan[i][0] && iso <= ramadan[i][1]) return "ramadan";
+        }
+        return null;
+      }
+      // Garden weather mirrors your day, gently. Nothing ever wilts.
+      function gardenWeather(date) {
+        if (gardenWeatherOverride) {
+          var forced = {
+            sunny: { id: "sunny", icon: "sun", label: "Sunny garden", line: "Sunshine! The bees are buzzing happily." },
+            rain: { id: "rain", icon: "sprout", label: "Gentle rain", line: "Rain is watering the garden, and the plants sparkle." },
+            rainbow: { id: "rainbow", icon: "sparkles", label: "Rainbow day", line: "A rainbow arches over the hive!" },
+            leaves: { id: "leaves", icon: "leaf", label: "Falling leaves", line: "Leaves are drifting down through the garden." },
+            cloudy: { id: "cloudy", icon: "sun", label: "Soft cloudy day", line: "A calm, cloudy day in the garden." },
+            christmas: { id: "christmas", icon: "sparkles", label: "Christmas in the garden", line: "Snow is falling and lights twinkle on your tree. Merry Christmas!" },
+            thanksgiving: { id: "thanksgiving", icon: "leaf", label: "Harvest days", line: "Pumpkins and harvest gold for Thanksgiving." },
+            ramadan: { id: "ramadan", icon: "moon", label: "Ramadan evenings", line: "Ramadan lanterns glow in your garden under a crescent moon." }
+          };
+          if (forced[gardenWeatherOverride]) return forced[gardenWeatherOverride];
+        }
+        var g = gardenEnsure();
+        var today = todayISO();
+        var holiday = gardenHolidayOf(date);
+        if (holiday === "christmas") return { id: "christmas", icon: "sparkles", label: "Christmas in the garden", line: "Snow is falling and lights twinkle on your tree. Merry Christmas!" };
+        if (holiday === "thanksgiving") return { id: "thanksgiving", icon: "leaf", label: "Harvest days", line: "Pumpkins and harvest gold for Thanksgiving. The bees are thankful for you." };
+        if (holiday === "ramadan") return { id: "ramadan", icon: "moon", label: "Ramadan evenings", line: "Ramadan lanterns glow in your garden under a crescent moon." };
+        if (streakDays >= 14) return { id: "rainbow", icon: "sparkles", label: "Rainbow day", line: "A huge " + streakDays + "-day streak painted a rainbow over the hive!" };
+        var overdue = state.homework.filter(function (h) { return !h.done && h.dueDate < today; }).length;
+        if (overdue >= 3) return { id: "rain", icon: "sprout", label: "Gentle rain", line: "Rain is watering the garden. A few overdue things are waiting — one small step at a time." };
+        if (g.lastCompletionDate && g.completions > 0) {
+          var gap = Math.round((new Date(today + "T12:00:00") - new Date(g.lastCompletionDate + "T12:00:00")) / 86400000);
+          if (gap >= 3) return { id: "leaves", icon: "leaf", label: "Falling leaves", line: "Leaves are drifting down. Your garden missed you — finish one small thing to say hello." };
+        }
+        var doneToday = (g.dayLog && g.dayLog.date === today) ? g.dayLog.count : 0;
+        var dueTodayOpen = state.homework.some(function (h) { return !h.done && h.dueDate === today; });
+        if (doneToday >= 1 && (!dueTodayOpen || overdue === 0)) {
+          return { id: "sunny", icon: "sun", label: "Sunny garden", line: "Sunshine! You finished work today and the bees are buzzing happily." };
+        }
+        return { id: "cloudy", icon: "sun", label: "Soft cloudy day", line: "A calm, cloudy day in the garden. Finish something to bring out the sun." };
+      }
+      function gardenMaybeVisitor(g, fromCompletion) {
+        var today = todayISO();
+        if (g.visitor || g.lastVisitorDate === today || g.completions < 3) return null;
+        var h = gardenHash(today + ":" + g.completions + ":" + (fromCompletion ? "c" : "o"));
+        if (h % 4 !== 0) return null;
+        var types = Object.keys(GARDEN_VISITORS);
+        var type = types[h % types.length];
+        g.visitor = { type: type, date: today };
+        g.lastVisitorDate = today;
+        gardenStory(GARDEN_VISITORS[type].icon, "A " + GARDEN_VISITORS[type].name.toLowerCase() + " visited your garden.");
+        return g.visitor;
+      }
+      function gardenEmptyPlants() {
+        var out = {};
+        GARDEN_CAT_KEYS.forEach(function (cat) { out[cat] = { count: 0, growth: 0 }; });
+        return out;
+      }
       function gardenDefault() {
         return {
           started: todayISO(),
           nectar: 0,
+          pollen: 0,
+          honey: 0,
+          treeXP: 0,
+          treeLevel: 1,
           completions: 0,
           totalBlooms: 0,
           firstFlower: null,
@@ -6156,27 +6531,101 @@
           grantedMilestones: [],
           seasonProgress: {},
           decorations: {},
+          plants: gardenEmptyPlants(),
+          seeds: {},
+          catCounts: {},
+          shopOwned: {},
+          placed: {},
+          skin: null,
+          theme: "dawn",
+          musicTrack: null,
+          quest: null,
+          visitor: null,
+          lastVisitorDate: null,
+          lastCompletionDate: null,
+          dayLog: { date: todayISO(), count: 0 },
+          workerBonusDate: null,
           story: [{ date: todayISO(), icon: "bee", text: "Your hive woke up — three starter bees moved in." }]
         };
       }
       function gardenNormalize(g) {
         var d = gardenDefault();
-        if (!g || typeof g !== "object") return d;
+        if (!g || typeof g !== "object") { d.quest = gardenMakeQuest(d, 0); return d; }
+        var flowers = Array.isArray(g.flowers) ? g.flowers.slice(-120) : [];
+        var completions = Math.max(0, Number(g.completions) || 0);
+        var nectar = Math.max(0, Number(g.nectar) || 0);
+        // Derive v2 progress from a v1 garden so nobody starts at zero:
+        // category counts from flower history, tree XP from completions,
+        // and the pollen/honey those completions would have earned.
+        var catCounts = {};
+        if (g.catCounts && typeof g.catCounts === "object") {
+          GARDEN_CAT_KEYS.forEach(function (cat) { catCounts[cat] = Math.max(0, Number(g.catCounts[cat]) || 0); });
+        } else {
+          flowers.forEach(function (f) {
+            if (f && GARDEN_CATS[f.cat]) catCounts[f.cat] = (catCounts[f.cat] || 0) + 1;
+          });
+        }
+        var plants = gardenEmptyPlants();
+        GARDEN_CAT_KEYS.forEach(function (cat) {
+          var p = (g.plants && typeof g.plants === "object") ? g.plants[cat] : null;
+          if (p && typeof p === "object") {
+            plants[cat] = { count: Math.max(0, Number(p.count) || 0), growth: Math.max(0, Number(p.growth) || 0) };
+          } else if (catCounts[cat]) {
+            plants[cat] = { count: 1, growth: catCounts[cat] };
+          }
+        });
+        var seeds = {};
+        if (g.seeds && typeof g.seeds === "object") {
+          GARDEN_CAT_KEYS.forEach(function (cat) { seeds[cat] = Math.max(0, Number(g.seeds[cat]) || 0); });
+        }
+        var lastFlower = flowers.length ? flowers[flowers.length - 1] : null;
         var out = {
           started: typeof g.started === "string" ? g.started : d.started,
-          nectar: Math.max(0, Number(g.nectar) || 0),
-          completions: Math.max(0, Number(g.completions) || 0),
+          nectar: nectar,
+          pollen: typeof g.pollen === "number" ? Math.max(0, g.pollen) : nectar,
+          honey: typeof g.honey === "number" ? Math.max(0, g.honey) : completions * 2,
+          treeXP: typeof g.treeXP === "number" ? Math.max(0, g.treeXP) : completions * 8,
+          treeLevel: Math.max(1, Number(g.treeLevel) || 1),
+          completions: completions,
           totalBlooms: Math.max(0, Number(g.totalBlooms) || 0),
           firstFlower: typeof g.firstFlower === "string" ? g.firstFlower : null,
           bestStreak: Math.max(0, Number(g.bestStreak) || 0),
-          flowers: Array.isArray(g.flowers) ? g.flowers.slice(-120) : [],
+          flowers: flowers,
           bees: Array.isArray(g.bees) && g.bees.length ? g.bees : d.bees,
           speciesNectar: (g.speciesNectar && typeof g.speciesNectar === "object") ? g.speciesNectar : d.speciesNectar,
           grantedMilestones: Array.isArray(g.grantedMilestones) ? g.grantedMilestones : [],
           seasonProgress: (g.seasonProgress && typeof g.seasonProgress === "object") ? g.seasonProgress : {},
           decorations: (g.decorations && typeof g.decorations === "object") ? g.decorations : {},
+          plants: plants,
+          seeds: seeds,
+          catCounts: catCounts,
+          shopOwned: (g.shopOwned && typeof g.shopOwned === "object") ? g.shopOwned : {},
+          placed: (g.placed && typeof g.placed === "object") ? g.placed : {},
+          skin: typeof g.skin === "string" ? g.skin : null,
+          theme: (typeof g.theme === "string" && GARDEN_THEMES[g.theme]) ? g.theme : "dawn",
+          musicTrack: typeof g.musicTrack === "string" ? g.musicTrack : null,
+          quest: (g.quest && typeof g.quest === "object" && typeof g.quest.goal === "number") ? g.quest : null,
+          visitor: (g.visitor && typeof g.visitor === "object" && GARDEN_VISITORS[g.visitor.type]) ? g.visitor : null,
+          lastVisitorDate: typeof g.lastVisitorDate === "string" ? g.lastVisitorDate : null,
+          lastCompletionDate: typeof g.lastCompletionDate === "string" ? g.lastCompletionDate
+            : (lastFlower && typeof lastFlower.date === "string" ? lastFlower.date : null),
+          dayLog: (g.dayLog && typeof g.dayLog === "object" && typeof g.dayLog.date === "string")
+            ? { date: g.dayLog.date, count: Math.max(0, Number(g.dayLog.count) || 0) }
+            : { date: todayISO(), count: 0 },
+          workerBonusDate: typeof g.workerBonusDate === "string" ? g.workerBonusDate : null,
           story: Array.isArray(g.story) && g.story.length ? g.story.slice(-30) : d.story
         };
+        if (!out.quest || out.quest.date !== todayISO()) out.quest = gardenMakeQuest(out, 0);
+        // Settle tree levels silently on migration/load: a garden that
+        // arrives past the Magical threshold levels up without a burst
+        // of celebrations. Live crossings in gardenReward celebrate.
+        var guard = 0;
+        while (guard++ < 50) {
+          var magicalAt = gardenTreeThresholds(out.treeLevel)[GARDEN_TREE_STAGES.length - 1];
+          if (out.treeXP < magicalAt) break;
+          out.treeXP -= magicalAt;
+          out.treeLevel++;
+        }
         return out;
       }
       window.__gardenNormalize = gardenNormalize;
@@ -6286,33 +6735,67 @@
         }
       }
       // The one reward doorway: every completion in DueBee calls this.
-      // cat: "school" | "work" | "fitness". Returns a summary for tests.
+      // cat: school | work | fitness | personal | finance | creativity.
+      // Earns nectar (jars/species), pollen (grow plants), honey (shop),
+      // tree XP and category-plant growth. Returns a summary for tests.
       function gardenReward(cat, subject, nectar, label) {
         var g = gardenEnsure();
         gardenEnsureHatches(false);
-        var season = gardenSeasonOf();
+        gardenEnsureQuest(g);
+        if (!GARDEN_CATS[cat]) cat = "school";
+        var season = gardenSeasonOverride || gardenSeasonOf();
         var seasonKey = gardenSeasonKey();
         var jarsBefore = gardenJars();
+        var completionsBefore = g.completions;
+        var treeStageBefore = gardenTreeStage(g.treeXP, g.treeLevel).idx;
+        var today = todayISO();
         g.completions++;
         g.seasonProgress[seasonKey] = (g.seasonProgress[seasonKey] || 0) + 1;
         var seasonCount = g.seasonProgress[seasonKey];
+        if (!g.dayLog || g.dayLog.date !== today) g.dayLog = { date: today, count: 0 };
+        g.dayLog.count++;
+        g.lastCompletionDate = today;
         // A flower for this finished piece of work, colored by subject.
         var style = GARDEN_FLOWER_STYLE[subject] || GARDEN_FLOWER_STYLE.Other;
-        g.flowers.push({ cat: cat, subject: subject || "Other", petal: style.petal, center: style.center, type: style.type, date: todayISO(), season: season });
+        g.flowers.push({ cat: cat, subject: subject || "Other", petal: style.petal, center: style.center, type: style.type, date: today, season: season });
         if (g.flowers.length > 120) g.flowers = g.flowers.slice(-120);
         g.totalBlooms++;
         if (!g.firstFlower) {
-          g.firstFlower = todayISO();
+          g.firstFlower = today;
           gardenStory("blossom", "Your very first flower bloomed" + (subject ? " for " + subject : "") + ".");
         }
-        // Nectar, collected by this category's species.
+        // Pollen, honey and tree XP.
+        var pollenGain = nectar;
+        var honeyGain = Math.ceil(nectar / 2);
+        g.pollen += pollenGain;
+        g.honey += honeyGain;
+        g.treeXP += nectar;
+        // Category plant growth; the first completion plants it.
+        g.catCounts[cat] = (g.catCounts[cat] || 0) + 1;
+        var plant = g.plants[cat];
+        var plantStageBefore = gardenPlantStage(plant);
+        if (!plant.count) {
+          plant.count = 1;
+          gardenStory("sprout", "Your first " + GARDEN_CATS[cat].plantOne + " sprouted for " + GARDEN_CATS[cat].label.toLowerCase() + " work.");
+        }
+        plant.growth++;
+        var notes = [];
+        if (gardenPlantStage(plant) > plantStageBefore && plantStageBefore > 0) {
+          notes.push("Your " + GARDEN_CATS[cat].plant.toLowerCase() + " grew bigger!");
+        }
+        // Nectar, collected by this category's species. New category bees
+        // (Rose, Coin, Wildflower) join on the first completion there.
         var speciesId = GARDEN_CAT_SPECIES[cat] || "scholar";
+        var joinedBee = null;
+        if (!gardenHasSpecies(speciesId)) {
+          joinedBee = gardenAddBee(speciesId, GARDEN_CATS[cat].label.toLowerCase() + " work");
+          notes.push(joinedBee.name + " the " + gardenSpeciesById(speciesId).name + " joined your hive!");
+        }
         var levelBefore = gardenSpeciesLevel(g.speciesNectar[speciesId] || 0).level;
         g.nectar += nectar;
         g.speciesNectar[speciesId] = (g.speciesNectar[speciesId] || 0) + nectar;
         var levelAfter = gardenSpeciesLevel(g.speciesNectar[speciesId]).level;
         var jarsAfter = gardenJars();
-        var notes = [];
         if (jarsAfter > jarsBefore) {
           gardenStory("honey", "Honey jar number " + jarsAfter + " filled. Your hive is now a " + gardenHiveTier().name + ".");
           notes.push("Honey jar " + jarsAfter + " filled!");
@@ -6321,10 +6804,66 @@
           notes.push(gardenSpeciesById(speciesId).name + " reached level " + levelAfter + "!");
           gardenStory("star", gardenSpeciesById(speciesId).name + " reached level " + levelAfter + ".");
         }
+        // Worker bee bonus: 3 completions in a day, once a day.
+        if (g.dayLog.count >= 3 && g.workerBonusDate !== today) {
+          g.workerBonusDate = today;
+          g.honey += 6;
+          notes.push("Worker bee bonus: +6 honey!");
+          gardenStory("honey", "The Worker bee collected a bonus for a busy day: +6 honey.");
+        }
+        // Scout bee: every 5 completions it finds hidden treasure.
+        if (g.completions % 5 === 0) {
+          g.pollen += 6;
+          g.honey += 4;
+          notes.push("Scout bee found +6 pollen and +4 honey!");
+          gardenStory("compass", "The Scout bee found hidden treasure: +6 pollen and +4 honey.");
+        }
+        // Care quest progress (any completion helps; gentle by design).
+        var quest = g.quest;
+        var questDone = false;
+        if (quest && quest.progress < quest.goal) {
+          quest.progress++;
+          if (quest.progress >= quest.goal) {
+            questDone = true;
+            g.pollen += quest.pollen;
+            g.honey += quest.honey;
+            gardenQuestGlowUntil = Date.now() + 8000;
+            notes.push("Care quest done: +" + quest.pollen + " pollen, +" + quest.honey + " honey!");
+            gardenStory("check-badge", "Care quest finished: " + quest.title + " (+" + quest.pollen + " pollen, +" + quest.honey + " honey).");
+            g.quest = gardenMakeQuest(g, (quest.seq || 0) + 1);
+          }
+        }
+        // Wildlife moving in.
+        GARDEN_WILDLIFE.forEach(function (w) {
+          if (completionsBefore < w.at && g.completions >= w.at) {
+            notes.push(w.name + " moved into your garden!");
+            gardenStory("butterfly", w.name + " moved into your garden.");
+          }
+        });
+        // Giant tree: stage-ups, then the Magical celebration + level-up.
+        // Only the tree restarts as a sapling; everything else is kept.
+        var treeLeveledTo = null;
+        var guard = 0;
+        while (guard++ < 10) {
+          var magicalAt = gardenTreeThresholds(g.treeLevel)[GARDEN_TREE_STAGES.length - 1];
+          if (g.treeXP < magicalAt) break;
+          g.treeXP -= magicalAt;
+          g.treeLevel++;
+          treeLeveledTo = g.treeLevel;
+          gardenStory("sparkles", "Your giant tree became Magical and leveled up to Level " + g.treeLevel + "! A fresh sapling is growing.");
+        }
+        if (treeLeveledTo) {
+          gardenConfettiUntil = Date.now() + 5000;
+          notes.push("Your tree became Magical and reached Level " + treeLeveledTo + "!");
+        } else if (gardenTreeStage(g.treeXP, g.treeLevel).idx > treeStageBefore) {
+          var stageNow = gardenTreeStage(g.treeXP, g.treeLevel);
+          notes.push("Your giant tree is now a " + stageNow.name + "!");
+          gardenStory("sprout", "Your giant tree grew into a " + stageNow.name + " (Level " + g.treeLevel + ").");
+        }
         // Seasonal decoration at 5, rare seasonal bee at 15.
         var decoEarned = false, rareJoined = null;
         if (seasonCount >= 5 && !g.decorations[season]) {
-          g.decorations[season] = { earned: todayISO() };
+          g.decorations[season] = { earned: today };
           decoEarned = true;
           gardenStory("sparkles", "Earned the " + GARDEN_SEASONS[season].deco + " decoration.");
           notes.push("New decoration: " + GARDEN_SEASONS[season].deco + "!");
@@ -6333,34 +6872,81 @@
           rareJoined = gardenAddBee(GARDEN_SEASON_SPECIES[season], season + " season");
           notes.push("A rare " + gardenSpeciesById(GARDEN_SEASON_SPECIES[season]).name + " joined your hive!");
         }
+        var visitor = gardenMaybeVisitor(g, true);
+        if (visitor) notes.push("A " + GARDEN_VISITORS[visitor.type].name.toLowerCase() + " is visiting your garden!");
         renderGarden();
         gardenSpawnDrops();
-        var msg = pic('blossom') + " A flower bloomed! " + pic('honey') + " +" + nectar + " nectar" +
+        var msg = pic('blossom') + " A flower bloomed! " + pic('honey') + " +" + nectar + " nectar, +" + pollenGain + " pollen, +" + honeyGain + " honey" +
           (label ? " for " + esc(label) : "") + (notes.length ? " · " + esc(notes.join(" ")) : "");
         gardenToast(msg);
-        if (rareJoined && typeof showCelebration === "function") {
+        if (treeLeveledTo && typeof showCelebration === "function") {
+          showCelebration(pic('sparkles') + " Congratulations!",
+            "Your giant tree became a Magical Tree! Buzzy is cheering for you. Your tree is now Level " + treeLeveledTo +
+            " and a fresh sapling is growing — your flowers, bees, decorations and honey all stay right where they are.");
+        } else if (rareJoined && typeof showCelebration === "function") {
           showCelebration(pic('sparkles') + " A rare bee arrived!",
             rareJoined.name + " the " + gardenSpeciesById(GARDEN_SEASON_SPECIES[season]).name + " moved into your hive for the " + season + " season. Rare bees stay forever!");
+        } else if (joinedBee && typeof showCelebration === "function") {
+          showCelebration(pic('bee') + " A new bee joined!",
+            joinedBee.name + " the " + gardenSpeciesById(speciesId).name + " moved in to look after your " + GARDEN_CATS[cat].label.toLowerCase() + " work. Visit the Bee Garden to say hello!");
         }
         if (typeof renderAll === "function") renderAll(); // also schedules the account sync
-        return { nectar: g.nectar, jars: jarsAfter, blooms: g.totalBlooms, seasonCount: seasonCount, decoEarned: decoEarned, rareJoined: rareJoined ? rareJoined.species : null, notes: notes };
+        return { nectar: g.nectar, pollen: g.pollen, honey: g.honey, treeXP: g.treeXP, treeLevel: g.treeLevel,
+          jars: jarsAfter, blooms: g.totalBlooms, seasonCount: seasonCount, decoEarned: decoEarned,
+          rareJoined: rareJoined ? rareJoined.species : null, joinedBee: joinedBee ? joinedBee.species : null,
+          questDone: questDone, treeLeveledTo: treeLeveledTo, visitor: visitor ? visitor.type : null, notes: notes };
       }
+      // Detailed friendly bee: fuzzy layered body, shaded stripes,
+      // translucent veined wings, big eyes with highlights, a smile
+      // and rosy cheeks. `accessory` may be "skin:starry|rainbow|golden".
       function gardenBeeSvg(sp, accessory) {
         var acc = "";
         if (sp.id === "scholar") acc = '<path d="M24 4l16 6-16 6-16-6z" fill="#38260A"/><path d="M38 12v8" stroke="#F5B81E" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="22" r="3" fill="#F5B81E"/>';
-        else if (sp.id === "worker") acc = '<path d="M12 15a13 11 0 0 1 24 0z" fill="#E8912D"/><rect x="9" y="14" width="30" height="4.5" rx="2.2" fill="#C96A12"/>';
+        else if (sp.id === "worker" || sp.id === "builder") acc = '<path d="M12 15a13 11 0 0 1 24 0z" fill="' + (sp.id === "builder" ? "#5BA8D9" : "#E8912D") + '"/><rect x="9" y="14" width="30" height="4.5" rx="2.2" fill="' + (sp.id === "builder" ? "#3E7FB8" : "#C96A12") + '"/>';
+        else if (sp.id === "scout") acc = '<path d="M10 38q14 8 28 0l-3 8q-11 5-22 0z" fill="#E86A5E"/><path d="M34 44l6 10-8 2-4-9z" fill="#D9534A"/>';
         else if (sp.id === "sprinter") acc = '<path d="M27 2L15 20h8l-3 12L34 14h-8z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.6" stroke-linejoin="round"/>';
+        else if (sp.id === "rose") acc = '<g fill="#E86A8A"><circle cx="24" cy="7" r="7"/><circle cx="15" cy="12" r="5.4" fill="#F2A0B5"/><circle cx="33" cy="12" r="5.4" fill="#F2A0B5"/></g><path d="M20 6a5 5 0 1 1 8 3" fill="none" stroke="#C94F73" stroke-width="2.2" stroke-linecap="round"/>';
+        else if (sp.id === "coin") acc = '<circle cx="24" cy="8" r="9" fill="#FFD968" stroke="#C99612" stroke-width="2.6"/><text x="24" y="13" text-anchor="middle" font-size="12" font-weight="900" fill="#8A6A2F">$</text>';
+        else if (sp.id === "wildflower") acc = '<g fill="#9B8BD4"><circle cx="24" cy="4" r="4.6"/><circle cx="16" cy="8" r="4.6"/><circle cx="32" cy="8" r="4.6"/><circle cx="18" cy="15" r="4.2"/><circle cx="30" cy="15" r="4.2"/></g><circle cx="24" cy="10" r="3.6" fill="#FFD968"/>';
         else if (sp.id === "frost") acc = '<g stroke="#5BA8D9" stroke-width="2.6" stroke-linecap="round"><path d="M24 2v12M18 5l12 6M30 5l-12 6"/></g>';
         else if (sp.id === "blossom") acc = '<g fill="#F2A0B5"><circle cx="24" cy="5" r="4.4"/><circle cx="17" cy="10" r="4.4"/><circle cx="31" cy="10" r="4.4"/></g><circle cx="24" cy="9" r="3.2" fill="#FFD968"/>';
         else if (sp.id === "sunflower") acc = '<g fill="#F5B81E"><circle cx="24" cy="3.5" r="3.6"/><circle cx="15" cy="7" r="3.6"/><circle cx="33" cy="7" r="3.6"/><circle cx="12" cy="14" r="3.6"/><circle cx="36" cy="14" r="3.6"/></g><circle cx="24" cy="10" r="4.6" fill="#7A4A12"/>';
         else if (sp.id === "maple") acc = '<path d="M24 1l3 7 7-3-4 7 7 2-8 4 3 7-8-4-8 4 3-7-8-4 7-2-4-7 7 3z" fill="#E86A2E" transform="scale(.72) translate(9 -2)"/>';
-        else if (sp.id === "queen") acc = '<path d="M13 13l3-9 6 6 5-8 5 8 6-6 3 9z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27" cy="6" r="2.6" fill="#9B8BD4"/>';
+        else if (sp.id === "queen") acc = '<path d="M13 13l3-9 6 6 5-8 5 8 6-6 3 9z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27" cy="6" r="2.6" fill="#9B8BD4"/><circle cx="18" cy="10" r="2" fill="#E86A5E"/><circle cx="36" cy="10" r="2" fill="#5BA8D9"/>';
+        var skin = "";
+        if (accessory === "skin:starry") {
+          skin = '<g fill="#FFF3D2"><path d="M14 22l1.6 4 4 1.6-4 1.6L14 33l-1.6-3.8-4-1.6 4-1.6z"/><path d="M38 30l1.3 3.2 3.2 1.3-3.2 1.3L38 39l-1.3-3.2-3.2-1.3 3.2-1.3z"/><circle cx="30" cy="20" r="1.8"/><circle cx="20" cy="40" r="1.6"/></g>';
+        } else if (accessory === "skin:rainbow") {
+          skin = '<path d="M18 19q-3 11 0 22" stroke="#E86A5E" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>' +
+            '<path d="M24 17.6q-3 12.4 0 24.8" stroke="#F2A93B" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>' +
+            '<path d="M30 18.4q-2.6 11.6 0 23.2" stroke="#5BA8D9" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>';
+        } else if (accessory === "skin:golden") {
+          skin = '<circle cx="24" cy="30" r="19" fill="#FFD968" opacity=".38" class="gw-glow"/>';
+        }
+        // Soft fuzz: short strokes around the body edge.
+        var fuzz = '<g stroke="' + sp.body + '" stroke-width="2.2" stroke-linecap="round" opacity=".9">';
+        for (var fi = 0; fi < 14; fi++) {
+          var ang = (fi / 14) * Math.PI * 2;
+          var fx = 24 + Math.cos(ang) * 14.6, fy = 30 + Math.sin(ang) * 12.6;
+          fuzz += '<path d="M' + fx.toFixed(1) + ' ' + fy.toFixed(1) + 'l' + (Math.cos(ang) * 3.4).toFixed(1) + ' ' + (Math.sin(ang) * 3.4).toFixed(1) + '"/>';
+        }
+        fuzz += '</g>';
         return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-          '<ellipse cx="31" cy="15" rx="10" ry="6" fill="' + sp.wing + '" opacity=".92" transform="rotate(-24 31 15)"/>' +
+          '<ellipse cx="33" cy="13" rx="11" ry="6.4" fill="' + sp.wing + '" opacity=".72" transform="rotate(-26 33 13)"/>' +
+          '<path d="M25 17q9-7 17-8M26 19q8-3 15-2" stroke="#B9CBD6" stroke-width="1.3" fill="none" opacity=".8"/>' +
+          '<ellipse cx="28" cy="19" rx="8.6" ry="5" fill="' + sp.wing + '" opacity=".5" transform="rotate(-14 28 19)"/>' +
+          fuzz +
           '<ellipse cx="24" cy="30" rx="15" ry="13" fill="' + sp.body + '"/>' +
-          '<path d="M17 19q-3 11 0 22M28 17.5q-3 12.5 0 25" stroke="' + sp.stripe + '" stroke-width="4.6" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="15" cy="27" r="2.1" fill="#38260A"/><path d="M11 33q3.4 2.6 7 0" stroke="#38260A" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="11.5" cy="31.5" r="2.6" fill="#F2A0B5" opacity=".75"/>' + acc + '</svg>';
+          '<ellipse cx="19" cy="23" rx="9" ry="6" fill="#FFFFFF" opacity=".38"/>' +
+          '<path d="M17 19q-3 11 0 22M28 17.5q-3 12.5 0 25" stroke="' + sp.stripe + '" stroke-width="4.8" fill="none" stroke-linecap="round"/>' +
+          '<path d="M17 19q-3 11 0 22M28 17.5q-3 12.5 0 25" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".28" transform="translate(-1.6 0)"/>' +
+          skin +
+          '<circle cx="13.5" cy="27" r="3.1" fill="#38260A"/><circle cx="14.6" cy="25.8" r="1.15" fill="#FFFFFF"/>' +
+          '<path d="M9.5 32.5q3.6 3.4 8 .6" stroke="#38260A" stroke-width="2.3" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="10" cy="31" r="3" fill="#F2A0B5" opacity=".8"/>' +
+          '<path d="M15 18q-4-6-9-7M21 17q-1-7-5-10" stroke="#5C430F" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="6" cy="11" r="2.4" fill="#F5B81E"/><circle cx="16" cy="7" r="2.4" fill="#F5B81E"/>' +
+          acc + '</svg>';
       }
       function gardenFlowerSvg(f, x, y, scale, isNew) {
         var petals = "";
@@ -6378,37 +6964,42 @@
           petals += '<circle r="5.2" fill="' + f.center + '"/>';
         }
         return '<g class="' + (isNew ? "garden-flower-new" : "") + '" transform="translate(' + x + " " + y + ") scale(" + scale + ')">' +
+          '<ellipse cx="2" cy="27" rx="11" ry="3.4" fill="#38260A" opacity=".14"/>' +
           '<path d="M0 26V2" stroke="#5E8F4C" stroke-width="3.4" stroke-linecap="round"/>' +
           '<path d="M0 16q-10-2-12-10 9 0 12 6z" fill="#7FB069"/>' +
-          '<g transform="translate(0 -8)">' + petals + '</g></g>';
+          '<path d="M0 20q9-3 11-11-8 1-11 7z" fill="#9CCB86"/>' +
+          '<g transform="translate(0 -8)">' + petals +
+          '<ellipse cx="-3.4" cy="-4.6" rx="5.4" ry="3.6" fill="#FFFFFF" opacity=".35" transform="rotate(-24 -3.4 -4.6)"/>' +
+          '<g fill="#8A6A2F" opacity=".55"><circle cx="-2.2" cy="-1.4" r="1.1"/><circle cx="2.4" cy="-2" r="1.1"/><circle cx="0" cy="2.4" r="1.1"/></g>' +
+          '</g></g>';
       }
       function gardenSeasonSceneExtras(season, g) {
         var s = "";
         if (season === "winter") {
-          s += '<g fill="#FFFFFF" opacity=".95">';
-          for (var i = 0; i < 26; i++) s += '<circle cx="' + ((i * 53) % 400) + '" cy="' + ((i * 37) % 150) + '" r="' + (1.6 + (i % 3)) + '"/>';
-          s += '</g>';
-          s += '<g transform="translate(38 118)"><path d="M0 0l17 34H-17zM0 22l21 40H-21zM0 46l25 46H-25z" fill="#2F6B4F"/><path d="M0 0l17 34H0zM0 22l21 40H0z" fill="#FFFFFF" opacity=".55"/><rect x="-4" y="90" width="8" height="14" fill="#7A4A12"/></g>';
-          s += '<g transform="translate(92 196)"><circle cy="18" r="17" fill="#FFFFFF"/><circle cy="-6" r="12" fill="#FFFFFF"/><circle cx="-4" cy="-8" r="1.8" fill="#38260A"/><circle cx="4" cy="-8" r="1.8" fill="#38260A"/><path d="M0 -4l10 2-10 3z" fill="#E8912D"/><path d="M-12 2h24" stroke="#E86A5E" stroke-width="5" stroke-linecap="round"/></g>';
+          // Snow blanket over the ground.
+          s += '<ellipse cx="400" cy="452" rx="460" ry="58" fill="#FFFFFF" opacity=".92"/>';
+          s += '<ellipse cx="150" cy="428" rx="190" ry="34" fill="#FFFFFF" opacity=".8"/>';
+          s += '<g transform="translate(76 236)"><path d="M0 0l34 68H-34zM0 44l42 80H-42zM0 92l50 92H-50z" fill="#2F6B4F"/><path d="M0 0l34 68H0zM0 44l42 80H0zM0 92l50 92H0z" fill="#FFFFFF" opacity=".55"/><path d="M-30 66q30-14 60 0M-38 122q38-16 76 0" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="-8" y="180" width="16" height="28" fill="#7A4A12"/></g>';
+          s += '<g transform="translate(184 392)"><circle cy="36" r="34" fill="#FFFFFF"/><circle cy="-12" r="24" fill="#FFFFFF"/><circle cx="-8" cy="-16" r="3.6" fill="#38260A"/><circle cx="8" cy="-16" r="3.6" fill="#38260A"/><path d="M0 -8l20 4-20 6z" fill="#E8912D"/><path d="M-24 4h48" stroke="#E86A5E" stroke-width="10" stroke-linecap="round"/></g>';
         } else if (season === "spring") {
-          s += '<g transform="translate(44 96)"><path d="M0 128V44" stroke="#7A4A12" stroke-width="9" stroke-linecap="round"/><path d="M0 70q-26-14-34-36M0 58q24-16 30-38" stroke="#7A4A12" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#F6B8C8"><circle cx="-34" cy="28" r="17"/><circle cx="-12" cy="12" r="19"/><circle cx="14" cy="8" r="18"/><circle cx="34" cy="26" r="16"/><circle cx="0" cy="30" r="17" fill="#F2A0B5"/></g></g>';
-          s += '<g fill="#F2A0B5" opacity=".8"><circle cx="120" cy="60" r="3.4"/><circle cx="170" cy="92" r="3"/><circle cx="90" cy="120" r="3.2"/><circle cx="220" cy="52" r="2.8"/></g>';
+          s += '<g transform="translate(88 192)"><path d="M0 256V88" stroke="#7A4A12" stroke-width="18" stroke-linecap="round"/><path d="M0 140q-52-28-68-72M0 116q48-32 60-76" stroke="#7A4A12" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#F2A9BE"><circle cx="-68" cy="56" r="34"/><circle cx="-24" cy="24" r="38"/><circle cx="28" cy="16" r="36"/><circle cx="68" cy="52" r="32"/><circle cx="0" cy="60" r="34" fill="#EC8FA9"/></g><g fill="#F9CFDB" opacity=".9"><circle cx="-52" cy="38" r="13"/><circle cx="-8" cy="10" r="15"/><circle cx="42" cy="34" r="12"/><circle cx="6" cy="48" r="13"/><circle cx="-84" cy="66" r="10"/><circle cx="80" cy="62" r="10"/></g><g fill="#E87E9C" opacity=".8"><circle cx="-30" cy="58" r="9"/><circle cx="24" cy="66" r="9"/><circle cx="58" cy="18" r="8"/></g></g>';
+          // Cherry blossom petals drifting across the scene.
+          s += '<g fill="#F6B8C8" opacity=".9">';
+          for (var pi = 0; pi < 14; pi++) {
+            s += '<ellipse class="gw-petal" cx="' + (60 + (pi * 53) % 640) + '" cy="' + (40 + (pi * 37) % 220) + '" rx="7" ry="4.4" transform="rotate(' + (pi * 29 % 70) + ')" style="animation-delay:-' + (pi * 0.7) + 's"/>';
+          }
+          s += '</g>';
         } else if (season === "summer") {
-          s += '<g transform="translate(52 52)"><g stroke="#F5B81E" stroke-width="5" stroke-linecap="round"><path d="M0-38v10M0 28v10M-38 0h10M28 0h10M-27-27l7 7M20 20l7 7M27-27l-7 7M-20 20l-7 7"/></g><circle r="24" fill="#FFD968"/><circle cx="-8" cy="-3" r="2.6" fill="#5C430F"/><circle cx="8" cy="-3" r="2.6" fill="#5C430F"/><path d="M-9 7q9 8 18 0" stroke="#5C430F" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
-          [96, 128].forEach(function (x, idx) {
-            s += '<g transform="translate(' + x + ' ' + (196 + idx * 8) + ') scale(' + (1.15 - idx * 0.2) + ')"><path d="M0 34V-6" stroke="#5E8F4C" stroke-width="4" stroke-linecap="round"/><g fill="#F5B81E">';
-            for (var j = 0; j < 10; j++) s += '<ellipse cx="0" cy="-17" rx="4.6" ry="10" transform="rotate(' + (j * 36) + ')"/>';
-            s += '</g><circle cy="-6" r="10" fill="#7A4A12"/></g>';
-          });
+          s += '<g transform="translate(104 104)"><g stroke="#F5B81E" stroke-width="10" stroke-linecap="round"><path d="M0-76v20M0 56v20M-76 0h20M56 0h20M-54-54l14 14M40 40l14 14M54-54L40-40M-40 40l14-14"/></g><circle r="48" fill="#FFD968"/><circle cx="-16" cy="-6" r="5" fill="#5C430F"/><circle cx="16" cy="-6" r="5" fill="#5C430F"/><path d="M-18 14q18 16 36 0" stroke="#5C430F" stroke-width="6" fill="none" stroke-linecap="round"/></g>';
         } else {
-          s += '<g transform="translate(46 92)"><path d="M0 132V46" stroke="#7A4A12" stroke-width="9" stroke-linecap="round"/><path d="M0 72q-26-14-34-36M0 60q24-16 30-38" stroke="#7A4A12" stroke-width="6" fill="none" stroke-linecap="round"/><g><circle cx="-32" cy="30" r="17" fill="#E8912D"/><circle cx="-10" cy="12" r="19" fill="#E86A2E"/><circle cx="15" cy="9" r="18" fill="#F2A93B"/><circle cx="34" cy="28" r="16" fill="#D9534A"/><circle cx="0" cy="32" r="17" fill="#E8912D"/></g></g>';
-          s += '<g fill="#E8912D" opacity=".9"><ellipse cx="130" cy="70" rx="6" ry="3.6" transform="rotate(30 130 70)"/><ellipse cx="185" cy="105" rx="6" ry="3.6" fill="#D9534A" transform="rotate(-24 185 105)"/><ellipse cx="105" cy="135" rx="6" ry="3.6" fill="#F2A93B" transform="rotate(48 105 135)"/></g>';
+          s += '<g transform="translate(92 184)"><path d="M0 264V92" stroke="#7A4A12" stroke-width="18" stroke-linecap="round"/><path d="M0 144q-52-28-68-72M0 120q48-32 60-76" stroke="#7A4A12" stroke-width="12" fill="none" stroke-linecap="round"/><g><circle cx="-64" cy="60" r="34" fill="#E8912D"/><circle cx="-20" cy="24" r="38" fill="#E86A2E"/><circle cx="30" cy="18" r="36" fill="#F2A93B"/><circle cx="68" cy="56" r="32" fill="#D9534A"/><circle cx="0" cy="64" r="34" fill="#E8912D"/></g></g>';
+          s += '<g fill="#E8912D" opacity=".9"><ellipse cx="260" cy="140" rx="12" ry="7" transform="rotate(30 260 140)"/><ellipse cx="370" cy="210" rx="12" ry="7" fill="#D9534A" transform="rotate(-24 370 210)"/><ellipse cx="210" cy="270" rx="12" ry="7" fill="#F2A93B" transform="rotate(48 210 270)"/></g>';
         }
-        // Earned decorations from other seasons stay on display, small.
-        var decoSpots = { winter: 150, spring: 190, summer: 230, autumn: 270 };
+        // Earned seasonal decorations from other seasons stay on display.
+        var decoSpots = { winter: 300, spring: 380, summer: 460, autumn: 540 };
         Object.keys(g.decorations).forEach(function (seasonId) {
-          if (seasonId === season) return;
-          s += '<g transform="translate(' + decoSpots[seasonId] + ' 238)">' + gardenDecoSvg(seasonId, true) + '</g>';
+          if (seasonId === season || !decoSpots[seasonId]) return;
+          s += '<g transform="translate(' + decoSpots[seasonId] + ' 424) scale(1.15)">' + gardenDecoSvg(seasonId, true) + '</g>';
         });
         return s;
       }
@@ -6432,90 +7023,780 @@
         var egg = next && streakDays >= next - 1
           ? '<g transform="translate(30 34)"><ellipse rx="10" ry="13" fill="#FFFDF4" stroke="#E9B44C" stroke-width="2.4"/><path d="M-8-2l5 4 5-5 5 5" fill="none" stroke="#E9B44C" stroke-width="2.2" stroke-linecap="round"/></g>'
           : "";
-        var comb = "";
-        for (var r = 0; r < tier.tier + 1; r++) {
-          for (var c = 0; c < 3; c++) {
-            comb += '<circle cx="' + (-16 + c * 16 + (r % 2) * 8) + '" cy="' + (-6 + r * 15) + '" r="6.4" fill="' + (r % 2 ? "#FFD968" : "#F5B81E") + '" opacity=".9"/>';
+        var comb = '<g stroke="#D98E04" stroke-width="1.6">';
+        for (var r = 0; r < tier.tier + 5; r++) {
+          for (var c = 0; c < 6; c++) {
+            var hx = -27 + c * 11 + (r % 2) * 5.5, hy = -34 + r * 10;
+            comb += '<path d="M' + hx + ' ' + (hy - 5) + 'l4.4 2.6v5.2L' + hx + ' ' + (hy + 5) + 'l-4.4-2.6v-5.2z" fill="' + (r % 2 ? "#FFD968" : "#F7C948") + '" opacity=".8"/>';
           }
         }
-        return '<g transform="translate(332 148) scale(' + tier.scale + ')">' +
+        comb += '</g>';
+        return '<g transform="translate(612 296) scale(' + (tier.scale * 1.55) + ')">' +
           '<path d="M0-58q34 10 34 44 0 40-34 52-34-12-34-52 0-34 34-44z" fill="#F2A93B"/>' +
+          '<ellipse cx="-12" cy="-28" rx="15" ry="30" fill="#FFE9A8" opacity=".55" transform="rotate(14 -12 -28)"/>' +
           '<path d="M-33-30q33 12 66 0M-35-4q35 13 70 0M-30 24q30 11 60 0" fill="none" stroke="#D98E04" stroke-width="5" stroke-linecap="round"/>' +
           comb +
-          '<ellipse cx="0" cy="16" rx="12" ry="15" fill="#5C430F"/>' +
+          '<ellipse cx="0" cy="18" rx="9" ry="12" fill="#5C430F"/><ellipse cx="0" cy="18" rx="5.4" ry="8" fill="#38260A"/>' +
           '<path d="M-8-56q8-12 20-10" fill="none" stroke="#7A4A12" stroke-width="6" stroke-linecap="round"/>' +
           egg + '</g>';
+      }
+      // The giant central tree. Stage by XP within its level; a level
+      // badge ring sits at its base. Winter adds snow on the branches,
+      // Christmas adds twinkle lights, Magical glows with sparkles.
+      function gardenTreeSvg(g, season, weather) {
+        var stage = gardenTreeStage(g.treeXP, g.treeLevel);
+        var idx = stage.idx;
+        var sizes = [0.42, 0.68, 1, 1.12, 1.22];
+        var sc = sizes[idx];
+        var leaf = idx === 4 ? "#7E6BB8" : season === "autumn" ? "#D97E26" : season === "spring" ? "#6FB457" : "#4C8A3E";
+        var leaf2 = idx === 4 ? "#A68FD8" : season === "autumn" ? "#C94A3E" : "#5E9A4C";
+        var s = '<g transform="translate(400 428) scale(' + sc + ')">';
+        if (idx === 4) s += '<circle class="gw-glow" cx="0" cy="-190" r="150" fill="#FFD968" opacity=".35"/>';
+        s += '<path d="M-14 0q4-90 10-150l8 0q6 60 10 150z" fill="#7A4A12"/>';
+        s += '<g stroke="#5C3408" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"><path d="M-7-8q3-60 6-118M3-6q1-54 2-104M-11-40q6-8 12-10M-9-86q7-7 13-8"/></g>';
+        s += '<path d="M-12-4q3-80 8-140" stroke="#A8743F" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>';
+        s += '<path d="M0-120q-70-30-96-92M0-140q64-36 88-98M0-160q-8-60 6-104" stroke="#7A4A12" stroke-width="17" fill="none" stroke-linecap="round"/>';
+        if (idx === 0) {
+          s += '<g fill="' + leaf2 + '"><ellipse cx="-30" cy="-196" rx="34" ry="20" transform="rotate(-28 -30 -196)"/><ellipse cx="32" cy="-206" rx="36" ry="21" transform="rotate(24 32 -206)"/><ellipse cx="2" cy="-232" rx="30" ry="20"/></g>';
+        } else {
+          s += '<g><circle cx="-96" cy="-216" r="66" fill="' + leaf + '"/><circle cx="96" cy="-222" r="68" fill="' + leaf + '"/>' +
+            '<circle cx="-40" cy="-272" r="76" fill="' + leaf2 + '"/><circle cx="48" cy="-278" r="78" fill="' + leaf2 + '"/>' +
+            '<circle cx="0" cy="-216" r="72" fill="' + leaf + '"/></g>';
+        }
+        if (idx > 0) {
+          // Textured leaf clusters: many small shaded leaves.
+          var leafCols = [leaf, leaf2, "#74B45E", "#3F7531", "#5E9A4C"];
+          s += '<g opacity=".85">';
+          for (var li2 = 0; li2 < 64; li2++) {
+            var lx2 = -150 + (li2 * 67) % 300;
+            var ly2 = -330 + (li2 * 43) % 170;
+            if (Math.abs(lx2) > 118 && ly2 > -240) continue;
+            s += '<ellipse cx="' + lx2 + '" cy="' + ly2 + '" rx="' + (7 + (li2 % 4) * 2.2) + '" ry="' + (5 + (li2 % 3) * 1.6) + '" fill="' + leafCols[li2 % 5] + '" opacity=".5" transform="rotate(' + (li2 * 37 % 80 - 40) + ' ' + lx2 + ' ' + ly2 + ')"/>';
+          }
+          s += '</g><ellipse cx="-52" cy="-286" rx="86" ry="44" fill="#FFFFFF" opacity=".16"/>';
+        }
+        if (season === "winter" && idx > 0) {
+          s += '<g fill="#FFFFFF" opacity=".95"><ellipse cx="-70" cy="-262" rx="52" ry="17"/><ellipse cx="66" cy="-270" rx="56" ry="18"/><ellipse cx="0" cy="-322" rx="58" ry="18"/><ellipse cx="-118" cy="-196" rx="34" ry="12"/><ellipse cx="120" cy="-202" rx="36" ry="12"/></g>';
+        }
+        if (idx >= 3) {
+          s += '<g fill="#E86A5E">';
+          [[-90, -210], [-30, -258], [40, -240], [92, -206], [0, -196], [-58, -286], [70, -292]].forEach(function (p) {
+            s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="11"/><path d="M' + p[0] + ' ' + (p[1] - 11) + 'q3-8 9-9" stroke="#5E8F4C" stroke-width="3.4" fill="none"/>';
+          });
+          s += '</g>';
+        }
+        if (idx === 4) {
+          s += '<g fill="#FFD968" class="gw-glow">';
+          [[-130, -260], [128, -268], [0, -356], [-70, -150], [84, -140]].forEach(function (p) {
+            s += '<path d="M' + p[0] + ' ' + (p[1] - 16) + 'l4.5 11.5L' + (p[0] + 16) + ' ' + p[1] + 'l-11.5 4.5L' + p[0] + ' ' + (p[1] + 16) + 'l-4.5-11.5L' + (p[0] - 16) + ' ' + p[1] + 'l11.5-4.5z"/>';
+          });
+          s += '</g>';
+        }
+        if (weather && weather.id === "christmas") {
+          var cols = ["#E86A5E", "#FFD968", "#5BA8D9", "#7FB069", "#F2A0B5"];
+          s += '<g class="gw-glow">';
+          for (var li = 0; li < 16; li++) {
+            var lx = -110 + (li * 47) % 220, ly = -300 + (li * 31) % 130;
+            s += '<circle cx="' + lx + '" cy="' + ly + '" r="6" fill="' + cols[li % cols.length] + '"/>';
+          }
+          s += '</g>';
+        }
+        s += '</g>';
+        // Level badge ring at the base of the tree.
+        s += '<g transform="translate(400 428)"><circle r="27" fill="#38260A" stroke="#FFD968" stroke-width="4"/>' +
+          '<text text-anchor="middle" dy="2" font-size="15" font-weight="900" fill="#FFD968" font-family="inherit">Lv ' + g.treeLevel + '</text>' +
+          '<text text-anchor="middle" dy="16" font-size="8.5" font-weight="800" fill="#FFE9A8" font-family="inherit">TREE</text></g>';
+        return s;
+      }
+      // One category plant, drawn at a spot. Rain adds droplet sparkles,
+      // morning adds dew sparkles.
+      function gardenPlantSvg(cat, x, y, scale, sparkle) {
+        var s = '<g class="gw-sway" transform="translate(' + x + ' ' + y + ') scale(' + scale + ')">';
+        var i;
+        if (cat === "school") {
+          s += '<path d="M0 0V-52" stroke="#5E8F4C" stroke-width="5" stroke-linecap="round"/><path d="M0-24q-18-4-22-20 16 0 22 12z" fill="#7FB069"/><g fill="#F5B81E">';
+          for (i = 0; i < 10; i++) s += '<ellipse cx="0" cy="-72" rx="6" ry="15" transform="rotate(' + (i * 36) + ' 0 -56)"/>';
+          s += '</g><circle cy="-56" r="14" fill="#7A4A12"/>';
+        } else if (cat === "work") {
+          s += '<path d="M-5 0q2-34 5-52 3 18 5 52z" fill="#7A4A12"/><path d="M0-44q-22-8-30-28M0-50q20-10 26-30" stroke="#7A4A12" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#5E9A4C"><circle cx="-30" cy="-76" r="24"/><circle cx="28" cy="-82" r="25"/><circle cx="0" cy="-98" r="27" fill="#7FB069"/></g>';
+        } else if (cat === "fitness") {
+          [-16, 0, 16].forEach(function (dx, j) {
+            var h = 74 + j * 14;
+            s += '<path d="M' + dx + ' 0V-' + h + '" stroke="#3E9C8F" stroke-width="8" stroke-linecap="round"/><path d="M' + (dx - 5) + ' -' + (h * 0.45) + 'h10M' + (dx - 5) + ' -' + (h * 0.75) + 'h10" stroke="#2C7A6E" stroke-width="3.4"/>' +
+              '<path d="M' + dx + ' -' + h + 'q-20-12-30-6 12 12 30 10zM' + dx + ' -' + h + 'q20-14 30-8-12 14-30 12z" fill="#7FC8BC"/>';
+          });
+        } else if (cat === "personal") {
+          s += '<path d="M0 0q-3-30 0-52" stroke="#5E8F4C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-2-26q-18-2-24-16 15-2 24 8zM2-34q18-4 22-18-15 0-22 10z" fill="#7FB069"/>' +
+            '<g fill="#E86A8A"><circle cx="0" cy="-66" r="17"/><circle cx="-13" cy="-56" r="12" fill="#F2A0B5"/><circle cx="13" cy="-56" r="12" fill="#F2A0B5"/></g>' +
+            '<path d="M-8-70a9 9 0 1 1 16 4 7 7 0 1 0-12-6" fill="none" stroke="#C94F73" stroke-width="3.6" stroke-linecap="round"/>';
+        } else if (cat === "finance") {
+          s += '<path d="M-5 0q2-32 5-50 3 18 5 50z" fill="#8A6A2F"/><path d="M0-42q-24-8-32-30M0-48q22-10 28-32" stroke="#8A6A2F" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#7FB069"><circle cx="-32" cy="-78" r="23"/><circle cx="30" cy="-84" r="24"/><circle cx="0" cy="-100" r="26" fill="#9CCB86"/></g><g fill="#FFD968" stroke="#C99612" stroke-width="2.4">';
+          [[-36, -70], [34, -76], [-4, -102], [14, -58], [-20, -92]].forEach(function (p) {
+            s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8"/><text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-size="10" font-weight="900" fill="#8A6A2F" stroke="none">$</text>';
+          });
+          s += '</g>';
+        } else {
+          var cols = ["#9B8BD4", "#F2A0B5", "#5BA8D9"];
+          [-22, 0, 22].forEach(function (dx, j) {
+            s += '<path d="M' + dx + ' 0q' + (j - 1) * 4 + ' -28 ' + (j - 1) * 6 + ' -46" stroke="#5E8F4C" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="' + cols[j] + '">';
+            for (i = 0; i < 6; i++) s += '<circle cx="' + (dx + (j - 1) * 6) + '" cy="-56" r="7" transform="rotate(' + (i * 60) + ' ' + (dx + (j - 1) * 6) + ' -46)"/>';
+            s += '</g><circle cx="' + (dx + (j - 1) * 6) + '" cy="-46" r="5.4" fill="#FFD968"/>';
+          });
+        }
+        if (sparkle) {
+          s += '<g class="rain-drop-sparkle gw-glow" fill="#BFE6FB" stroke="#FFFFFF" stroke-width="1.2">' +
+            '<circle cx="-18" cy="-64" r="4"/><circle cx="14" cy="-84" r="3.4"/><circle cx="22" cy="-40" r="3"/><circle cx="-8" cy="-34" r="2.8"/></g>' +
+            '<g fill="#FFFFFF" class="gw-glow"><path d="M-26-92l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/><path d="M24-102l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>';
+        }
+        return s + '</g>';
+      }
+      function gardenPlantClustersSvg(g, weather, tod) {
+        var zones = { school: 120, work: 205, fitness: 292, personal: 508, finance: 680, creativity: 745 };
+        var sparkle = (weather && weather.id === "rain") || (tod && tod.id === "morning");
+        var s = "";
+        GARDEN_CAT_KEYS.forEach(function (cat) {
+          var plant = g.plants[cat];
+          if (!plant || !plant.count) return;
+          var stage = gardenPlantStage(plant);
+          var n = Math.min(plant.count, 3);
+          for (var i = 0; i < n; i++) {
+            var x = zones[cat] + (i - (n - 1) / 2) * 44;
+            var y = 436 - (i % 2) * 8;
+            var scale = (0.55 + stage * 0.14) * (1 - i * 0.12);
+            s += gardenPlantSvg(cat, x, y, scale, sparkle);
+          }
+          if (Date.now() < gardenQuestGlowUntil && g.quest && g.quest.cat === cat) {
+            s += '<ellipse class="quest-glow-ring" cx="' + zones[cat] + '" cy="408" rx="58" ry="46" fill="none" stroke="#FFD968" stroke-width="5"/>';
+          }
+        });
+        return s;
+      }
+      // Small picture for each shop decoration (scene + shop cards).
+      function gardenShopDecoSvg(id) {
+        var s = "";
+        if (id === "bench") s = '<g><rect x="-34" y="-30" width="68" height="9" rx="4" fill="#B07A3F"/><rect x="-34" y="-16" width="68" height="9" rx="4" fill="#C98F4E"/><rect x="-38" y="-4" width="76" height="10" rx="4" fill="#B07A3F"/><path d="M-30 6v22M30 6v22M-34-30v26M34-30v26" stroke="#7A4A12" stroke-width="6" stroke-linecap="round"/></g>';
+        else if (id === "lanterns" || id === "snowlanterns") s = '<g><path d="M-40-34q40 20 80 0" fill="none" stroke="#5C430F" stroke-width="3.4"/><path d="M-40 28V-34M40 28V-34" stroke="#7A4A12" stroke-width="6" stroke-linecap="round"/>' +
+          [-26, 0, 26].map(function (x, i) {
+            var y = -22 + (i === 1 ? 8 : 0);
+            return '<g transform="translate(' + x + ' ' + y + ')"><circle class="gw-glow" r="15" fill="#FFD968" opacity=".55"/><rect x="-9" y="-11" width="18" height="24" rx="7" fill="#F5B81E"/><rect x="-9" y="-11" width="18" height="6" rx="3" fill="#5C430F"/>' +
+              (id === "snowlanterns" ? '<path d="M-11-12q11-9 22 0z" fill="#FFFFFF"/>' : "") + '</g>';
+          }).join("") + '</g>';
+        else if (id === "birdbath") s = '<g><ellipse cx="0" cy="-26" rx="36" ry="11" fill="#B9CBD6"/><ellipse cx="0" cy="-29" rx="29" ry="8" fill="#8FC3E0"/><path d="M-7-20h14l5 38H-12z" fill="#9FB4C2"/><ellipse cx="0" cy="22" rx="24" ry="7" fill="#8AA2B2"/><g transform="translate(16 -44)"><ellipse rx="13" ry="9" fill="#5BA8D9"/><circle cx="11" cy="-6" r="7" fill="#5BA8D9"/><path d="M17-6l9 3-9 3z" fill="#F5B81E"/><circle cx="13" cy="-8" r="1.8" fill="#38260A"/></g></g>';
+        else if (id === "stonepath") s = '<g fill="#C9C2B4" stroke="#A89F8C" stroke-width="2.4"><ellipse cx="-26" cy="18" rx="24" ry="11"/><ellipse cx="4" cy="2" rx="22" ry="10"/><ellipse cx="-14" cy="-16" rx="19" ry="9"/><ellipse cx="14" cy="-32" rx="16" ry="8"/></g>';
+        else if (id === "beehotel") s = '<g><path d="M0-44l34 22v44H-34V-22z" fill="#C98F4E"/><path d="M0-50l42 28H-42z" fill="#7A4A12"/><g fill="#5C430F">' +
+          [-20, 0, 20].map(function (x) { return [-14, 4].map(function (y) { return '<circle cx="' + x + '" cy="' + y + '" r="6.4"/>'; }).join(""); }).join("") +
+          '</g><path d="M-24 28v14M24 28v14" stroke="#7A4A12" stroke-width="7" stroke-linecap="round"/></g>';
+        else if (id === "windmill") s = '<g><path d="M-18 40L-7-24h14L18 40z" fill="#FFF3D2" stroke="#E3C98F" stroke-width="3"/><path d="M-14-24L0-42l14 18z" fill="#C94F4F"/><rect x="-7" y="12" width="14" height="28" rx="6" fill="#7A4A12"/><g class="gw-sway" transform="translate(0 -30)"><g fill="#F2E3C2" stroke="#C9A86A" stroke-width="2.4"><path d="M0 0L-8-44h16z"/><path d="M0 0L44-8v16z"/><path d="M0 0L8 44H-8z"/><path d="M0 0L-44 8V-8z"/></g><circle r="7" fill="#5C430F"/></g></g>';
+        else if (id === "pond") s = '<g><ellipse cx="0" cy="8" rx="46" ry="22" fill="#8FC3E0"/><ellipse cx="0" cy="4" rx="38" ry="17" fill="#BFE6FB"/><path d="M-24 2a13 9 0 0 1 24-4l-11 7z" fill="#5E9A4C"/><circle cx="-13" cy="-6" r="6" fill="#F2A0B5"/><path d="M18 10a11 8 0 0 1 20-3l-9 6z" fill="#7FB069"/><g stroke="#5E8F4C" stroke-width="4" stroke-linecap="round"><path d="M-42 8q-4-24 4-36M42 8q4-24-4-36"/></g></g>';
+        else if (id === "fountain") s = '<g><ellipse cx="0" cy="24" rx="42" ry="14" fill="#B9CBD6"/><ellipse cx="0" cy="20" rx="34" ry="10" fill="#8FC3E0"/><path d="M-6 20V-16h12v36z" fill="#9FB4C2"/><ellipse cx="0" cy="-18" rx="24" ry="8" fill="#B9CBD6"/><g stroke="#8FC3E0" stroke-width="4" fill="none" stroke-linecap="round"><path d="M0-34q-22 4-26 18M0-34q22 4 26 18M0-38v14"/></g><circle cy="-40" r="6" fill="#F5B81E"/></g>';
+        else if (id === "bridge") s = '<g><path d="M-48 22q48-40 96 0" fill="none" stroke="#B07A3F" stroke-width="13" stroke-linecap="round"/><path d="M-48 2q48-40 96 0" fill="none" stroke="#7A4A12" stroke-width="6" stroke-linecap="round"/><path d="M-36 2v14M-12-12v16M12-12v16M36 2v14" stroke="#7A4A12" stroke-width="5.4" stroke-linecap="round"/><ellipse cx="0" cy="34" rx="48" ry="10" fill="#8FC3E0" opacity=".8"/></g>';
+        else if (id === "gazebo") s = '<g><path d="M0-52L48-22H-48z" fill="#C94F4F"/><path d="M-40-22v52M40-22v52M-14-22v52M14-22v52" stroke="#FFFDF4" stroke-width="7" stroke-linecap="round"/><rect x="-46" y="26" width="92" height="10" rx="4" fill="#E3C98F"/><path d="M-40 6h80" stroke="#E3C98F" stroke-width="6"/><circle cy="-58" r="7" fill="#FFD968"/></g>';
+        else if (id === "blossomswing") s = '<g><path d="M-44 34V-36M44 34V-36M-44-36h88" stroke="#7A4A12" stroke-width="8" stroke-linecap="round"/><g fill="#F6B8C8"><circle cx="-44" cy="-42" r="15"/><circle cx="0" cy="-48" r="16"/><circle cx="44" cy="-42" r="15"/></g><path d="M-18-36v44M18-36v44" stroke="#8A6A2F" stroke-width="3.6"/><rect x="-26" y="6" width="52" height="9" rx="4" fill="#B07A3F"/></g>';
+        else if (id === "lemonade") s = '<g><rect x="-40" y="-6" width="80" height="42" rx="6" fill="#FFF3D2" stroke="#E3C98F" stroke-width="3"/><path d="M-46-6L0-40l46 34z" fill="#F5B81E"/><path d="M-46-6h92" stroke="#E8912D" stroke-width="6"/><circle cx="-18" cy="14" r="11" fill="#FFE066" stroke="#E9B44C" stroke-width="3"/><path d="M14 2h16l-3 24H17z" fill="#FFF3A0" stroke="#E9B44C" stroke-width="3"/><path d="M26 2l7-14" stroke="#E86A5E" stroke-width="4" stroke-linecap="round"/></g>';
+        else if (id === "pumpkins") s = '<g>' + [[-28, 14, 22], [8, 18, 27], [36, 10, 17]].map(function (p) {
+          return '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><ellipse rx="' + p[2] + '" ry="' + (p[2] * 0.82) + '" fill="#E8912D"/><path d="M0-' + (p[2] * 0.82) + 'q2-12 10-14" stroke="#5E8F4C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-' + (p[2] * 0.5) + ' ' + (-p[2] * 0.6) + 'q-' + (p[2] * 0.3) + ' ' + (p[2] * 0.6) + ' 0 ' + (p[2] * 1.2) + 'M' + (p[2] * 0.5) + ' ' + (-p[2] * 0.6) + 'q' + (p[2] * 0.3) + ' ' + (p[2] * 0.6) + ' 0 ' + (p[2] * 1.2) + '" stroke="#C96A12" stroke-width="3" fill="none"/></g>';
+        }).join("") + '</g>';
+        else if (id.indexOf("skin-") === 0) s = '<g transform="translate(-24 -24) scale(1)">' + gardenBeeSvg({ id: "worker", body: "#F5B81E", stripe: "#38260A", wing: "#FFF3D2" }, "skin:" + id.replace("skin-", "")) + '</g>';
+        else if (id.indexOf("theme-") === 0) {
+          var th = GARDEN_THEMES[id.replace("theme-", "")] || GARDEN_THEMES.dawn;
+          s = '<g><rect x="-42" y="-36" width="84" height="72" rx="14" fill="' + (th.sky1 || "#BFE6FB") + '"/><ellipse cx="0" cy="40" rx="52" ry="24" fill="' + (th.hill2 || "#7FB069") + '"/><circle cx="-18" cy="-14" r="11" fill="#FFD968"/><path d="M8 22q10-22 22-24-2 16-12 24z" fill="' + (th.hill || "#A8D98D") + '"/></g>';
+        }
+        else if (id.indexOf("music-") === 0) s = '<g fill="#5C430F"><path d="M-8 22V-26l34-8v42" fill="none" stroke="#5C430F" stroke-width="6" stroke-linejoin="round"/><ellipse cx="-16" cy="24" rx="13" ry="10" transform="rotate(-18 -16 24)"/><ellipse cx="18" cy="12" rx="13" ry="10" transform="rotate(-18 18 12)"/><circle cx="34" cy="-30" r="5" fill="#F5B81E"/></g>';
+        else s = '<circle r="24" fill="#FFD968"/>';
+        return s;
+      }
+      function gardenPlacedDecorSvg(g, season) {
+        var spots = [[70, 404], [160, 420], [250, 406], [330, 424], [478, 420], [560, 404], [648, 424], [732, 402]];
+        var placed = GARDEN_SHOP.filter(function (it) {
+          return (it.kind === "decor" || it.kind === "seasonal") && g.shopOwned[it.id] && g.placed[it.id];
+        }).slice(0, 8);
+        return placed.map(function (it, i) {
+          var snow = season === "winter"
+            ? '<ellipse cx="0" cy="-40" rx="34" ry="10" fill="#FFFFFF" opacity=".95"/>'
+            : "";
+          return '<g transform="translate(' + spots[i][0] + ' ' + spots[i][1] + ') scale(.8)">' + gardenShopDecoSvg(it.id) + snow + '</g>';
+        }).join("");
+      }
+      function gardenWildlifeSvg(id) {
+        var s = "";
+        if (id === "butterflies") s = '<g class="gw-drift"><g fill="#9B8BD4"><ellipse cx="-14" cy="-8" rx="15" ry="10" transform="rotate(-30 -14 -8)"/><ellipse cx="14" cy="-8" rx="15" ry="10" transform="rotate(30 14 -8)"/><ellipse cx="-11" cy="9" rx="11" ry="8" fill="#B7A6E3"/><ellipse cx="11" cy="9" rx="11" ry="8" fill="#B7A6E3"/></g><ellipse rx="4.6" ry="15" fill="#38260A"/><path d="M-3-14q-8-10-14-11M3-14q8-10 14-11" stroke="#38260A" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>';
+        else if (id === "ladybugs") s = '<g><ellipse rx="24" ry="20" fill="#E86A5E"/><path d="M0-20v40" stroke="#38260A" stroke-width="3.4"/><g fill="#38260A"><circle cx="-11" cy="-7" r="4"/><circle cx="12" cy="-4" r="4.4"/><circle cx="-8" cy="9" r="3.6"/><circle cx="10" cy="11" r="3.4"/></g><circle cx="0" cy="-22" r="9" fill="#38260A"/><path d="M-22 8l-12 8M22 8l12 8M-20-8l-13-4M20-8l13-4" stroke="#38260A" stroke-width="3.4" stroke-linecap="round"/></g>';
+        else if (id === "frogs") s = '<g class="gw-hop"><ellipse cy="8" rx="28" ry="20" fill="#7FB069"/><ellipse cy="14" rx="17" ry="12" fill="#DDEBC8"/><circle cx="-15" cy="-12" r="10" fill="#7FB069"/><circle cx="15" cy="-12" r="10" fill="#7FB069"/><circle cx="-15" cy="-13" r="5" fill="#FFFFFF"/><circle cx="15" cy="-13" r="5" fill="#FFFFFF"/><circle cx="-15" cy="-13" r="2.6" fill="#38260A"/><circle cx="15" cy="-13" r="2.6" fill="#38260A"/><path d="M-12 2q12 9 24 0" stroke="#3F6B34" stroke-width="3.6" fill="none" stroke-linecap="round"/><ellipse cx="-30" cy="24" rx="13" ry="7" fill="#5E9A4C"/><ellipse cx="30" cy="24" rx="13" ry="7" fill="#5E9A4C"/></g>';
+        else if (id === "rabbits") s = '<g><ellipse cy="12" rx="27" ry="21" fill="#E8E0D2"/><circle cx="24" cy="-6" r="16" fill="#E8E0D2"/><ellipse cx="17" cy="-38" rx="7" ry="24" fill="#E8E0D2" transform="rotate(-8 17 -38)"/><ellipse cx="32" cy="-38" rx="7" ry="24" fill="#E8E0D2" transform="rotate(8 32 -38)"/><ellipse cx="17" cy="-38" rx="3.4" ry="17" fill="#F2A0B5" transform="rotate(-8 17 -38)"/><ellipse cx="32" cy="-38" rx="3.4" ry="17" fill="#F2A0B5" transform="rotate(8 32 -38)"/><circle cx="29" cy="-9" r="3" fill="#38260A"/><circle cx="39" cy="-2" r="3.4" fill="#F2A0B5"/><circle cx="-28" cy="6" r="10" fill="#FFFFFF"/><ellipse cx="8" cy="30" rx="17" ry="7" fill="#D8CDB8"/></g>';
+        else if (id === "birds") s = '<g class="gw-drift"><ellipse rx="27" ry="19" fill="#5BA8D9"/><ellipse cx="4" cy="7" rx="17" ry="11" fill="#DCEFFB"/><path d="M-8-4q-20-20-36-16 12 18 32 24z" fill="#3E7FB8"/><circle cx="24" cy="-12" r="13" fill="#5BA8D9"/><path d="M36-12l15 4-15 6z" fill="#F5B81E"/><circle cx="27" cy="-15" r="2.8" fill="#38260A"/><path d="M-24 6l-18 10 20 4z" fill="#3E7FB8"/></g>';
+        else if (id === "foxes") s = '<g><ellipse cy="10" rx="34" ry="21" fill="#E8912D"/><circle cx="36" cy="-8" r="19" fill="#E8912D"/><path d="M24-22l-4-18 16 10zM46-22l6-17 8 16z" fill="#E8912D"/><path d="M24-8q14 16 30 8-6 14-20 13-12-1-10-21z" fill="#FFF3D2"/><circle cx="42" cy="-12" r="3" fill="#38260A"/><circle cx="55" cy="2" r="4" fill="#38260A"/><path d="M-32 4q-34-4-40-28 26-2 40 14z" fill="#E8912D"/><path d="M-72-24q10 2 16 10-10 4-18-2z" fill="#FFF3D2"/><path d="M-20 28v16M22 28v16" stroke="#C96A12" stroke-width="8" stroke-linecap="round"/></g>';
+        else if (id === "deer") s = '<g><ellipse cy="6" rx="38" ry="24" fill="#C98F5E"/><path d="M30-8q14-26 30-32l8 14q-14 8-18 26z" fill="#C98F5E"/><ellipse cx="66" cy="-26" rx="16" ry="12" fill="#C98F5E" transform="rotate(18 66 -26)"/><path d="M56-38q-8-24-24-32M56-38q4-24-6-38M44-58l-14-6M52-66l-4-16" stroke="#8A6A2F" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="-29" r="3" fill="#38260A"/><circle cx="80" cy="-20" r="4.4" fill="#5C430F"/><g fill="#FFF3D2"><circle cx="-14" cy="-4" r="5"/><circle cx="8" cy="8" r="4.4"/><circle cx="-28" cy="10" r="4"/></g><path d="M-26 24v34M26 24v34" stroke="#A8743F" stroke-width="9" stroke-linecap="round"/></g>';
+        return s;
+      }
+      function gardenWildlifeSceneSvg(g) {
+        var spots = { butterflies: [238, 250], ladybugs: [318, 414], frogs: [566, 418], rabbits: [150, 394], birds: [252, 104], foxes: [668, 392], deer: [96, 362] };
+        var s = "";
+        GARDEN_WILDLIFE.forEach(function (w) {
+          if (g.completions >= w.at && spots[w.id]) {
+            var sc = w.id === "deer" ? 0.95 : w.id === "foxes" ? 0.8 : w.id === "birds" ? 0.58 : 0.72;
+            s += '<g transform="translate(' + spots[w.id][0] + ' ' + spots[w.id][1] + ') scale(' + sc + ')">' + gardenWildlifeSvg(w.id) + '</g>';
+          }
+        });
+        return s;
+      }
+      // Weather + time-of-day sky overlays (static shapes stay under
+      // reduced motion; only the drifting/falling animation stops).
+      function gardenSkyOverlaySvg(weather, tod) {
+        var s = "";
+        var i, x, y;
+        if (weather.id === "rainbow") {
+          var cols = ["#E86A5E", "#F2A93B", "#FFD968", "#7FB069", "#5BA8D9", "#9B8BD4"];
+          cols.forEach(function (c, j) {
+            s += '<path d="M' + (90 + j * 17) + ' 330a' + (310 - j * 17) + ' ' + (310 - j * 17) + ' 0 0 1 ' + (620 - j * 34) + ' 0" fill="none" stroke="' + c + '" stroke-width="16" opacity=".55"/>';
+          });
+        }
+        if (weather.id === "rain") {
+          s += '<g stroke="#8FC3E0" stroke-width="4" stroke-linecap="round" opacity=".75">';
+          for (i = 0; i < 42; i++) {
+            x = (i * 67) % 800; y = (i * 43) % 330;
+            s += '<line class="gw-rain" x1="' + x + '" y1="' + y + '" x2="' + (x - 7) + '" y2="' + (y + 24) + '" style="animation-delay:-' + (i % 7) * 0.16 + 's"/>';
+          }
+          s += '</g><g fill="#FFFFFF" opacity=".85"><ellipse cx="180" cy="66" rx="86" ry="30"/><ellipse cx="620" cy="52" rx="98" ry="34"/><ellipse cx="400" cy="40" rx="76" ry="26"/></g>';
+        }
+        if (weather.id === "leaves") {
+          s += '<g opacity=".92">';
+          var leafCols = ["#E8912D", "#D9534A", "#F2A93B"];
+          for (i = 0; i < 16; i++) {
+            x = 60 + (i * 47) % 680; y = 30 + (i * 29) % 180;
+            s += '<ellipse class="gw-leaf-fall" cx="' + x + '" cy="' + y + '" rx="10" ry="6" fill="' + leafCols[i % 3] + '" style="animation-delay:-' + (i * 0.45) + 's"/>';
+          }
+          s += '</g>';
+        }
+        if (weather.id === "christmas") {
+          s += '<g fill="#FFFFFF" opacity=".95">';
+          for (i = 0; i < 60; i++) {
+            x = (i * 53) % 800; y = (i * 37) % 330;
+            s += '<circle class="gw-snow" cx="' + x + '" cy="' + y + '" r="' + (2.4 + (i % 3)) + '" style="animation-delay:-' + (i % 9) * 0.5 + 's"/>';
+          }
+          s += '</g>';
+        }
+        if (weather.id === "thanksgiving") {
+          s += '<g transform="translate(690 420) scale(.9)">' + gardenShopDecoSvg("pumpkins") + '</g>';
+          s += '<g transform="translate(104 428) scale(.75)">' + gardenShopDecoSvg("pumpkins") + '</g>';
+        }
+        if (weather.id === "ramadan") {
+          s += '<path d="M712 44a44 44 0 1 0 30 74 54 54 0 0 1-30-74z" fill="#FFD968"/>';
+          s += '<g>' + [120, 250, 560].map(function (lx) {
+            return '<g transform="translate(' + lx + ' 92)"><path d="M0-60v34" stroke="#5C430F" stroke-width="3.4"/><circle class="gw-glow" cy="6" r="30" fill="#FFD968" opacity=".4"/><rect x="-15" y="-22" width="30" height="46" rx="12" fill="#F5B81E"/><rect x="-15" y="-22" width="30" height="10" rx="5" fill="#5C430F"/><circle cy="2" r="7" fill="#FFF3D2"/></g>';
+          }).join("") + '</g>';
+        }
+        if (weather.id === "sunny" && tod.id !== "night") {
+          s += '<g transform="translate(698 66) scale(.78)"><g stroke="#F5B81E" stroke-width="8" stroke-linecap="round"><path d="M0-62v16M0 46v16M-62 0h16M46 0h16M-44-44l11 11M33 33l11 11M44-44L33-33M-33 33l11-11"/></g><circle r="40" fill="#FFD968"/><circle cx="-13" cy="-5" r="4.4" fill="#5C430F"/><circle cx="13" cy="-5" r="4.4" fill="#5C430F"/><path d="M-15 12q15 13 30 0" stroke="#5C430F" stroke-width="5" fill="none" stroke-linecap="round"/></g>';
+        }
+        // Time of day tint + details.
+        if (tod.id === "morning") {
+          s += '<rect width="800" height="450" fill="#FFD9A0" opacity=".12"/>';
+          s += '<circle cx="96" cy="330" r="54" fill="#FFE3A3" opacity=".8"/>';
+          s += '<g fill="#FFFFFF" class="gw-glow"><path d="M210 356l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M560 380l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z"/><path d="M680 344l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z"/></g>';
+        } else if (tod.id === "evening") {
+          s += '<rect width="800" height="450" fill="#7A4A7E" opacity=".20"/>';
+          s += '<g fill="#FFE066">';
+          for (i = 0; i < 26; i++) {
+            x = 40 + (i * 71) % 720; y = 190 + (i * 37) % 220;
+            s += '<circle class="gw-firefly" cx="' + x + '" cy="' + y + '" r="' + (2.6 + (i % 3)) + '" style="animation-delay:-' + (i % 8) * 0.3 + 's"/>';
+          }
+          s += '</g>';
+        } else if (tod.id === "night") {
+          s += '<rect width="800" height="450" fill="#1E2A5A" opacity=".42"/>';
+          s += '<g fill="#FFFFFF">';
+          for (i = 0; i < 46; i++) {
+            x = (i * 83) % 800; y = (i * 41) % 240;
+            s += '<circle class="gw-glow" cx="' + x + '" cy="' + y + '" r="' + (1.6 + (i % 3)) + '" style="animation-delay:-' + (i % 6) * 0.4 + 's"/>';
+          }
+          s += '</g><path d="M96 52a40 40 0 1 0 27 67 49 49 0 0 1-27-67z" fill="#FFF3D2"/>';
+        }
+        return s;
+      }
+      function renderGardenPlants(g) {
+        var el = document.getElementById("garden-plants");
+        if (!el) return;
+        el.innerHTML = GARDEN_CAT_KEYS.map(function (cat) {
+          var info = GARDEN_CATS[cat];
+          var plant = g.plants[cat];
+          var stage = gardenPlantStage(plant);
+          var seeds = g.seeds[cat] || 0;
+          var growCost = 6 + stage * 2;
+          var stageNames = ["Not planted yet", "Sprout", "Growing", "Leafy", "Blooming", "Magnificent"];
+          return '<article class="garden-plant-card">' +
+            '<div class="pl-ico"><svg viewBox="-46 -122 92 130" aria-hidden="true">' + gardenPlantSvg(cat, 0, 0, 1, false) + '</svg></div>' +
+            '<h4>' + info.plant + '</h4>' +
+            '<p>' + info.label + ' work grows these.<br>' +
+            (plant.count
+              ? plant.count + (plant.count === 1 ? " plant" : " plants") + ' · ' + stageNames[stage] + ' (stage ' + stage + ' of 5)'
+              : 'Finish ' + info.label.toLowerCase() + ' work to plant your first one.') +
+            '<br>Seeds in your pocket: ' + seeds + '</p>' +
+            '<button type="button" class="garden-btn" data-garden-action="grow-plant" data-cat="' + cat + '"' +
+            (plant.count && stage < 5 && g.pollen >= growCost ? "" : " disabled") +
+            ' aria-label="Grow ' + info.plant + ' with pollen">' + pic('sparkles') + ' Grow · ' + growCost + ' pollen</button>' +
+            '<button type="button" class="garden-btn ghost" data-garden-action="plant-seed" data-cat="' + cat + '"' +
+            (seeds > 0 && g.pollen >= 4 ? "" : " disabled") +
+            ' aria-label="Plant a ' + info.plantOne + ' seed">' + pic('sprout') + ' Plant seed · 4 pollen</button>' +
+            '</article>';
+        }).join("");
+      }
+      function gardenShopCardHtml(g, item, season) {
+        var owned = !!g.shopOwned[item.id];
+        var builder = gardenBuilderLevel(g);
+        var tierLocked = item.tier && builder < gardenTierNeed(item.tier);
+        var seasonLocked = item.kind === "seasonal" && item.season !== season;
+        var btn = "";
+        if (item.kind === "seed") {
+          btn = '<button type="button" class="garden-btn" data-garden-action="buy-seed" data-cat="' + item.cat + '"' +
+            (g.honey >= item.price ? "" : " disabled") + ' aria-label="Buy ' + esc(item.name) + '">' + pic('honey') + ' Buy · ' + item.price + ' honey</button>';
+        } else if (!owned) {
+          var lockNote = tierLocked
+            ? '<small>' + pic('lock') + ' Builder bee unlocks this at ' + gardenTierNeed(item.tier) + ' decorations owned (you have ' + builder + ').</small>'
+            : seasonLocked
+              ? '<small>' + pic('lock') + ' Only in the shop during ' + item.season + '.</small>'
+              : "";
+          btn = lockNote + '<button type="button" class="garden-btn" data-garden-action="buy" data-item="' + item.id + '"' +
+            (!tierLocked && !seasonLocked && g.honey >= item.price ? "" : " disabled") +
+            ' aria-label="Buy ' + esc(item.name) + '">' + pic('honey') + ' Buy · ' + item.price + ' honey</button>';
+        } else if (item.kind === "decor" || item.kind === "seasonal") {
+          var placedCount = GARDEN_SHOP.filter(function (it) { return g.shopOwned[it.id] && g.placed[it.id]; }).length;
+          btn = '<button type="button" class="garden-btn' + (g.placed[item.id] ? " ghost" : "") + '" data-garden-action="toggle-place" data-item="' + item.id + '"' +
+            (!g.placed[item.id] && placedCount >= 8 ? " disabled" : "") +
+            ' aria-label="' + (g.placed[item.id] ? "Put away " : "Place ") + esc(item.name) + '">' +
+            (g.placed[item.id] ? "In the garden — put away" : placedCount >= 8 ? "Garden is full (8 placed)" : "Place in garden") + '</button>';
+        } else if (item.kind === "skin") {
+          btn = '<button type="button" class="garden-btn' + (g.skin === item.id ? " ghost" : "") + '" data-garden-action="equip-skin" data-item="' + item.id + '"' +
+            ' aria-label="' + (g.skin === item.id ? "Take off " : "Wear ") + esc(item.name) + '">' +
+            (g.skin === item.id ? "Wearing — take off" : "Wear it") + '</button>';
+        } else if (item.kind === "theme") {
+          btn = '<button type="button" class="garden-btn' + (g.theme === item.theme ? " ghost" : "") + '" data-garden-action="equip-theme" data-item="' + item.id + '"' +
+            ' aria-label="Use ' + esc(item.name) + '">' + (g.theme === item.theme ? "In use" : "Use this theme") + '</button>';
+        } else if (item.kind === "music") {
+          var playing = gardenMusic.playingId === item.id;
+          btn = '<button type="button" class="garden-btn' + (playing ? " ghost" : "") + '" data-garden-action="toggle-music" data-item="' + item.id + '"' +
+            ' aria-label="' + (playing ? "Stop " : "Play ") + esc(item.name) + '">' + pic(playing ? "close" : "play") + (playing ? " Stop music" : " Play music") + '</button>';
+        }
+        var icon = item.kind === "seed"
+          ? '<svg viewBox="-46 -122 92 130" aria-hidden="true">' + gardenPlantSvg(item.cat, 0, 0, 1, false) + '</svg>'
+          : '<svg viewBox="-56 -66 112 118" aria-hidden="true">' + gardenShopDecoSvg(item.id) + '</svg>';
+        return '<article class="garden-shop-item' + ((tierLocked || seasonLocked) && !owned ? " locked" : "") + '">' +
+          '<div class="dc-ico">' + icon + '</div><strong>' + esc(item.name) + '</strong>' +
+          '<small>' + esc(item.line) + (owned && item.kind !== "seed" ? '<br>Yours forever.' : "") + '</small>' + btn + '</article>';
+      }
+      function renderGardenShop(g, season) {
+        var el = document.getElementById("garden-shop");
+        if (!el) return;
+        var tabs = [["decor", "Decorations"], ["seed", "Seeds"], ["skin", "Bee skins"], ["theme", "Themes"], ["music", "Music"], ["seasonal", "Seasonal"]];
+        var items = [];
+        if (gardenShopTab === "seed") {
+          items = GARDEN_CAT_KEYS.map(function (cat) {
+            return { id: "seed-" + cat, kind: "seed", cat: cat, name: GARDEN_CATS[cat].plantOne.replace(/^./, function (c) { return c.toUpperCase(); }) + " Seed",
+              price: 6, line: "You have " + (g.seeds[cat] || 0) + ". Plant it with 4 pollen." };
+          });
+        } else {
+          items = GARDEN_SHOP.filter(function (it) { return it.kind === gardenShopTab; });
+          if (gardenShopTab === "theme") {
+            items = [{ id: "theme-dawn", kind: "theme", theme: "dawn", name: "Honey Dawn Theme", price: 0, line: GARDEN_THEMES.dawn.line }].concat(items);
+            g.shopOwned["theme-dawn"] = true;
+          }
+        }
+        el.innerHTML =
+          '<div class="garden-shop-bar">' + gardenWalletHtml(g) +
+          '<div class="garden-shop-tabs" role="tablist" aria-label="Honey Shop sections">' +
+          tabs.map(function (t) {
+            return '<button type="button" role="tab" aria-selected="' + (gardenShopTab === t[0]) + '" class="garden-shop-tab' +
+              (gardenShopTab === t[0] ? " on" : "") + '" data-garden-action="shop-tab" data-tab="' + t[0] + '">' + t[1] + '</button>';
+          }).join("") + '</div></div>' +
+          '<div class="garden-shop">' + items.map(function (it) { return gardenShopCardHtml(g, it, season); }).join("") + '</div>';
+      }
+      function renderGardenJobs(g) {
+        var el = document.getElementById("garden-jobs");
+        if (!el) return;
+        var today = todayISO();
+        var doneToday = (g.dayLog && g.dayLog.date === today) ? g.dayLog.count : 0;
+        var builder = gardenBuilderLevel(g);
+        var nextTier = [1, 3, 5].filter(function (n) { return builder < n; })[0];
+        var scoutIn = 5 - (g.completions % 5);
+        var jobs = [
+          { sp: gardenSpeciesById("worker"), name: "Worker Bee", line: "Daily tasks. Finish 3 things in a day for a +6 honey bonus.",
+            status: g.workerBonusDate === today ? "Bonus collected today. Great work!" : doneToday + " of 3 finished today." },
+          { sp: { id: "builder", body: "#F2A93B", stripe: "#5C430F", wing: "#FFFFFF" }, name: "Builder Bee", line: "Unlocks fancier shop decorations as you collect them.",
+            status: "Builder level " + builder + (nextTier ? " · next unlocks at " + nextTier + " decorations." : " · everything unlocked!") },
+          { sp: { id: "scout", body: "#7FC8BC", stripe: "#1F5C52", wing: "#FFFFFF" }, name: "Scout Bee", line: "Finds hidden pollen and honey every 5 completions.",
+            status: "Next treasure in " + scoutIn + (scoutIn === 1 ? " completion." : " completions.") },
+          { sp: gardenSpeciesById("queen"), name: "Queen Bee", line: "Represents your streak. Her crown glows brighter every day.",
+            status: "Day " + streakDays + " of your streak. The Aurora Queen hatches at day 30." }
+        ];
+        el.innerHTML = jobs.map(function (job) {
+          return '<article class="garden-job-card"><span class="sp-bee">' + gardenBeeSvg(job.sp) + '</span>' +
+            '<h4>' + job.name + '</h4><p>' + job.line + '</p><p><strong>' + esc(job.status) + '</strong></p></article>';
+        }).join("");
+      }
+      function renderGardenWildlife(g) {
+        var el = document.getElementById("garden-wildlife");
+        if (!el) return;
+        el.innerHTML = GARDEN_WILDLIFE.map(function (w) {
+          var here = g.completions >= w.at;
+          return '<div class="garden-wild-item' + (here ? "" : " locked") + '">' +
+            '<div class="dc-ico"><svg viewBox="-52 -62 104 118" aria-hidden="true">' + gardenWildlifeSvg(w.id) + '</svg></div>' +
+            '<strong>' + w.name + '</strong>' +
+            '<small>' + (here ? esc(w.line) : pic('lock') + ' Finish ' + w.at + ' things (' + g.completions + ' so far).') + '</small></div>';
+        }).join("");
+      }
+      // Gentle ambient music, only ever after a tap. No autoplay.
+      function gardenStopMusic() {
+        if (gardenMusic.timer) clearInterval(gardenMusic.timer);
+        gardenMusic.timer = null;
+        gardenMusic.playingId = null;
+      }
+      function gardenToggleMusic(item) {
+        if (gardenMusic.playingId === item.id) { gardenStopMusic(); renderGarden(); return; }
+        gardenStopMusic();
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) { gardenToast(pic('bell') + " Music is not available on this device."); return; }
+          if (!gardenMusic.ctx) gardenMusic.ctx = new AC();
+          var ctx = gardenMusic.ctx;
+          if (ctx.state === "suspended") ctx.resume();
+          gardenMusic.playingId = item.id;
+          var step = 0;
+          var playNote = function () {
+            if (gardenMusic.playingId !== item.id) return;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = item.notes[step % item.notes.length];
+            step++;
+            gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.07, ctx.currentTime + 0.25);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.7);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 1.8);
+          };
+          playNote();
+          gardenMusic.timer = setInterval(playNote, 950);
+        } catch (e) {
+          gardenMusic.playingId = null;
+        }
+        renderGarden();
+      }
+      function gardenClaimVisitor() {
+        var g = gardenEnsure();
+        if (!g.visitor) return;
+        var type = g.visitor.type;
+        g.visitor = null;
+        if (type === "bluebird") {
+          g.honey += 8;
+          gardenStory("bird", "The bluebird left +8 honey by the hive.");
+          gardenToast(pic('bird') + " The bluebird left you +8 honey!");
+        } else if (type === "hedgehog") {
+          var cats = GARDEN_CAT_KEYS.slice();
+          var got = [];
+          for (var i = 0; i < 2; i++) {
+            var cat = cats[gardenHash(todayISO() + ":" + g.completions + ":" + i) % cats.length];
+            g.seeds[cat] = (g.seeds[cat] || 0) + 1;
+            got.push(GARDEN_CATS[cat].plantOne + " seed");
+          }
+          gardenStory("sprout", "The hedgehog brought you a " + got.join(" and a ") + ".");
+          gardenToast(pic('sprout') + " The hedgehog brought you a " + esc(got.join(" and a ")) + "!");
+        } else if (type === "butterfly") {
+          g.flowers.push({ cat: "creativity", subject: "Other", petal: "#B7A6E3", center: "#FFD968", type: "round", date: todayISO(), season: gardenSeasonOf() });
+          if (g.flowers.length > 120) g.flowers = g.flowers.slice(-120);
+          g.totalBlooms++;
+          g.pollen += 6;
+          gardenStory("butterfly", "A butterfly woke a special flower (+6 pollen).");
+          gardenToast(pic('butterfly') + " A special flower bloomed! +6 pollen.");
+        } else if (type === "frog") {
+          gardenStory("controller", "The frog invited you to play a mini-game.");
+          gardenToast(pic('controller') + " The frog hops toward the games. Study first, play second!");
+          if (typeof showView === "function") showView("games");
+        }
+        if (typeof renderAll === "function") renderAll(); else renderGarden();
+      }
+      // One delegated handler for every garden button (panels re-render).
+      var gardenSectionEl = document.getElementById("garden");
+      if (gardenSectionEl) {
+        gardenSectionEl.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-garden-action]");
+          if (!btn || btn.disabled) return;
+          var action = btn.getAttribute("data-garden-action");
+          var g = gardenEnsure();
+          if (action === "shop-tab") {
+            gardenShopTab = btn.getAttribute("data-tab");
+            renderGarden();
+            return;
+          }
+          if (action === "claim-visitor") { gardenClaimVisitor(); return; }
+          if (action === "buy-seed") {
+            var seedCat = btn.getAttribute("data-cat");
+            if (g.honey < 6) return;
+            g.honey -= 6;
+            g.seeds[seedCat] = (g.seeds[seedCat] || 0) + 1;
+            gardenToast(pic('sprout') + " Bought a " + esc(GARDEN_CATS[seedCat].plantOne) + " seed. Plant it in Your category plants!");
+          } else if (action === "buy") {
+            var item = gardenShopItem(btn.getAttribute("data-item"));
+            if (!item || g.shopOwned[item.id] || g.honey < item.price) return;
+            if (item.tier && gardenBuilderLevel(g) < gardenTierNeed(item.tier)) return;
+            if (item.kind === "seasonal" && item.season !== (gardenSeasonOverride || gardenSeasonOf())) return;
+            g.honey -= item.price;
+            g.shopOwned[item.id] = true;
+            if (item.kind === "decor" || item.kind === "seasonal") {
+              var placedCount = GARDEN_SHOP.filter(function (it) { return g.shopOwned[it.id] && g.placed[it.id]; }).length;
+              if (placedCount < 8) g.placed[item.id] = true;
+            }
+            if (item.kind === "skin") g.skin = item.id;
+            if (item.kind === "theme") g.theme = item.theme;
+            gardenStory("honey", "Bought " + item.name + " in the Honey Shop.");
+            gardenToast(pic('honey') + " " + esc(item.name) + " is yours!");
+          } else if (action === "toggle-place") {
+            var placeId = btn.getAttribute("data-item");
+            if (g.placed[placeId]) delete g.placed[placeId];
+            else {
+              var count = GARDEN_SHOP.filter(function (it) { return g.shopOwned[it.id] && g.placed[it.id]; }).length;
+              if (count >= 8) { gardenToast(pic('sprout') + " Your garden shows 8 decorations at a time. Put one away first."); return; }
+              g.placed[placeId] = true;
+            }
+          } else if (action === "equip-skin") {
+            var skinId = btn.getAttribute("data-item");
+            g.skin = g.skin === skinId ? null : skinId;
+          } else if (action === "equip-theme") {
+            var themeItem = btn.getAttribute("data-item");
+            g.theme = themeItem === "theme-dawn" ? "dawn" : (gardenShopItem(themeItem) || {}).theme || "dawn";
+          } else if (action === "toggle-music") {
+            var musicItem = gardenShopItem(btn.getAttribute("data-item"));
+            if (musicItem && g.shopOwned[musicItem.id]) gardenToggleMusic(musicItem);
+            return;
+          } else if (action === "grow-plant") {
+            var growCat = btn.getAttribute("data-cat");
+            var plant = g.plants[growCat];
+            var cost = 6 + gardenPlantStage(plant) * 2;
+            if (!plant.count || gardenPlantStage(plant) >= 5 || g.pollen < cost) return;
+            g.pollen -= cost;
+            plant.growth += 4;
+            gardenQuestGlowUntil = Date.now() + 6000;
+            gardenStory("sprout", "You spent " + cost + " pollen and your " + GARDEN_CATS[growCat].plant.toLowerCase() + " grew.");
+            gardenToast(pic('sprout') + " Your " + esc(GARDEN_CATS[growCat].plant.toLowerCase()) + " grew bigger!");
+          } else if (action === "plant-seed") {
+            var plantCat = btn.getAttribute("data-cat");
+            if (!(g.seeds[plantCat] > 0) || g.pollen < 4) return;
+            g.seeds[plantCat]--;
+            g.pollen -= 4;
+            g.plants[plantCat].count++;
+            g.plants[plantCat].growth += 1;
+            gardenStory("sprout", "You planted a new " + GARDEN_CATS[plantCat].plantOne + ".");
+            gardenToast(pic('sprout') + " A new " + esc(GARDEN_CATS[plantCat].plantOne) + " is planted!");
+          } else {
+            return;
+          }
+          if (typeof renderAll === "function") renderAll(); else renderGarden();
+        });
+      }
+      function gardenWalletHtml(g) {
+        return '<span class="garden-wallet">' + pic('sparkles') + ' ' + g.pollen + ' pollen' +
+          '<span>' + pic('honey') + ' ' + g.honey + ' honey</span></span>';
       }
       function renderGarden() {
         var scene = document.getElementById("garden-scene");
         if (!scene) return;
         var g = gardenEnsure();
         gardenEnsureHatches(false);
-        var season = gardenSeasonOf();
+        gardenEnsureQuest(g);
+        gardenMaybeVisitor(g, false);
+        var season = gardenSeasonOverride || gardenSeasonOf();
         var seasonInfo = GARDEN_SEASONS[season];
+        var theme = GARDEN_THEMES[g.theme] || GARDEN_THEMES.dawn;
+        var sky1 = theme.sky1 || seasonInfo.sky1, sky2 = theme.sky2 || seasonInfo.sky2;
+        var hill = theme.hill || seasonInfo.hill, hill2 = theme.hill2 || seasonInfo.hill2;
+        var weather = gardenWeather();
+        var tod = gardenTimeOfDay();
         var tier = gardenHiveTier();
         var jars = gardenJars();
+        var tree = gardenTreeStage(g.treeXP, g.treeLevel);
         var badge = document.getElementById("garden-badge");
         if (badge) badge.textContent = tier.name + " · Tier " + tier.tier;
-        // Scene backdrop + flowers (latest 48) + a waiting bud.
-        var shown = g.flowers.slice(-48);
+        // Layered scene: far hills (soft), season extras, giant tree,
+        // hive, placed decorations, category plants, wildlife, flowers.
+        var shown = g.flowers.slice(-36);
         var flowersSvg = shown.map(function (f, i) {
-          var x = 22 + ((i * 67) % 330);
-          var y = 206 + ((i * 29) % 30);
-          var scale = 0.72 + ((i * 13) % 40) / 100;
+          var x = 36 + ((i * 97) % 728);
+          var y = 404 + ((i * 29) % 34);
+          var scale = 0.78 + ((i * 13) % 40) / 100;
           return gardenFlowerSvg(f, x, y, scale, i === shown.length - 1);
         }).join("");
-        var bud = '<g transform="translate(196 224)"><path d="M0 26V4" stroke="#5E8F4C" stroke-width="3.4" stroke-linecap="round"/><path d="M0 4q-9-12 0-20 9 8 0 20z" fill="#9CCB86"/><path d="M0 4q-2-10 0-16" stroke="#5E8F4C" stroke-width="2" fill="none"/></g>';
+        var bud = '<g transform="translate(452 430)"><path d="M0 26V4" stroke="#5E8F4C" stroke-width="3.4" stroke-linecap="round"/><path d="M0 4q-9-12 0-20 9 8 0 20z" fill="#9CCB86"/><path d="M0 4q-2-10 0-16" stroke="#5E8F4C" stroke-width="2" fill="none"/></g>';
+        var grass = '<g stroke="#5E8F4C" stroke-width="3" stroke-linecap="round" opacity=".55">';
+        for (var gi = 0; gi < 36; gi++) {
+          var gx = 18 + (gi * 61) % 770, gy = 438 + (gi * 17) % 10;
+          grass += '<path d="M' + gx + ' ' + gy + 'q-3-13-8-18M' + gx + ' ' + gy + 'q0-15 3-21M' + gx + ' ' + gy + 'q4-12 10-16"/>';
+        }
+        grass += '</g>';
+        var farTrees = '<g opacity=".5" filter="url(#garden-soft)">' +
+          [40, 150, 660, 756].map(function (x, i) {
+            var h = 96 + i * 18;
+            return '<g transform="translate(' + x + ' 360)"><path d="M0 0V-' + h + '" stroke="#6B4A26" stroke-width="11" stroke-linecap="round"/>' +
+              '<circle cy="-' + (h + 26) + '" r="46" fill="' + hill2 + '"/><circle cx="-34" cy="-' + (h + 4) + '" r="34" fill="' + hill + '"/><circle cx="34" cy="-' + (h + 6) + '" r="36" fill="' + hill + '"/></g>';
+          }).join("") + '</g>';
         scene.innerHTML =
           '<span class="garden-season-pill">' + pic(season === "winter" ? "moon" : season === "spring" ? "blossom" : season === "summer" ? "sun" : "leaf") + " " + seasonInfo.label + '</span>' +
           '<span class="garden-nectar-pill">' + pic('honey') + " " + g.nectar + ' nectar</span>' +
-          '<svg class="garden-backdrop" viewBox="0 0 400 262" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-          '<defs><linearGradient id="garden-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + seasonInfo.sky1 + '"/><stop offset="1" stop-color="' + seasonInfo.sky2 + '"/></linearGradient></defs>' +
-          '<rect width="400" height="262" fill="url(#garden-sky)"/>' +
-          '<ellipse cx="70" cy="266" rx="210" ry="72" fill="' + seasonInfo.hill + '"/>' +
-          '<ellipse cx="340" cy="272" rx="220" ry="78" fill="' + seasonInfo.hill2 + '"/>' +
+          '<span class="garden-wallet-pill"><span>' + pic('sparkles') + " " + g.pollen + ' pollen</span><span>' + pic('honey') + " " + g.honey + ' honey</span></span>' +
+          '<span class="garden-weather-pill">' + pic(weather.icon) + " " + esc(weather.label) + '</span>' +
+          '<span class="garden-time-pill">' + pic(tod.icon) + " " + esc(tod.label) + (tod.id === "evening" ? " — fireflies are out" : tod.id === "night" ? " — bees are asleep" : tod.id === "morning" ? " — dew sparkles" : " — bright and busy") + '</span>' +
+          '<svg class="garden-backdrop" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<defs>' +
+          '<linearGradient id="garden-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky1 + '"/><stop offset="1" stop-color="' + sky2 + '"/></linearGradient>' +
+          '<linearGradient id="garden-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + hill + '"/><stop offset="1" stop-color="' + hill2 + '"/></linearGradient>' +
+          '<radialGradient id="garden-light" cx=".5" cy=".32" r=".85"><stop offset="0" stop-color="#FFF6DE" stop-opacity=".30"/><stop offset=".55" stop-color="#FFF6DE" stop-opacity="0"/></radialGradient>' +
+          '<radialGradient id="garden-vignette" cx=".5" cy=".45" r=".9"><stop offset=".62" stop-color="#38260A" stop-opacity="0"/><stop offset="1" stop-color="#38260A" stop-opacity=".20"/></radialGradient>' +
+          '<filter id="garden-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
+          '</defs>' +
+          '<g transform="scale(1.5)">' +
+          '<rect width="800" height="450" fill="url(#garden-sky)"/>' +
+          '<g opacity=".75" fill="#FFFFFF"><ellipse cx="150" cy="74" rx="74" ry="22"/><ellipse cx="196" cy="60" rx="52" ry="19"/><ellipse cx="640" cy="58" rx="84" ry="24"/><ellipse cx="694" cy="44" rx="54" ry="19"/></g>' +
+          farTrees +
+          '<ellipse cx="140" cy="456" rx="420" ry="122" fill="url(#garden-hill)"/>' +
+          '<ellipse cx="680" cy="466" rx="440" ry="132" fill="' + hill2 + '"/>' +
+          '<ellipse cx="400" cy="486" rx="520" ry="96" fill="' + hill + '" opacity=".65"/>' +
           gardenSeasonSceneExtras(season, g) +
+          '<ellipse cx="400" cy="434" rx="150" ry="20" fill="#38260A" opacity=".14"/>' +
+          gardenTreeSvg(g, season, weather) +
+          '<ellipse cx="612" cy="392" rx="76" ry="14" fill="#38260A" opacity=".14"/>' +
           gardenHiveSvg(g) +
-          bud + flowersSvg +
-          '</svg>';
-        // Flying bees: one per species you own, plus your newest hatchlings.
-        var flySpecies = [];
-        GARDEN_SPECIES.forEach(function (sp) { if (gardenHasSpecies(sp.id)) flySpecies.push(sp.id); });
-        var spots = [[16, 30], [58, 18], [34, 52], [70, 44], [8, 58], [82, 24], [46, 34], [64, 62]];
-        flySpecies.slice(0, 8).forEach(function (speciesId, i) {
-          var bee = document.createElement("span");
-          bee.className = "garden-bee fly-" + ["a", "b", "c"][i % 3];
-          bee.style.left = spots[i][0] + "%";
-          bee.style.top = spots[i][1] + "%";
-          bee.style.animationDelay = (-i * 1.7) + "s";
-          bee.innerHTML = gardenBeeSvg(gardenSpeciesById(speciesId));
-          scene.appendChild(bee);
-        });
-        scene.setAttribute("aria-label", "Your bee garden in " + season + ": " + g.totalBlooms + " flowers bloomed, " + g.bees.length + " bees, " + jars + " honey jars, " + tier.name + ".");
+          gardenPlacedDecorSvg(g, season) +
+          gardenPlantClustersSvg(g, weather, tod) +
+          gardenWildlifeSceneSvg(g) +
+          bud + flowersSvg + grass +
+          gardenSkyOverlaySvg(weather, tod) +
+          '<rect width="800" height="450" fill="url(#garden-light)"/>' +
+          '<rect width="800" height="450" fill="url(#garden-vignette)"/>' +
+          '</g></svg>';
+        // Bees: flying by day, tucked in asleep at night. The Queen
+        // watches over the streak, crown glow growing with it.
+        var skinAcc = g.skin ? "skin:" + g.skin.replace("skin-", "") : null;
+        if (tod.id === "night") {
+          var sleepSpots = [[64, 46], [70, 54], [58, 56]];
+          sleepSpots.forEach(function (spot, i) {
+            var bee = document.createElement("span");
+            bee.className = "garden-sleeping-bee";
+            bee.style.left = spot[0] + "%";
+            bee.style.top = spot[1] + "%";
+            bee.innerHTML = gardenBeeSvg(GARDEN_SPECIES[i % 3], skinAcc);
+            scene.appendChild(bee);
+            var zzz = document.createElement("span");
+            zzz.className = "garden-zzz";
+            zzz.style.left = (spot[0] + 4) + "%";
+            zzz.style.top = (spot[1] - 4) + "%";
+            zzz.textContent = "Zzz";
+            scene.appendChild(zzz);
+          });
+        } else {
+          var flySpecies = [];
+          GARDEN_SPECIES.forEach(function (sp) { if (gardenHasSpecies(sp.id)) flySpecies.push(sp.id); });
+          var spots = [[13, 26], [56, 14], [31, 44], [68, 38], [6, 50], [82, 20], [44, 28], [60, 56], [22, 62], [76, 58], [38, 12]];
+          flySpecies.slice(0, 11).forEach(function (speciesId, i) {
+            var bee = document.createElement("span");
+            bee.className = "garden-bee fly-" + ["a", "b", "c"][i % 3];
+            bee.style.left = spots[i][0] + "%";
+            bee.style.top = spots[i][1] + "%";
+            bee.style.animationDelay = (-i * 1.7) + "s";
+            bee.innerHTML = gardenBeeSvg(gardenSpeciesById(speciesId), skinAcc);
+            scene.appendChild(bee);
+          });
+          var queen = document.createElement("span");
+          queen.className = "garden-queen";
+          var queenSize = 62 + Math.min(30, streakDays);
+          queen.style.width = queenSize + "px";
+          queen.style.height = queenSize + "px";
+          queen.innerHTML = gardenBeeSvg(gardenSpeciesById("queen"), skinAcc);
+          scene.appendChild(queen);
+          var queenTag = document.createElement("span");
+          queenTag.className = "garden-queen-tag";
+          queenTag.textContent = "Queen · Day " + streakDays + " streak";
+          scene.appendChild(queenTag);
+        }
+        if (Date.now() < gardenConfettiUntil) {
+          var confettiCols = ["#E86A5E", "#FFD968", "#5BA8D9", "#7FB069", "#F2A0B5", "#9B8BD4"];
+          for (var ci = 0; ci < 36; ci++) {
+            var piece = document.createElement("span");
+            piece.className = "garden-confetti";
+            piece.style.left = ((ci * 37) % 96 + 2) + "%";
+            piece.style.top = "-4%";
+            piece.style.background = confettiCols[ci % confettiCols.length];
+            piece.style.animationDelay = (ci % 9) * 0.14 + "s";
+            scene.appendChild(piece);
+          }
+        }
+        scene.setAttribute("aria-label", "Your bee garden in " + season + ", " + tod.label.toLowerCase() + ": " + weather.label + ". " +
+          g.totalBlooms + " flowers bloomed, " + g.bees.length + " bees, " + jars + " honey jars, " + tier.name +
+          ", giant tree Level " + g.treeLevel + " " + tree.name + ".");
+        // Home tile quest nudge.
+        var nudge = document.getElementById("garden-tile-nudge");
+        if (nudge) {
+          nudge.textContent = "Care quest: " + g.quest.title + " (" + g.quest.progress + "/" + g.quest.goal + ") — " + g.pollen + " pollen · " + g.honey + " honey";
+        }
+        // Care quest, giant tree + weather, visitor panels.
+        var quest = g.quest;
+        document.getElementById("garden-quest").innerHTML =
+          '<h3>' + pic('check-badge') + ' Care quest</h3>' +
+          '<p><strong>' + esc(quest.title) + '</strong></p><p>' + esc(quest.text) + '</p>' +
+          '<div class="garden-progress" role="progressbar" aria-valuenow="' + quest.progress + '" aria-valuemin="0" aria-valuemax="' + quest.goal + '" aria-label="Care quest progress"><div style="width:' + Math.round(quest.progress / quest.goal * 100) + '%"></div></div>' +
+          '<p class="gp-small">' + quest.progress + ' of ' + quest.goal + ' done · Reward: +' + quest.pollen + ' pollen, +' + quest.honey + ' honey. No rush — quests never punish you.</p>';
+        var treePct = tree.nextAt ? Math.round((g.treeXP - tree.at) / (tree.nextAt - tree.at) * 100) : 100;
+        document.getElementById("garden-tree").innerHTML =
+          '<h3>' + pic('sprout') + ' Giant tree · Level ' + g.treeLevel + '</h3>' +
+          '<p><strong>' + tree.name + '</strong> — ' + esc(tree.line) + '</p>' +
+          '<div class="garden-progress" role="progressbar" aria-valuenow="' + g.treeXP + '" aria-valuemin="0" aria-valuemax="' + tree.magicalAt + '" aria-label="Giant tree progress"><div style="width:' + treePct + '%"></div></div>' +
+          '<p class="gp-small">' + g.treeXP + ' tree XP' + (tree.nextAt
+            ? ' · ' + (tree.nextAt - g.treeXP) + ' XP to ' + tree.nextName
+            : '') + '. At ' + tree.magicalAt + ' XP your tree becomes Magical, celebrates, and starts Level ' + (g.treeLevel + 1) + ' as a sapling — everything else stays.</p>' +
+          '<p class="gp-small">' + pic(weather.icon) + ' <strong>' + esc(weather.label) + '.</strong> ' + esc(weather.line) + '<br>' +
+          pic(tod.icon) + ' <strong>' + esc(tod.label) + '.</strong> ' + esc(tod.line) + '</p>';
+        var visitorEl = document.getElementById("garden-visitor");
+        if (g.visitor) {
+          var vis = GARDEN_VISITORS[g.visitor.type];
+          visitorEl.innerHTML =
+            '<h3>' + pic(vis.icon) + ' A visitor!</h3>' +
+            '<p><strong>' + vis.name + '</strong> — ' + esc(vis.line) + '</p>' +
+            '<button type="button" class="garden-btn" data-garden-action="claim-visitor" aria-label="' + esc(vis.claim) + '">' + pic('gift') + ' ' + esc(vis.claim) + '</button>';
+        } else {
+          visitorEl.innerHTML =
+            '<h3>' + pic('bird') + ' Garden visitors</h3>' +
+            '<p>No visitor right now. Bluebirds, hedgehogs, butterflies and frogs sometimes stop by with gifts when you finish work.</p>' +
+            '<p class="gp-small">Keep finishing things and check back here.</p>';
+        }
         // Stats + jar progress + next hatch.
         document.getElementById("garden-stats").innerHTML =
           '<div class="garden-stat"><div class="gs-num">' + pic('blossom') + " " + g.totalBlooms + '</div><div class="gs-lab">Flowers bloomed</div></div>' +
-          '<div class="garden-stat"><div class="gs-num">' + pic('bee') + " " + g.bees.length + '</div><div class="gs-lab">Bees in hive</div></div>' +
-          '<div class="garden-stat"><div class="gs-num">' + pic('honey') + " " + jars + '</div><div class="gs-lab">Honey jars</div></div>' +
-          '<div class="garden-stat"><div class="gs-num">' + pic('flame') + " " + streakDays + '</div><div class="gs-lab">Day streak</div></div>';
+          '<div class="garden-stat"><div class="gs-num">' + pic('sparkles') + " " + g.pollen + '</div><div class="gs-lab">Pollen</div></div>' +
+          '<div class="garden-stat"><div class="gs-num">' + pic('honey') + " " + g.honey + '</div><div class="gs-lab">Honey to spend</div></div>' +
+          '<div class="garden-stat"><div class="gs-num">' + pic('bee') + " " + g.bees.length + '</div><div class="gs-lab">Bees in hive</div></div>';
         var intoJar = g.nectar % 100;
         document.getElementById("garden-jarbar").innerHTML =
           '<div class="jb-row"><span>' + pic('honey') + " Next honey jar</span><span>" + intoJar + " / 100 nectar</span></div>" +
           '<div class="jb-track"><div class="jb-fill" style="width:' + intoJar + '%"></div></div>' +
-          '<div class="jb-row" style="margin-top:.45rem;font-weight:700;color:#8A6A2F"><span>Homework +5 · To-do +3 · Focus +10 · Quiz +8 nectar</span><span>' + tier.name + '</span></div>';
+          '<div class="jb-row" style="margin-top:.45rem;font-weight:700;color:#8A6A2F"><span>Homework +5 · To-do +3 · Focus +10 · Quiz +8 · New note +3 nectar, pollen and tree XP, plus honey</span><span>' + tier.name + '</span></div>';
         var nextMilestone = GARDEN_HATCH_MILESTONES.filter(function (m) { return streakDays < m; })[0];
         var hatchEl = document.getElementById("garden-hatch");
         if (nextMilestone) {
           var left = nextMilestone - streakDays;
           hatchEl.innerHTML =
             '<span class="egg-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="15" ry="19" fill="#FFFDF4" stroke="#E9B44C" stroke-width="3"/><path d="M12 24l7 6 7-8 7 8" fill="none" stroke="#E9B44C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="15" r="3" fill="#FFD968"/></svg></span>' +
-            '<p><strong>' + (left === 1 ? "An egg is wiggling in the hive!" : "A new bee is on the way") + '</strong><br>' +
-            left + " more streak day" + (left === 1 ? "" : "s") + " until a new bee hatches (" + nextMilestone + "-day streak)" +
-            (nextMilestone === 30 ? " — and that one is legendary." : ".") + " Keep studying a little every day.</p>";
+            '<p><strong>' + (left === 1 ? "An egg is wiggling in the hive!" : "A baby bee is on the way") + '</strong><br>' +
+            left + " more streak day" + (left === 1 ? "" : "s") + " until a baby bee hatches (" + nextMilestone + "-day streak)" +
+            (nextMilestone === 30 ? " — and that one is the legendary Aurora Queen." : ".") + " Keep studying a little every day.</p>";
         } else {
           hatchEl.innerHTML = '<span class="egg-ico">' + pic('trophy') + '</span><p><strong>Every streak bee has hatched.</strong><br>Your hive is legendary. Rare seasonal bees can still join each season.</p>';
         }
+        renderGardenPlants(g);
+        renderGardenShop(g, season);
+        renderGardenJobs(g);
+        renderGardenWildlife(g);
         // Species collection.
+        var speciesNote = document.getElementById("garden-species-note");
+        if (speciesNote) {
+          speciesNote.textContent = "Different bees look after different parts of your day — school, work, fitness, personal, finance and creativity. " +
+            "Feed a species nectar to level it up. Rare bees only appear in their season. The Queen watches over your streak every day; " +
+            "the legendary Aurora Queen Bee is her royal form, hatching at a 30-day streak.";
+        }
         document.getElementById("garden-species").innerHTML = GARDEN_SPECIES.map(function (sp) {
           var owned = gardenHasSpecies(sp.id);
           var count = g.bees.filter(function (b) { return b.species === sp.id; }).length;
@@ -6523,15 +7804,16 @@
           var lvl = gardenSpeciesLevel(nectar);
           var pct = lvl.nextAt ? Math.min(100, Math.round(lvl.into / lvl.span * 100)) : 100;
           return '<article class="garden-species-card' + (owned ? "" : " locked") + '">' +
-            '<span class="sp-bee">' + gardenBeeSvg(sp) + '</span><div>' +
+            '<span class="sp-bee">' + gardenBeeSvg(sp, skinAcc) + '</span><div>' +
             '<h4>' + (owned ? esc(sp.name) : "???") + '<span class="rarity ' + sp.rarity + '">' + sp.rarity + '</span></h4>' +
             '<p>' + (owned ? esc(sp.role) : esc(sp.hint)) + '</p>' +
+            (sp.job ? '<p><strong>Job:</strong> ' + esc(sp.job) + '</p>' : "") +
             (owned
               ? '<p><strong>Level ' + lvl.level + '</strong> · ' + nectar + ' nectar collected · ' + count + (count === 1 ? " bee" : " bees") + '</p><div class="sp-level"><div style="width:' + pct + '%"></div></div>'
               : '<p>' + pic('lock') + ' Not discovered yet</p>') +
             '</div></article>';
         }).join("");
-        // Decorations shelf.
+        // Seasonal decorations shelf.
         var seasonCount = g.seasonProgress[gardenSeasonKey()] || 0;
         document.getElementById("garden-decor-note").textContent =
           "This " + season + ": " + seasonCount + " finished. Earn the " + seasonInfo.deco + " at 5, and a rare " +
@@ -6551,7 +7833,10 @@
           '<div class="garden-stat"><div class="gs-num">' + g.bees.length + '</div><div class="gs-lab">Bees hatched &amp; joined</div></div>' +
           '<div class="garden-stat"><div class="gs-num">' + Math.max(g.bestStreak, streakDays) + ' days</div><div class="gs-lab">Best streak</div></div>' +
           '<div class="garden-stat"><div class="gs-num">' + jars + '</div><div class="gs-lab">Honey jars</div></div>' +
-          '<div class="garden-stat"><div class="gs-num">' + speciesOwned + " / " + GARDEN_SPECIES.length + '</div><div class="gs-lab">Species found</div></div>';
+          '<div class="garden-stat"><div class="gs-num">Lv ' + g.treeLevel + '</div><div class="gs-lab">Giant tree · ' + tree.name + '</div></div>' +
+          '<div class="garden-stat"><div class="gs-num">' + speciesOwned + " / " + GARDEN_SPECIES.length + '</div><div class="gs-lab">Species found</div></div>' +
+          '<div class="garden-stat"><div class="gs-num">' + gardenBuilderLevel(g) + '</div><div class="gs-lab">Builder decorations</div></div>' +
+          '<div class="garden-stat"><div class="gs-num">' + GARDEN_WILDLIFE.filter(function (w) { return g.completions >= w.at; }).length + " / " + GARDEN_WILDLIFE.length + '</div><div class="gs-lab">Wildlife friends</div></div>';
         document.getElementById("garden-timeline").innerHTML = g.story.slice(-8).reverse().map(function (ev) {
           return '<li><span class="tl-ico">' + pic(ev.icon || "bee") + '</span><span>' + esc(ev.text) + '<time>' + esc(fmtDate(ev.date)) + '</time></span></li>';
         }).join("");
@@ -6576,6 +7861,45 @@
           ctx.fillStyle = "#FFFFFF";
           for (var i = 0; i < 90; i++) { ctx.beginPath(); ctx.arc((i * 137) % 1080, (i * 89) % 760, 3 + (i % 4), 0, Math.PI * 2); ctx.fill(); }
         }
+        // Giant tree
+        var treeStage = gardenTreeStage(g.treeXP, g.treeLevel);
+        ctx.save();
+        ctx.translate(400, 1010);
+        var treeScale = [0.5, 0.75, 1, 1.1, 1.2][treeStage.idx];
+        ctx.scale(treeScale, treeScale);
+        ctx.fillStyle = "#7A4A12";
+        ctx.beginPath(); ctx.moveTo(-26, 0); ctx.quadraticCurveTo(-14, -220, -6, -330); ctx.lineTo(10, -330); ctx.quadraticCurveTo(18, -210, 26, 0); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#7A4A12"; ctx.lineWidth = 30; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(0, -260); ctx.quadraticCurveTo(-110, -320, -170, -420); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, -300); ctx.quadraticCurveTo(110, -350, 160, -450); ctx.stroke();
+        ctx.fillStyle = treeStage.idx === 4 ? "#8E7CC3" : "#5E9A4C";
+        [[-170, -450, 120], [160, -470, 124], [-60, -540, 140], [80, -550, 142], [0, -440, 132]].forEach(function (c) {
+          ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = treeStage.idx === 4 ? "#B7A6E3" : "#7FB069";
+        [[-90, -520, 92], [70, -530, 96], [0, -470, 88]].forEach(function (c) {
+          ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, Math.PI * 2); ctx.fill();
+        });
+        if (treeStage.idx >= 3) {
+          ctx.fillStyle = "#E86A5E";
+          [[-160, -440], [-40, -520], [90, -500], [170, -430], [0, -410]].forEach(function (p) {
+            ctx.beginPath(); ctx.arc(p[0], p[1], 20, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+        ctx.restore();
+        ctx.save();
+        ctx.translate(400, 1010);
+        ctx.fillStyle = "#38260A";
+        ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#FFD968"; ctx.lineWidth = 8; ctx.stroke();
+        ctx.fillStyle = "#FFD968";
+        ctx.font = "900 34px Quicksand, Nunito, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Lv " + g.treeLevel, 0, 4);
+        ctx.font = "800 20px Quicksand, Nunito, sans-serif";
+        ctx.fillStyle = "#FFE9A8";
+        ctx.fillText("TREE", 0, 32);
+        ctx.restore();
         // Hive
         ctx.save();
         ctx.translate(790, 560); ctx.scale(tier.scale, tier.scale);
@@ -6629,10 +7953,13 @@
         ctx.fill();
         ctx.fillStyle = "#FFD968";
         ctx.font = "900 46px Quicksand, Nunito, sans-serif";
-        ctx.fillText(g.totalBlooms + " flowers · " + g.bees.length + " bees · " + gardenJars() + " honey jars", 540, 1196);
+        ctx.fillText(g.totalBlooms + " flowers · " + g.bees.length + " bees · " + gardenJars() + " honey jars", 540, 1188);
+        ctx.fillStyle = "#FFE9A8";
+        ctx.font = "800 36px Quicksand, Nunito, sans-serif";
+        ctx.fillText("Tree Lv " + g.treeLevel + " " + treeStage.name + " · " + g.pollen + " pollen · " + g.honey + " honey · " + gardenWeather().label, 540, 1236);
         ctx.fillStyle = "#FFE9A8";
         ctx.font = "800 38px Quicksand, Nunito, sans-serif";
-        ctx.fillText("DueBee — Never miss a deadline", 540, 1252);
+        ctx.fillText("DueBee — Never miss a deadline", 540, 1268);
         return canvas;
       }
       function gardenShareSnapshot() {
@@ -6665,6 +7992,13 @@
         render: renderGarden,
         snapshot: gardenSnapshot,
         seasonOf: gardenSeasonOf,
+        weather: gardenWeather,
+        timeOfDay: gardenTimeOfDay,
+        treeStage: gardenTreeStage,
+        claimVisitor: gardenClaimVisitor,
+        setHourForTest: function (h) { gardenHourOverride = (h === null || h === undefined) ? null : h; renderGarden(); return gardenTimeOfDay(); },
+        setWeatherForTest: function (w) { gardenWeatherOverride = w || null; renderGarden(); return gardenWeather(); },
+        setSeasonForTest: function (season) { gardenSeasonOverride = season || null; renderGarden(); return gardenSeasonOverride; },
         state: function () { return gardenEnsure(); }
       };
 
@@ -7034,7 +8368,7 @@
         { view: "goals", title: "Weekly Goals", icon: pic('target'), sub: "Set a goal & watch the bar fill up", kw: "goals weekly targets progress aim" },
         { view: "rewards", title: "Streaks & Rewards", icon: pic('flame'), sub: "Your streak, XP, level & badges", kw: "streak rewards xp level badges points fire" },
         { view: "rewards", title: "Buzzy's Wardrobe", icon: pic('dress'), sub: "Dress Buzzy with XP — hats, glasses, scarves & more", kw: "wardrobe outfits dress buzzy hat glasses scarf cape costume clothes buy xp party beanie graduation flower crown sunglasses star bow tie superhero" },
-        { view: "garden", title: "Bee Garden", icon: pic('blossom'), sub: "Your living hive — flowers, nectar, bees & seasons", kw: "bee garden hive flowers bloom nectar honey jar bees hatch species rare seasonal decorations share snapshot friends visit ecosystem" },
+        { view: "garden", title: "Bee Garden", icon: pic('blossom'), sub: "Your living hive — plants, giant tree, quests, weather & Honey Shop", kw: "bee garden hive flowers bloom nectar pollen honey shop seeds decorations skins themes music tree weather quest care wildlife visitors bees hatch species rare seasonal share snapshot friends visit ecosystem sunflower oak bamboo roses money wildflowers queen worker builder scout" },
         { view: "stats", title: "Study Stats", icon: pic('chart'), sub: "Your focus minutes chart for this week", kw: "study stats chart graph focus minutes week time progress" },
         { view: "games", title: "Games — Learn & Play", icon: pic('controller'), sub: "Study games first, break games after studying", kw: "games play fun learn arcade" },
         { view: "games", game: "flash", title: "Flashcard Flip", icon: pic('cards'), sub: "Games · Make your own study cards", kw: "flashcard flip cards quiz yourself study cards" },
@@ -7983,8 +9317,8 @@
             a: "XP is how DueBee cheers you on! You earn <b>+10 XP</b> per homework checked off, <b>+15</b> per finished focus timer, <b>+5</b> per to-do, plus bonus XP from games and the Reward Wheel. XP fills your <b>level bar</b> — level up and you unlock new <b>badges</b>! You can also <b>spend XP</b> in my wardrobe — see the outfits question below!",
             more: ["streaks", "wheel", "unlock", "outfits"] },
           { id: "garden", chip: "What is the Bee Garden?", view: "garden",
-            keys: ["bee garden", "garden", "hive", "flowers", "flower", "nectar", "honey jar", "hatch", "rare bee", "species", "seasonal", "decorations", "share my hive", "friends visit", "visit my hive"],
-            a: "The <b>Bee Garden</b> is your living hive! " + pic('blossom') + " Finish homework, a to-do, a focus session or a quiz and a <b>flower blooms</b> — colored by the subject — while your bees collect <b>nectar</b> (homework +5, to-do +3, focus +10, quiz +8). Every 100 nectar fills a <b>honey jar</b> and grows your hive. <b>School, Work and Fitness bees</b> look after different parts of your day and level up as they collect. New bees <b>hatch at streak milestones</b> — 3, 7, 14, 30 days and beyond. Every season changes the scene and brings a decoration to earn plus a <b>rare seasonal bee</b>, and a legendary queen waits for a 30-day streak. Flowers never die, even on a missed day. Want to show friends? <b>Share my hive</b> makes a snapshot card of your garden and stats only — never your homework. Real friend visits are coming soon!",
+            keys: ["bee garden", "garden", "hive", "flowers", "flower", "nectar", "pollen", "honey shop", "shop", "seeds", "plant", "plants", "sunflower", "oak", "bamboo", "roses", "money tree", "wildflower", "giant tree", "tree level", "weather", "rain", "rainbow", "quest", "care quest", "wildlife", "butterflies", "visitor", "visitors", "bee skin", "skins", "garden theme", "garden music", "worker bee", "builder bee", "scout bee", "queen bee", "honey jar", "hatch", "rare bee", "species", "seasonal", "decorations", "share my hive", "friends visit", "visit my hive"],
+            a: "The <b>Bee Garden</b> is your living hive on its own big page! " + pic('blossom') + " Finish homework, a to-do, a focus session, a quiz or a new note and a <b>flower blooms</b> while you earn <b>nectar</b> (100 fills a honey jar), <b>pollen</b> to grow your category plants — sunflowers for school, oaks for work, bamboo for fitness, roses for personal, money trees for finance, wildflowers for creativity — and <b>honey</b> to spend in the <b>Honey Shop</b> on seeds, decorations, bee skins, themes and gentle music. Your <b>giant tree</b> grows to a Magical Tree, celebrates, then levels up and starts again as a sapling (everything else stays). Garden <b>weather</b> mirrors your day, a gentle <b>care quest</b> always waits, wildlife moves in, and visitors leave gifts. The <b>Queen</b> watches your streak, and the legendary Aurora Queen hatches at 30 days. Flowers never die, even on a missed day!",
             more: ["streaks", "xp", "rewards"] },
           { id: "outfits", chip: "How do Buzzy's outfits work?", view: "rewards",
             keys: ["outfit", "outfits", "wardrobe", "dress buzzy", "buzzy clothes", "hat for buzzy", "buy outfit", "costume", "dress up", "party hat", "sunglasses for buzzy"],
