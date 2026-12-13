@@ -2623,11 +2623,11 @@
 }
 /* Garden v5: friendly storybook illustration, warm and hand-drawn */
 .garden-scene{background:#BFE7F7}
-.garden-bee{width:48px;height:48px;filter:drop-shadow(0 3px 4px rgba(92,67,15,.25))}
+.garden-bee{width:40px;height:40px;filter:drop-shadow(0 3px 4px rgba(92,67,15,.25))}
 .garden-queen{right:25.5%;top:29%;filter:drop-shadow(0 0 9px rgba(245,184,30,.75)) drop-shadow(0 4px 5px rgba(92,67,15,.28))}
-.garden-queen-tag{right:calc(25.5% + 54px);top:calc(29% + 58px)}
-.garden-sleeping-bee{width:38px;height:38px}
-@media (max-width:560px){.garden-bee{width:36px;height:36px}.garden-sleeping-bee{width:30px;height:30px}}
+.garden-queen-tag{right:calc(25.5% + 46px);top:calc(29% + 50px)}
+.garden-sleeping-bee{width:32px;height:32px}
+@media (max-width:560px){.garden-bee{width:30px;height:30px}.garden-sleeping-bee{width:26px;height:26px}}
 
 @media (max-width:560px){
   .garden-stats{grid-template-columns:repeat(2,1fr)}
@@ -6932,7 +6932,7 @@
         var acc = "";
         if (sp.id === "scholar") acc = '<g transform="rotate(-8 32 13)"><path d="M32 6l17 6.5L32 19 15 12.5z" fill="#4A3421"/><path d="M32 19v-6.5" stroke="#38260A" stroke-width="2"/><path d="M47 14v9" stroke="#F5B81E" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="25" r="3.2" fill="#F5B81E"/></g>';
         else if (sp.id === "worker" || sp.id === "builder") acc = '<path d="M17 20a15 12 0 0 1 30 0z" fill="' + (sp.id === "builder" ? "#6FB3E0" : "#F2A93B") + '"/><path d="M21 15a13 10 0 0 1 9-5" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"/><rect x="14" y="19" width="36" height="5" rx="2.5" fill="' + (sp.id === "builder" ? "#3E7FB8" : "#D97E26") + '"/>';
-        else if (sp.id === "scout") acc = '<path d="M16 50q16 7 32 0l-2.5 7q-13.5 5-27 0z" fill="#F0836B"/><path d="M43 55l5 8-7 2-3.5-8z" fill="#E86A5E"/>';
+        else if (sp.id === "scout") acc = '<path d="M18 40q14 6 28 0l-2 6.4q-12 4.6-24 0z" fill="#F0836B"/><path d="M41 45l4.6 7.6-6.4 1.8-3.2-7.4z" fill="#E86A5E"/>';
         else if (sp.id === "sprinter") acc = '<path d="M46 4L36 20h7l-3 11 12-17h-7z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.8" stroke-linejoin="round"/>';
         else if (sp.id === "rose") acc = '<g transform="translate(45 13)"><circle r="8" fill="#E86A8A"/><circle cx="-5" cy="3" r="5.6" fill="#F2A0B5"/><circle cx="5" cy="3" r="5.6" fill="#F2A0B5"/><path d="M-4-2a5 5 0 1 1 7 3" fill="none" stroke="#C94F73" stroke-width="2.2" stroke-linecap="round"/></g>';
         else if (sp.id === "coin") acc = '<circle cx="32" cy="9" r="9" fill="#FFE066" stroke="#C99612" stroke-width="2.6"/><text x="32" y="14" text-anchor="middle" font-size="12" font-weight="900" fill="#8A6A2F">$</text>';
@@ -6944,43 +6944,62 @@
         else if (sp.id === "queen") acc = '<path d="M19 17l2.6-10 6.4 6.4L32 4l3.8 9.4L42.4 7 45 17z" fill="#FFD968" stroke="#E39A1F" stroke-width="1.8" stroke-linejoin="round"/><circle cx="32" cy="6" r="2.8" fill="#B7A6E3"/><circle cx="22" cy="10" r="2.2" fill="#F2A0B5"/><circle cx="42" cy="10" r="2.2" fill="#8FC3E0"/><rect x="19" y="16" width="26" height="4.6" rx="2.3" fill="#F5B81E"/>';
         var skin = "";
         if (accessory === "skin:starry") {
-          skin = '<g fill="#FFF6DE"><path d="M18 30l1.7 4.2 4.2 1.7-4.2 1.7L18 42l-1.7-4.4-4.2-1.7 4.2-1.7z"/><path d="M47 38l1.4 3.4 3.4 1.4-3.4 1.4L47 48l-1.4-3.8-3.4-1.4 3.4-1.4z"/><circle cx="40" cy="27" r="1.9"/><circle cx="25" cy="50" r="1.7"/></g>';
+          skin = '<g fill="#FFF6DE"><path d="M21 46l1.5 3.8 3.8 1.5-3.8 1.5L21 56.6l-1.5-3.8-3.8-1.5 3.8-1.5z"/><path d="M44 40l1.3 3.2 3.2 1.3-3.2 1.3L44 49l-1.3-3.2-3.2-1.3 3.2-1.3z"/><circle cx="42" cy="26" r="1.7"/><circle cx="24" cy="52" r="1.5"/></g>';
         } else if (accessory === "skin:rainbow") {
-          skin = '<path d="M13 45q19 8 38 0l-1 6q-18 7-36 0z" fill="#E86A5E" opacity=".8"/>' +
-            '<path d="M15 52q17 7 34 0l-1.4 5.4q-15.6 6-31.2 0z" fill="#5BA8D9" opacity=".8"/>';
+          skin = '<path d="M16.5 44q15.5 6.4 31 0l-.8 5.6q-14.7 5.8-29.4 0z" fill="#E86A5E" opacity=".8"/>' +
+            '<path d="M18.5 51q13.5 5.6 27 0l-1.2 5q-12.3 5-24.6 0z" fill="#5BA8D9" opacity=".8"/>';
         } else if (accessory === "skin:golden") {
-          skin = '<circle cx="32" cy="37" r="27" fill="#FFD968" opacity=".32" class="gw-glow"/>';
+          skin = '<circle cx="32" cy="38" r="24" fill="#FFD968" opacity=".32" class="gw-glow"/>';
         }
         var face = mood === "sleep"
-          ? '<path d="M20 35q4 3.4 8 0M36 35q4 3.4 8 0" stroke="#4A3421" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
-            '<path d="M29 42q3 2.6 6 0" stroke="#4A3421" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
-          : '<ellipse cx="25" cy="34" rx="2.7" ry="3.6" fill="#2E1F0E"/><ellipse cx="39" cy="34" rx="2.7" ry="3.6" fill="#2E1F0E"/>' +
-            '<circle cx="26" cy="32.8" r="1" fill="#FFFFFF"/><circle cx="40" cy="32.8" r="1" fill="#FFFFFF"/>' +
-            '<path d="M28.5 41q3.5 3 7 0" stroke="#4A3421" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+          ? '<path d="M21 31q3.6 3 7.2 0M35.8 31q3.6 3 7.2 0" stroke="#4A3421" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+            '<path d="M29.4 37.5q2.6 2.2 5.2 0" stroke="#4A3421" stroke-width="2.3" fill="none" stroke-linecap="round"/>'
+          : '<ellipse cx="25.5" cy="30" rx="3" ry="4.1" fill="#2E1F0E"/><ellipse cx="38.5" cy="30" rx="3" ry="4.1" fill="#2E1F0E"/>' +
+            '<circle cx="26.6" cy="28.6" r="1.15" fill="#FFFFFF"/><circle cx="39.6" cy="28.6" r="1.15" fill="#FFFFFF"/>' +
+            '<circle cx="24.8" cy="32" r=".55" fill="#FFFFFF" opacity=".85"/><circle cx="37.8" cy="32" r=".55" fill="#FFFFFF" opacity=".85"/>' +
+            '<path d="M28.6 36.8q3.4 2.9 6.8 0" stroke="#4A3421" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+        // A proper cute bee, Buzzy-inspired but her own self: oval
+        // fuzzy body (never a plain circle), clear dark stripes, a
+        // distinct head with big soft eyes, translucent veined wings
+        // on her back, antennae, tiny legs and a soft stinger hint.
         return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
-          '<defs><radialGradient id="' + uid + 'b" cx=".38" cy=".3" r=".95">' +
-          '<stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".45" stop-color="' + sp.body + '"/><stop offset="1" stop-color="' + sp.body + '"/></radialGradient>' +
-          '<clipPath id="' + uid + 'c"><ellipse cx="32" cy="38" rx="20.5" ry="19.5"/></clipPath></defs>' +
+          '<defs><radialGradient id="' + uid + 'b" cx=".38" cy=".26" r=".98">' +
+          '<stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset=".42" stop-color="' + sp.body + '"/><stop offset="1" stop-color="' + sp.body + '"/></radialGradient>' +
+          '<clipPath id="' + uid + 'c"><ellipse cx="32" cy="40" rx="16.5" ry="20"/></clipPath></defs>' +
           skin +
-          '<ellipse cx="13" cy="19" rx="11" ry="6.6" fill="' + sp.wing + '" opacity=".82" transform="rotate(-32 13 19)"/>' +
-          '<ellipse cx="51" cy="19" rx="11" ry="6.6" fill="' + sp.wing + '" opacity=".82" transform="rotate(32 51 19)"/>' +
-          '<path d="M20 24q-8-6-13-6M44 24q8-6 13-6M18 20q-6-4-11-3M46 20q6-4 11-3" stroke="#FFFFFF" stroke-width="1.3" fill="none" opacity=".75"/>' +
-          '<path d="M26 20q-3-8-9-10M38 20q3-8 9-10" stroke="#7A5B17" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="16.5" cy="9.5" r="3.4" fill="' + sp.body + '" stroke="#7A5B17" stroke-width="1.4"/>' +
-          '<circle cx="47.5" cy="9.5" r="3.4" fill="' + sp.body + '" stroke="#7A5B17" stroke-width="1.4"/>' +
-          '<ellipse cx="12.5" cy="44" rx="5.4" ry="3.6" fill="' + sp.body + '" transform="rotate(38 12.5 44)"/>' +
-          '<ellipse cx="51.5" cy="44" rx="5.4" ry="3.6" fill="' + sp.body + '" transform="rotate(-38 51.5 44)"/>' +
-          '<ellipse cx="23" cy="58" rx="6" ry="3.4" fill="#7A5B17"/><ellipse cx="41" cy="58" rx="6" ry="3.4" fill="#7A5B17"/>' +
-          '<ellipse cx="32" cy="38" rx="20.5" ry="19.5" fill="url(#' + uid + 'b)"/>' +
+          // Wings on her back, big and translucent with veins.
+          '<g opacity=".9"><ellipse cx="13" cy="24" rx="13" ry="6.4" fill="' + sp.wing + '" opacity=".78" transform="rotate(-38 13 24)"/>' +
+          '<ellipse cx="51" cy="24" rx="13" ry="6.4" fill="' + sp.wing + '" opacity=".78" transform="rotate(38 51 24)"/>' +
+          '<path d="M21 29Q11 19 3.5 15M43 29Q53 19 60.5 15M20 32Q10 27 4 25M44 32Q54 27 60 25" stroke="#B9CBD8" stroke-width="1.3" fill="none" opacity=".8" stroke-linecap="round"/></g>' +
+          // Antennae with round tips.
+          '<path d="M26 19q-4-8.5-10.5-10M38 19q4-8.5 10.5-10" stroke="#6B4A12" stroke-width="2.7" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="14.6" cy="8.4" r="3.5" fill="' + sp.body + '" stroke="#6B4A12" stroke-width="1.5"/>' +
+          '<circle cx="49.4" cy="8.4" r="3.5" fill="' + sp.body + '" stroke="#6B4A12" stroke-width="1.5"/>' +
+          // Tiny legs with feet, and little arms.
+          '<g stroke="#6B4A12" stroke-width="2.7" stroke-linecap="round" fill="none">' +
+          '<path d="M19 52q-5 3-6.5 7M45 52q5 3 6.5 7M24 58q-2 3.4-5 4.4M40 58q2 3.4 5 4.4"/></g>' +
+          '<ellipse cx="11.6" cy="60" rx="3.6" ry="2.1" fill="#6B4A12"/><ellipse cx="52.4" cy="60" rx="3.6" ry="2.1" fill="#6B4A12"/>' +
+          '<path d="M17.5 42q-6 1.5-8.5 6M46.5 42q6 1.5 8.5 6" stroke="#6B4A12" stroke-width="2.7" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="8.6" cy="48.6" r="2.7" fill="' + sp.body + '" stroke="#6B4A12" stroke-width="1.2"/>' +
+          '<circle cx="55.4" cy="48.6" r="2.7" fill="' + sp.body + '" stroke="#6B4A12" stroke-width="1.2"/>' +
+          // Soft stinger hint at the bottom.
+          '<path d="M28.6 58.6q3.4 5 3.4 5.4 0-.4 3.4-5.4-3.4 1.6-6.8 0z" fill="' + sp.stripe + '"/>' +
+          // Oval fuzzy body with clear stripes.
+          '<ellipse cx="32" cy="40" rx="16.5" ry="20" fill="url(#' + uid + 'b)"/>' +
           '<g clip-path="url(#' + uid + 'c)">' +
-          '<path d="M10 46q22 9 44 0v7q-22 9-44 0z" fill="' + sp.stripe + '" opacity=".92"/>' +
-          '<path d="M13 55q19 7.6 38 0v8H13z" fill="' + sp.stripe + '" opacity=".92"/>' +
-          '<ellipse cx="32" cy="38" rx="20.5" ry="19.5" fill="none" stroke="#7A5B17" stroke-width="2.6" opacity=".16"/>' +
-          '</g>' +
-          '<ellipse cx="24" cy="27" rx="9" ry="5.6" fill="#FFFFFF" opacity=".4" transform="rotate(-18 24 27)"/>' +
-          '<ellipse cx="18.5" cy="40" rx="3.6" ry="2.2" fill="#F6A8B8" opacity=".45"/>' +
-          '<ellipse cx="45.5" cy="40" rx="3.6" ry="2.2" fill="#F6A8B8" opacity=".45"/>' +
-          '<g stroke="#8A6A2F" stroke-width="1.5" stroke-linecap="round" opacity=".5"><path d="M14 30l-4-2M13 38h-5M15 47l-4 3M50 30l4-2M51 38h5M49 47l4 3M24 20l-2-4M40 20l2-4"/></g>' +
+          '<path d="M14 41.5q18 6.4 36 0v6.8q-18 6.4-36 0z" fill="' + sp.stripe + '"/>' +
+          '<path d="M14.6 51.5q17.4 6 34.8 0v6.4q-17.4 6-34.8 0z" fill="' + sp.stripe + '"/>' +
+          '<ellipse cx="32" cy="40" rx="16.5" ry="20" fill="none" stroke="#6B4A12" stroke-width="3" opacity=".22"/>' +
+          '<ellipse cx="32" cy="57" rx="15" ry="7" fill="#6B4A12" opacity=".14"/></g>' +
+          // Fuzzy collar where head meets body, plus fur ticks.
+          '<path d="M17.5 39q3-2.6 5 .4 2.4-2.8 5-.6 2.6-2.4 5 0 2.6-2.2 5 .6 2-3 4.8-.4" fill="none" stroke="' + sp.body + '" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<g stroke="#8A6A2F" stroke-width="1.6" stroke-linecap="round" opacity=".55">' +
+          '<path d="M16.4 34l-3.6-1.6M15.8 44h-4M17 53l-3.4 2.4M47.6 34l3.6-1.6M48.2 44h4M47 53l3.4 2.4M23 21.5l-1.8-3.6M41 21.5l1.8-3.6"/></g>' +
+          // Head: lighter face patch, shine, cheeks.
+          '<ellipse cx="32" cy="29.5" rx="13.6" ry="11.6" fill="#FFFFFF" opacity=".34"/>' +
+          '<ellipse cx="25" cy="23.5" rx="7.6" ry="4.6" fill="#FFFFFF" opacity=".5" transform="rotate(-18 25 23.5)"/>' +
+          '<ellipse cx="20.6" cy="35.6" rx="3.5" ry="2.1" fill="#F6A8B8" opacity=".65"/>' +
+          '<ellipse cx="43.4" cy="35.6" rx="3.5" ry="2.1" fill="#F6A8B8" opacity=".65"/>' +
           face + acc + '</svg>';
       }
       // Blending helpers so EVERY add-on sits IN the storybook garden
@@ -7296,10 +7315,10 @@
           s += '<path d="M0 0q-3-28 0-54" stroke="#4C7A38" stroke-width="5.4" fill="none" stroke-linecap="round"/>' +
             '<path d="M-1-24q-20-2-27-18 18-3 27 10zM1-34q18-6 24-20-17 1-24 12z" fill="url(#g-leaf) #5E9A4C"/>' +
             '<path d="M-2-26q-12-4-20-14M2-36q10-6 17-15" stroke="#3F7531" stroke-width="1.8" fill="none"/>';
-          for (i = 0; i < 14; i++) s += '<path d="M0-58q5-14 0-24-5 10 0 24z" fill="' + (i % 2 ? "#F2A93B" : "#FFC93C") + '" transform="rotate(' + (i * 25.7) + ' 0 -58)"/>';
-          s += '<circle cy="-58" r="14.5" fill="#6B4423"/><circle cy="-58" r="11" fill="#7A4A12"/>';
-          for (i = 0; i < 18; i++) { var sa = i * 2.4; s += '<circle cx="' + (Math.cos(sa) * (3 + i % 8)).toFixed(1) + '" cy="' + (-58 + Math.sin(sa) * (3 + i % 8)).toFixed(1) + '" r="1.5" fill="#4A2E0E"/>'; }
-          s += '<ellipse cx="-5" cy="-64" rx="6" ry="3.4" fill="#FFFFFF" opacity=".22"/>';
+          for (i = 0; i < 14; i++) s += '<path d="M0-58q4-10.5 0-18-4 7.5 0 18z" fill="' + (i % 2 ? "#F2A93B" : "#FFC93C") + '" transform="rotate(' + (i * 25.7) + ' 0 -58)"/>';
+          s += '<circle cy="-58" r="11" fill="#6B4423"/><circle cy="-58" r="8.4" fill="#7A4A12"/>';
+          for (i = 0; i < 18; i++) { var sa = i * 2.4; s += '<circle cx="' + (Math.cos(sa) * (2.2 + i % 6)).toFixed(1) + '" cy="' + (-58 + Math.sin(sa) * (2.2 + i % 6)).toFixed(1) + '" r="1.2" fill="#4A2E0E"/>'; }
+          s += '<ellipse cx="-4" cy="-63" rx="4.6" ry="2.6" fill="#FFFFFF" opacity=".22"/>';
         } else if (cat === "work") {
           s += '<path d="M-6 0q2-36 6-54 4 18 6 54z" fill="url(#g-wooddark) #6B4A26"/><path d="M-2-6q1-24 3-42M3-4q0-20 1-36" stroke="#4A2E0E" stroke-width="1.8" fill="none" opacity=".6"/>' +
             '<path d="M0-46q-24-8-34-30M0-52q22-10 30-32M0-56q-2-20 4-34" stroke="#5C3D1E" stroke-width="6.4" fill="none" stroke-linecap="round"/>' +
@@ -7315,7 +7334,7 @@
           s += '<path d="M0 0q-4-30 0-54" stroke="#4C7A38" stroke-width="4.6" fill="none" stroke-linecap="round"/>' +
             '<path d="M-2-22l-7-5 8-1M1-36l7-6-8 0" fill="#7A4A12"/>' +
             '<path d="M-2-26q-20-2-27-17 17-3 27 9zM2-36q19-5 25-19-17 0-25 11z" fill="url(#g-leaf) #5E9A4C"/>';
-          [[0, -68, 17], [-15, -56, 12], [15, -56, 12]].forEach(function (r) {
+          [[0, -66, 13], [-13, -55, 9.5], [13, -55, 9.5]].forEach(function (r) {
             s += '<circle cx="' + r[0] + '" cy="' + r[1] + '" r="' + r[2] + '" fill="url(#g-rose) #E86A8A"/>' +
               '<path d="M' + (r[0] - r[2] * 0.55) + ' ' + r[1] + 'a' + (r[2] * 0.55) + ' ' + (r[2] * 0.5) + ' 0 1 1 ' + (r[2] * 0.8) + ' ' + (r[2] * 0.35) +
               'a' + (r[2] * 0.34) + ' ' + (r[2] * 0.3) + ' 0 1 0-' + (r[2] * 0.5) + '-' + (r[2] * 0.28) + '" fill="none" stroke="#B83A5E" stroke-width="2.6" stroke-linecap="round"/>' +
@@ -7337,15 +7356,15 @@
             var topX = dx + (j - 1) * 7;
             s += '<path d="M' + dx + ' 0q' + (j - 1) * 5 + ' -30 ' + (j - 1) * 7 + ' -50" stroke="#4C7A38" stroke-width="4" fill="none" stroke-linecap="round"/>' +
               '<path d="M' + dx + ' -22q-14-2-19-13 13-2 19 7z" fill="url(#g-leaf) #6FA85A"/>';
-            for (i = 0; i < 7; i++) s += '<path d="M' + topX + ' -52q4.6-10 0-17-4.6 7 0 17z" fill="' + cols[j][i % 2] + '" transform="rotate(' + (i * 51.4) + ' ' + topX + ' -52)"/>';
-            s += '<circle cx="' + topX + '" cy="-52" r="5.6" fill="#E9A13B"/><circle cx="' + (topX - 1.8) + '" cy="-54" r="1.8" fill="#FFF3D2"/>';
+            for (i = 0; i < 7; i++) s += '<path d="M' + topX + ' -52q3.6-7.8 0-13-3.6 5.4 0 13z" fill="' + cols[j][i % 2] + '" transform="rotate(' + (i * 51.4) + ' ' + topX + ' -52)"/>';
+            s += '<circle cx="' + topX + '" cy="-52" r="4.4" fill="#E9A13B"/><circle cx="' + (topX - 1.4) + '" cy="-53.6" r="1.4" fill="#FFF3D2"/>';
           });
         }
 
         // Realistic plant detail: veins, bark, seed texture, petal folds.
         if (cat === "school") {
-          s += '<g stroke="#B85E0E" stroke-width="1.15" opacity=".42">' + [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(function(i){return '<path d="M0-58L'+(Math.cos(i*25.7*Math.PI/180)*19).toFixed(1)+' '+(-58+Math.sin(i*25.7*Math.PI/180)*19).toFixed(1)+'"/>';}).join("") + '</g>' +
-            '<g fill="#2E1B08">' + [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].map(function(i){var a=i*2.399,d=2+(i%9);return '<circle cx="'+(Math.cos(a)*d).toFixed(1)+'" cy="'+(-58+Math.sin(a)*d).toFixed(1)+'" r="1.25" opacity=".78"/>';}).join("") + '</g>' +
+          s += '<g stroke="#B85E0E" stroke-width="1.15" opacity=".42">' + [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(function(i){return '<path d="M0-58L'+(Math.cos(i*25.7*Math.PI/180)*14.5).toFixed(1)+' '+(-58+Math.sin(i*25.7*Math.PI/180)*14.5).toFixed(1)+'"/>';}).join("") + '</g>' +
+            '<g fill="#2E1B08">' + [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].map(function(i){var a=i*2.399,d=1.6+(i%7);return '<circle cx="'+(Math.cos(a)*d).toFixed(1)+'" cy="'+(-58+Math.sin(a)*d).toFixed(1)+'" r="1.05" opacity=".78"/>';}).join("") + '</g>' +
             gardenFurStrokes(-24,-42,48,38,"#2F5E28",6);
         } else if (cat === "work" || cat === "finance") {
           s += '<g fill="none" stroke="#3A2410" stroke-linecap="round" opacity=".55"><path d="M-3-3q2-25 4-48M3-2q0-24-1-42M-5-18q3-3 6 0M-4-34q3-3 7 0" stroke-width="1.7"/></g>' +
@@ -8053,6 +8072,10 @@
             '<circle cy="-52" r="' + t[2] + '" fill="' + (i % 2 ? "#8FC46E" : "#74B45E") + '"/>' +
             '<circle cx="-22" cy="-34" r="' + (t[2] * .68) + '" fill="#A9D68F"/><circle cx="23" cy="-36" r="' + (t[2] * .72) + '" fill="#8FC46E"/></g>';
         });
+        // Fine detail so the scene feels illustrated, not flat:
+        // cloud shading, hill contour strokes and distant texture.
+        s += '<g fill="#DCEBF5" opacity=".55"><ellipse cx="118" cy="20" rx="46" ry="13"/><ellipse cx="352" cy="-16" rx="38" ry="11"/><ellipse cx="520" cy="36" rx="30" ry="9"/></g>';
+        s += '<g fill="none" stroke="#4C7A38" stroke-width="2.2" opacity=".22"><path d="M-6 330Q160 262 340 306"/><path d="M430 322Q620 356 806 282"/><path d="M20 392Q260 348 520 378"/><path d="M560 392Q700 404 806 378"/></g>';
         // Meadow: layered grassy banks.
         s += '<path d="M-10 356Q200 306 430 344Q650 380 810 336V540H-10z" fill="url(#garden-hill)"/>';
         s += '<path d="M-10 448Q240 404 500 438Q680 460 810 434V540H-10z" fill="#74B45E" opacity=".55"/>';
@@ -8080,6 +8103,15 @@
         puffs.forEach(function (c, i) {
           s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="' + ["#8FC46E", "#A9D68F", "#74B45E"][i % 3] + '" opacity=".82"/>';
         });
+        // Leaf texture: small clustered strokes over the canopy and
+        // bark lines down the trunk, for a more refined finish.
+        s += '<g fill="none" stroke-linecap="round" opacity=".5">';
+        for (var li2 = 0; li2 < 46; li2++) {
+          var lx2 = 500 + (li2 * 67) % 300, ly2 = -34 + (li2 * 41) % 176;
+          s += '<path d="M' + lx2 + ' ' + ly2 + 'q7-8 15-7-2 8-10 10q-4 0-5-3z" fill="' + (li2 % 3 ? "#6FA85A" : "#A9D68F") + '" stroke="none" opacity=".55"/>';
+        }
+        s += '</g><g fill="none" stroke="#6E4A22" stroke-width="2.6" opacity=".5" stroke-linecap="round">' +
+             '<path d="M636 430q3-110 0-196M652 438q2-120 4-214M672 434q-2-96 2-176M630 360q8-6 16-2M646 292q9-5 17-1M638 224q8-6 16-3"/></g>';
         s += '<ellipse cx="596" cy="22" rx="92" ry="34" fill="#FFFFFF" opacity=".18"/>' +
              '<g fill="#A9D68F"><circle cx="548" cy="42" r="17"/><circle cx="700" cy="30" r="20"/><circle cx="772" cy="96" r="15"/><circle cx="626" cy="96" r="16"/></g>' +
              '<g><circle cx="586" cy="104" r="6" fill="#C98F4E"/><circle cx="724" cy="122" r="6" fill="#C98F4E"/><circle cx="664" cy="70" r="6" fill="#C98F4E"/></g>';
@@ -8101,10 +8133,18 @@
           for (var fi = 0; fi < 9; fi++) {
             var fx = b[0] - 44 + (fi * 37 + bi * 13) % 90, fy = b[1] - 18 + (fi * 17 + bi * 7) % 26;
             s += '<g transform="translate(' + fx + ' ' + fy + ')"><g fill="' + cols[(fi + bi) % cols.length] + '">' +
-              '<circle cy="-5" r="4.6"/><circle cx="-5" cy="1" r="4.6"/><circle cx="5" cy="1" r="4.6"/><circle cy="5" r="4.6"/></g>' +
-              '<circle r="3" fill="#F5B81E"/></g>';
+              '<circle cy="-3.8" r="3.4"/><circle cx="-3.8" cy="1" r="3.4"/><circle cx="3.8" cy="1" r="3.4"/><circle cy="3.8" r="3.4"/></g>' +
+              '<circle r="2.2" fill="#F5B81E"/></g>';
           }
         });
+        // Path stones and meadow texture strokes.
+        s += '<g fill="#E8D5A8" opacity=".85"><ellipse cx="402" cy="378" rx="13" ry="4.6"/><ellipse cx="392" cy="424" rx="16" ry="5.4"/><ellipse cx="410" cy="472" rx="19" ry="6.2"/><ellipse cx="428" cy="518" rx="22" ry="7"/></g>' +
+             '<g fill="none" stroke="#3F7531" stroke-width="2" opacity=".28" stroke-linecap="round">';
+        for (var mi = 0; mi < 26; mi++) {
+          var mx = 22 + (mi * 113) % 756, my = 372 + (mi * 53) % 148;
+          s += '<path d="M' + mx + ' ' + my + 'q14-6 30-3"/>';
+        }
+        s += '</g>';
         // Grass tufts and scattered tiny flowers.
         s += '<g stroke="#4C8A3E" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".75">';
         for (var gi = 0; gi < 30; gi++) {
@@ -8114,7 +8154,7 @@
         s += '</g><g>';
         var dotCols = ["#FFFFFF", "#FFD968", "#F6B8C8"];
         for (var di = 0; di < 26; di++) {
-          s += '<circle cx="' + (24 + (di * 97) % 752) + '" cy="' + (398 + (di * 43) % 112) + '" r="3.4" fill="' + dotCols[di % 3] + '"/>';
+          s += '<circle cx="' + (24 + (di * 97) % 752) + '" cy="' + (398 + (di * 43) % 112) + '" r="2.5" fill="' + dotCols[di % 3] + '"/>';
         }
         s += '</g>';
         return s;
@@ -8144,7 +8184,7 @@
         var flowersSvg = shown.map(function (f, i) {
           var x = 36 + ((i * 97) % 728);
           var y = 438 + ((i * 29) % 62);
-          var scale = (0.52 + ((i * 13) % 30) / 100) * (0.85 + (y - 438) / 62 * 0.35);
+          var scale = (0.37 + ((i * 13) % 22) / 100) * (0.85 + (y - 438) / 62 * 0.35);
           return gardenFlowerSvg(f, x, y, scale, i === shown.length - 1);
         }).join("");
         var bud = '<g transform="translate(452 430)"><path d="M0 26V4" stroke="#5E8F4C" stroke-width="3.4" stroke-linecap="round"/><path d="M0 4q-9-12 0-20 9 8 0 20z" fill="#9CCB86"/><path d="M0 4q-2-10 0-16" stroke="#5E8F4C" stroke-width="2" fill="none"/></g>';
@@ -8248,7 +8288,7 @@
           });
           var queen = document.createElement("span");
           queen.className = "garden-queen";
-          var queenSize = 44 + Math.min(16, streakDays);
+          var queenSize = 38 + Math.min(12, streakDays);
           queen.style.width = queenSize + "px";
           queen.style.height = queenSize + "px";
           queen.innerHTML = gardenBeeSvg(gardenSpeciesById("queen"), skinAcc);
@@ -8467,22 +8507,26 @@
           ctx.fillStyle = f.petal;
           for (var p = 0; p < 6; p++) {
             var a = p * Math.PI / 3;
-            ctx.beginPath(); ctx.arc(x + Math.cos(a) * 21, y + Math.sin(a) * 21, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x + Math.cos(a) * 15, y + Math.sin(a) * 15, 11.5, 0, Math.PI * 2); ctx.fill();
           }
           ctx.fillStyle = f.center;
-          ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
         });
         // Bees
         GARDEN_SPECIES.filter(function (sp) { return gardenHasSpecies(sp.id); }).slice(0, 8).forEach(function (sp, i) {
           var x = 150 + (i % 4) * 210, y = 330 + Math.floor(i / 4) * 150 + (i % 2) * 34;
           ctx.fillStyle = "rgba(255,255,255,.92)";
-          ctx.beginPath(); ctx.ellipse(x + 26, y - 34, 40, 22, -0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(x + 20, y - 28, 32, 17, -0.5, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = sp.body;
-          ctx.beginPath(); ctx.ellipse(x, y, 54, 46, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = sp.stripe; ctx.lineWidth = 15;
-          [-18, 16].forEach(function (dx) { ctx.beginPath(); ctx.moveTo(x + dx, y - 40); ctx.quadraticCurveTo(x + dx - 10, y, x + dx, y + 40); ctx.stroke(); });
+          ctx.beginPath(); ctx.ellipse(x, y, 44, 37, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = sp.stripe; ctx.lineWidth = 12;
+          [-14, 13].forEach(function (dx) { ctx.beginPath(); ctx.moveTo(x + dx, y - 32); ctx.quadraticCurveTo(x + dx - 8, y, x + dx, y + 32); ctx.stroke(); });
+          ctx.strokeStyle = "#6B4A12"; ctx.lineWidth = 5; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(x - 38, y - 22); ctx.quadraticCurveTo(x - 52, y - 40, x - 62, y - 42); ctx.stroke();
+          ctx.fillStyle = sp.body;
+          ctx.beginPath(); ctx.arc(x - 64, y - 42, 7, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = "#38260A";
-          ctx.beginPath(); ctx.arc(x - 34, y - 8, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x - 28, y - 7, 5.5, 0, Math.PI * 2); ctx.fill();
         });
         // Words
         ctx.textAlign = "center";
