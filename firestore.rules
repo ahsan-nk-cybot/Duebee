@@ -13,6 +13,8 @@ service cloud.firestore {
 
     // Each student's private DueBee data lives under users/<their uid>/...
     // A signed-in student can read and write only their own branch.
+    // Teacher access NEVER reads this branch — teachers only ever see
+    // the snapshot in sharedViews below, and only while unexpired.
     match /users/{userId}/{document=**} {
       allow read, write: if isOwner(userId);
     }
@@ -22,6 +24,120 @@ service cloud.firestore {
     match /publicProfiles/{userId} {
       allow read: if false;
       allow write: if isOwner(userId);
+    }
+
+    // ---- Teacher Access (class QR pairing, student-approved) ----
+
+    // A teacher's class. Only the teacher who owns it can read, list,
+    // create, update, or delete it. Students never read this directly —
+    // they see the class name/teacher from classCodes when joining.
+    match /classes/{classId} {
+      allow get, list: if signedIn()
+        && resource.data.teacherUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.teacherUid == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.teacherUid == request.auth.uid
+        && request.resource.data.teacherUid == resource.data.teacherUid;
+      allow delete: if signedIn()
+        && resource.data.teacherUid == request.auth.uid;
+    }
+
+    // A class's 6-character share code -> class + teacher info shown on
+    // the student's join screen. A signed-in student may fetch ONE code
+    // they already know (typed or from scanning the QR code), but nobody
+    // can list codes, so there is no class directory to browse. Only the
+    // teacher who owns the class can create or delete its code, so
+    // regenerating a code kills the old QR code. The QR code itself
+    // contains only the join link + code, no personal data.
+    match /classCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && request.resource.data.teacherUid == request.auth.uid
+        && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.teacherUid == request.auth.uid;
+      allow update: if false;
+      allow delete: if signedIn()
+        && resource.data.teacherUid == request.auth.uid;
+    }
+
+    // One pairing per teacher+student pair:
+    // accessRequests/{teacherUid}_{studentUid}
+    // Pairing is student-approved: the student creates/updates it as
+    // "approved" with an expiry time after scanning the class QR code
+    // (the class must really belong to that teacher), or sets it to
+    // "declined"/"revoked". A teacher may only create/re-ask as
+    // "pending" — a teacher can never approve their own access.
+    match /accessRequests/{reqId} {
+      allow get, list: if signedIn() && (
+        resource.data.teacherUid == request.auth.uid
+        || resource.data.studentUid == request.auth.uid
+      );
+      allow create: if signedIn() && reqId ==
+          request.resource.data.teacherUid + '_' + request.resource.data.studentUid && (
+        (
+          // Teacher asks (legacy request path).
+          request.resource.data.teacherUid == request.auth.uid
+          && request.resource.data.status == 'pending'
+        ) || (
+          // Student pairs by approving after scanning the class QR.
+          request.resource.data.studentUid == request.auth.uid
+          && request.resource.data.status == 'approved'
+          && request.time < request.resource.data.expiresAt
+          && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.teacherUid
+             == request.resource.data.teacherUid
+        )
+      );
+      allow update: if signedIn() && (
+        (
+          // Student decides: approve / re-pair / decline / revoke.
+          resource.data.studentUid == request.auth.uid
+          && request.resource.data.teacherUid == resource.data.teacherUid
+          && request.resource.data.studentUid == resource.data.studentUid
+          && request.resource.data.status in ['approved', 'declined', 'revoked']
+          && (
+            request.resource.data.status != 'approved'
+            || (
+              request.time < request.resource.data.expiresAt
+              && (
+                // Legacy request without a class: student consent is enough.
+                !('classId' in request.resource.data)
+                || request.resource.data.classId == null
+                || get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.teacherUid
+                   == request.resource.data.teacherUid
+              )
+            )
+          )
+        ) || (
+          // Teacher re-asks after a decline, revoke, or expiry.
+          resource.data.teacherUid == request.auth.uid
+          && request.resource.data.teacherUid == resource.data.teacherUid
+          && request.resource.data.studentUid == resource.data.studentUid
+          && request.resource.data.status == 'pending'
+        )
+      );
+      allow delete: if false;
+    }
+
+    // The read-only overview + stats snapshot the student's own app
+    // writes: sharedViews/{studentUid}_{teacherUid}
+    // Only the student can write or delete it. The named teacher can
+    // read it ONLY until expiresAt — after that, Firestore itself
+    // refuses, even if the app UI were bypassed.
+    match /sharedViews/{viewId} {
+      allow get: if signedIn() && (
+        resource.data.studentUid == request.auth.uid
+        || (
+          resource.data.teacherUid == request.auth.uid
+          && request.time < resource.data.expiresAt
+        )
+      );
+      allow list: if false;
+      allow create, update: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && viewId == request.auth.uid + '_' + request.resource.data.teacherUid;
+      allow delete: if signedIn()
+        && resource.data.studentUid == request.auth.uid;
     }
 
     // Everything else is denied by default.

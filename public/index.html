@@ -2692,6 +2692,58 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
   .garden-bee,.garden-flower-new,.garden-drop{animation:none!important}
   .garden-jarbar .jb-fill{transition:none}
 }
+
+/* ----- Teacher Access (student-approved, time-limited) ----- */
+.ta-card .ta-role-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.ta-role-btn{border:2px solid #E2D9B4;background:#FFFDF4;color:#5C430F;border-radius:999px;padding:.55rem 1rem;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer;min-height:2.75rem}
+.ta-role-btn.on{background:linear-gradient(120deg,#F7CE68,#F2B33D);border-color:#D9930D;color:#38260A}
+.ta-box{background:#FFF9EA;border:1.5px solid #F0E2B6;border-radius:1.25rem;padding:1rem;margin:.8rem 0}
+.ta-box h3{margin:.1rem 0 .5rem;color:#38260A;font-size:16px}
+.ta-code{font-family:"Quicksand","Nunito",sans-serif;font-size:2rem;font-weight:700;letter-spacing:.35em;color:#38260A;background:#fff;border:2px dashed #D9930D;border-radius:1rem;padding:.6rem 1rem;text-align:center;margin:.6rem 0}
+.ta-btn{border:0;border-radius:999px;background:linear-gradient(120deg,#F7CE68,#F2B33D);color:#38260A;font-family:inherit;font-weight:900;font-size:14.5px;padding:.65rem 1.15rem;cursor:pointer;min-height:2.75rem;box-shadow:0 8px 16px -8px rgba(190,140,30,.55)}
+.ta-btn.ghost{background:#fff;border:2px solid #E2D9B4;box-shadow:none;color:#5C430F}
+.ta-btn.danger{background:#FDECEA;color:#8C2B1F;box-shadow:none;border:2px solid #F3C6C0}
+.ta-btn:disabled{opacity:.55;cursor:wait}
+.ta-row{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin-top:.6rem}
+.ta-input{flex:1;min-width:10rem;border:1.5px solid #E2D9B4;background:#fff;border-radius:.9rem;padding:.7rem .85rem;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#38260A;min-height:2.9rem}
+.ta-input:focus{outline:3px solid rgba(247,206,104,.65);border-color:#D9930D}
+.ta-select{border:1.5px solid #E2D9B4;background:#fff;border-radius:.9rem;padding:.65rem .8rem;font-family:inherit;font-size:14.5px;font-weight:800;color:#38260A;min-height:2.75rem}
+.ta-req{background:#fff;border:1.5px solid #F0E2B6;border-radius:1.1rem;padding:.85rem 1rem;margin:.6rem 0}
+.ta-req .who{font-weight:900;color:#38260A}
+.ta-req .meta{font-size:13px;font-weight:700;color:#7A6A45;margin-top:.15rem}
+.ta-pill{display:inline-block;border-radius:999px;padding:.18rem .65rem;font-size:12px;font-weight:900;background:#F1EBD2;color:#5C430F}
+.ta-pill.ok{background:#E7F4E4;color:#2C5B27}.ta-pill.wait{background:#FFF3D6;color:#8A5A00}.ta-pill.off{background:#FDECEA;color:#8C2B1F}
+.ta-note{font-size:13.5px;font-weight:700;color:#6B5B33;line-height:1.5}
+.ta-msg{margin-top:.7rem;border-radius:.9rem;padding:.6rem .8rem;font-size:13.5px;font-weight:800;line-height:1.45}
+.ta-msg.err{background:#FDECEA;color:#8C2B1F}.ta-msg.ok{background:#E7F4E4;color:#2C5B27}
+.ta-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:.7rem 0}
+.ta-stat{background:#fff;border:1.5px solid #F0E2B6;border-radius:1.1rem;padding:.7rem .85rem;text-align:center}
+.ta-stat .num{font-family:"Quicksand","Nunito",sans-serif;font-size:1.45rem;font-weight:700;color:#38260A}
+.ta-stat .lab{font-size:12px;font-weight:900;color:#8A6D1F;text-transform:uppercase;letter-spacing:.04em}
+.ta-hw{list-style:none;margin:.4rem 0;padding:0}
+.ta-hw li{display:flex;gap:.55rem;align-items:baseline;padding:.45rem .2rem;border-bottom:1px solid #F5ECD2;font-weight:700;color:#4A3A12;font-size:14.5px}
+.ta-hw .due{margin-left:auto;font-size:12.5px;font-weight:900;color:#8A6D1F;white-space:nowrap}
+.ta-hw .over{color:#B3261E}
+.ta-bars{display:flex;gap:.45rem;align-items:flex-end;height:5.5rem;margin:.6rem 0 .2rem}
+.ta-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:11px;font-weight:900;color:#8A6D1F}
+.ta-bar .fill{width:100%;max-width:2.2rem;border-radius:.5rem .5rem 0 0;background:linear-gradient(180deg,#F7CE68,#E8A81C);min-height:3px}
+.auth-role{display:flex;gap:.5rem;margin:.35rem 0 .2rem}
+.auth-role label{flex:1;display:flex;align-items:center;justify-content:center;gap:.45rem;border:2px solid #E2D9B4;border-radius:999px;padding:.6rem .5rem;font-size:14px;font-weight:900;color:#5C430F;cursor:pointer;min-height:2.75rem;margin:0}
+.auth-role input{accent-color:#D9930D;width:1.05rem;height:1.05rem}
+.auth-role label:has(input:checked){background:linear-gradient(120deg,#F7CE68,#F2B33D);border-color:#D9930D;color:#38260A}
+.ta-name-input{text-transform:none;letter-spacing:normal;font-weight:800}
+.ta-qr{background:#fff;border:2px solid #E2D9B4;border-radius:1.25rem;padding:.9rem;text-align:center;margin:.7rem auto;max-width:19rem}
+.ta-qr svg{width:100%;height:auto;display:block}
+.ta-qr .ta-join-link{font-size:13px;font-weight:900;color:#8A6D1F;word-break:break-all;margin-top:.45rem}
+.ta-class-head{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.ta-class-head h3{margin:.1rem 0}
+.ta-roster{margin-top:.8rem}
+.ta-scan-video{width:100%;max-width:22rem;border-radius:1.1rem;border:2px solid #E2D9B4;display:block;margin:.7rem auto;background:#38260A}
+.ta-qr-overlay{position:fixed;inset:0;background:rgba(56,38,10,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem}
+.ta-qr-card{background:#FFFDF4;border-radius:1.6rem;padding:1.4rem;text-align:center;max-width:min(92vw,34rem);max-height:94vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ta-qr-card h3{margin:.2rem 0 .4rem;color:#38260A;font-size:1.5rem}
+.ta-qr-card .ta-qr{max-width:26rem;border:0;padding:0}
+.ta-qr-card .ta-code{font-size:2.4rem}
 </style>
 </head>
   <body>
@@ -2787,6 +2839,7 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
 <symbol id="i-no" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#E0483E" stroke-width="6"/><path d="M12 36L36 12" stroke="#E0483E" stroke-width="6" stroke-linecap="round"/></symbol>
 <symbol id="i-clapper" viewBox="0 0 48 48"><rect x="7" y="18" width="34" height="24" rx="3" fill="#38260A"/><path d="M6 15l35-7 2 8-35 7z" fill="#38260A"/><path d="M13 12l5 7M23 10l5 7M33 8l5 7" stroke="#FFFFFF" stroke-width="3.6"/><path d="M20 25l11 5-11 5z" fill="#FFD968"/></symbol>
 <symbol id="i-toolbox" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="23" rx="4" fill="#E86A5E"/><path d="M17 18v-4a7 6 0 0 1 14 0v4" fill="none" stroke="#5C430F" stroke-width="4.4"/><rect x="6" y="26" width="36" height="4" fill="#D9534A"/><rect x="20" y="24" width="8" height="9" rx="2" fill="#FFD968"/></symbol>
+<symbol id="i-qr" viewBox="0 0 48 48"><rect x="5" y="5" width="16" height="16" rx="3" fill="#38260A"/><rect x="10" y="10" width="6" height="6" fill="#FFF3D2"/><rect x="27" y="5" width="16" height="16" rx="3" fill="#38260A"/><rect x="32" y="10" width="6" height="6" fill="#FFF3D2"/><rect x="5" y="27" width="16" height="16" rx="3" fill="#38260A"/><rect x="10" y="32" width="6" height="6" fill="#FFF3D2"/><g fill="#38260A"><rect x="27" y="27" width="7" height="7"/><rect x="38" y="27" width="5" height="5"/><rect x="27" y="38" width="5" height="5"/><rect x="36" y="36" width="7" height="7"/></g></symbol>
 <symbol id="i-key" viewBox="0 0 48 48"><circle cx="16" cy="16" r="10" fill="none" stroke="#F5B81E" stroke-width="6"/><path d="M23 23l17 17M34 34l6-6M28 28l5-5" stroke="#F5B81E" stroke-width="6" stroke-linecap="round"/></symbol>
 <symbol id="i-pizza" viewBox="0 0 48 48"><path d="M6 10q18-7 36 0L24 44z" fill="#F7CE68"/><path d="M6 10q18-7 36 0l-2 6q-16-6-32 0z" fill="#D99A4E"/><circle cx="19" cy="17" r="4" fill="#E86A5E"/><circle cx="30" cy="16" r="4" fill="#E86A5E"/><circle cx="24" cy="27" r="4" fill="#E86A5E"/></symbol>
 <symbol id="i-speak" viewBox="0 0 48 48"><circle cx="17" cy="15" r="9" fill="#5BA8D9"/><path d="M5 42a12 11 0 0 1 24 0z" fill="#5BA8D9"/><path d="M33 14q6 6 0 13M38 9q10 11 0 23" stroke="#F5B81E" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
@@ -2847,6 +2900,11 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
             <input id="create-name" type="text" autocomplete="name" placeholder="What should Buzzy call you?" />
             <label for="create-email">Email</label>
             <input id="create-email" type="email" autocomplete="email" placeholder="you@example.com" />
+            <label>I am a…</label>
+            <div class="auth-role" role="radiogroup" aria-label="I am a">
+              <label><input type="radio" name="create-role" value="student" checked /> Student</label>
+              <label><input type="radio" name="create-role" value="teacher" /> Teacher</label>
+            </div>
             <label for="create-password">Password</label>
             <input id="create-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" />
             <button type="submit" class="auth-submit" id="create-submit">Create my account</button>
@@ -3022,6 +3080,7 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
             <button type="button" class="home-tile ht-green" data-goto="scanner"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg></span><strong>Scan Homework</strong><small>Snap a photo of your homework — Buzzy reads it and helps with hints, never answers</small></button>
             <button type="button" class="home-tile ht-amber" data-goto="reminders"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg></span><strong>Reminders</strong><small>Phone nudges the evening before &amp; the morning of a due date</small></button>
             <button type="button" class="home-tile ht-slate" data-goto="parent-view"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-eyes"/></svg></span><strong>Parent / Teacher View</strong><small>A read-only progress summary to show a grown-up</small></button>
+            <button type="button" class="home-tile ht-amber" data-goto="teacher-access"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><strong>Teacher Access</strong><small>Scan your teacher&rsquo;s class QR code — you approve, for a set time only</small></button>
             <button type="button" class="home-tile ht-sky" data-goto="help"><span class="ht-ico" aria-hidden="true"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-question"/></svg></span><strong>Help</strong><small>New here? Learn what everything does &amp; how to use it</small></button>
           </div>
         </div>
@@ -3659,6 +3718,12 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
           <p style="margin-top:1rem;font-size:13px;font-weight:700;color:var(--slate)">Streak: <span id="parent-streak"></span> • Level: <span id="parent-level"></span> • This view updates live as the student checks things off.</p>
         </section>
 
+            <!-- TEACHER ACCESS — student-approved, time-limited -->
+            <section class="card ta-card" id="teacher-access" aria-label="Teacher access">
+              <div class="sec-head"><div class="left"><span class="sec-ico green"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><div><h2>Teacher Access</h2><p class="sub">Teachers ask, students decide — overview &amp; stats for a set time only</p></div></div></div>
+              <div id="ta-root"><p class="ta-note">Loading teacher access…</p></div>
+            </section>
+
             <!-- HELP — what DueBee is and how to use everything -->
             <section class="card help-card" id="help" aria-label="Help and how to use DueBee">
             <div class="sec-head">
@@ -3843,6 +3908,12 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
               <p><span class="lab">What it does:</span> a clean, read-only summary to show a grown-up: homework done vs. still to do, tests coming in the next 14 days, weekly goals, this week&rsquo;s focus-minutes chart, streak and level. Nothing can be edited from this view.</p>
               <p><span class="lab">How to use it:</span> open it, hand over the device, done. It updates live as you check things off.</p>
               <button type="button" class="help-open-link" data-goto="parent-view">Open Parent / Teacher View →</button>
+            </div>
+            <div class="help-block">
+              <h3><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> Teacher Access (teacher login)</h3>
+              <p><span class="lab">What it does:</span> a teacher makes a <b>class</b> in DueBee and gets a class code and a <b>QR code</b> for the whole class. Students scan the QR code (or type the class code) to pair with their teacher and share a read-only overview and stats — homework, due dates, streak, XP, focus time, goals and Bee Garden progress. The student decides: approve for <b>1 day, 1 week, 1 month, or until end of term</b>, decline, or stop access anytime. When the time runs out, access ends by itself. Teachers can&rsquo;t change anything and never see note text.</p>
+              <p><span class="lab">How to use it:</span> teachers create an account, pick <b>Teacher</b>, open <b>Teacher Access</b>, make a class, and show or print its QR code. Students point their phone camera at the QR code (or open <b>Teacher Access</b> and type the class code), check it&rsquo;s really their teacher, pick how long, and tap <b>Approve</b>.</p>
+              <button type="button" class="help-open-link" data-goto="teacher-access">Open Teacher Access →</button>
             </div>
 
             <h3 class="help-h"><svg class="pic-icon" aria-hidden="true" focusable="false"><use href="#i-tools"/></svg> Stuck? Try these</h3>
@@ -4339,6 +4410,7 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
         { id: "reminders", label: "Reminders", icon: "bell", group: "More" },
         { id: "themes", label: "Themes", icon: "target", group: "More" },
         { id: "parent-view", label: "Parent View", icon: "book", group: "More" },
+        { id: "teacher-access", label: "Teacher Access", icon: "key", group: "More" },
         { id: "help", label: "Help", icon: "help", group: "More" }
       ];
       var menuRow = document.getElementById("menu-panel-items") || document.getElementById("menu-row");
@@ -8970,6 +9042,7 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
         { id: "reminders", title: "Reminders", group: "More" },
         { id: "themes", title: "Themes & Settings", group: "More" },
         { id: "parent-view", title: "Parent / Teacher View", group: "More" },
+        { id: "teacher-access", title: "Teacher Access", group: "More" },
         { id: "help", title: "Help — How DueBee Works", group: "More" }
       ];
       var homeViewEl = document.getElementById("home-view");
@@ -9042,6 +9115,9 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
           if (targetId === "parent-view") {
             var pv = document.getElementById("parent-view");
             if (pv) { pv.hidden = false; renderParent(); }
+          }
+          if (targetId === "teacher-access" && typeof window.renderTeacherAccess === "function") {
+            window.renderTeacherAccess();
           }
         }
       }
@@ -9161,6 +9237,9 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
           if (targetId === "parent-view") {
             var pv = document.getElementById("parent-view");
             if (pv) { pv.hidden = false; renderParent(); }
+          }
+          if (targetId === "teacher-access" && typeof window.renderTeacherAccess === "function") {
+            window.renderTeacherAccess();
           }
         }
         if (document.activeElement && prevEl.contains(document.activeElement)) document.activeElement.blur();
@@ -9309,6 +9388,7 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
         { view: "games", game: "wheel", title: "Reward Wheel", icon: pic('wheel'), sub: "Games · Spin for bonus XP — spins are earned", kw: "reward wheel spin prize luck xp" },
         { view: "themes", title: "Themes", icon: pic('palette'), sub: "Sky, Purple, Ocean or Dark — make it yours", kw: "themes colors appearance dark mode purple ocean sunset style" },
         { view: "parent-view", title: "Parent / Teacher View", icon: pic('eyes'), sub: "Read-only progress summary for a grown-up", kw: "parent teacher view report progress grown-up show" },
+        { view: "teacher-access", title: "Teacher Access", icon: pic('key'), sub: "Teacher login — class QR code, scan to pair, set time limit", kw: "teacher access login class qr code scan pair join approve decline revoke share code permission overview stats grown-up term expire roster" },
         { view: "help", title: "Help", icon: pic('question'), sub: "What everything does & how to use it", kw: "help how to guide instructions stuck learn" }
       ];
       var searchInput = document.getElementById("global-search");
@@ -10064,6 +10144,7 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
         });
       })();
       window.openScanner = function () { showView("scanner"); };
+      window.showView = showView;
 
       // Keep the new pages in step with the rest of the app.
       var renderAllWithFeatures = renderAll;
@@ -10293,9 +10374,13 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
             a: "Make DueBee yours! On the <b>Themes</b> page, tap a theme to try it instantly: <b>Meadow</b> (soft sage &amp; cream), <b>Lilac</b> (gentle purple), <b>Ocean</b> (fresh mint) or <b>Night</b> (cosy dark mode for evening study).",
             more: ["navigate"] },
           { id: "parent", chip: "What can a parent or teacher see?", view: "parent-view",
-            keys: ["parent", "teacher", "grown up", "grown-up", "show my progress", "report"],
+            keys: ["parent", "grown up", "grown-up", "show my progress", "report"],
             a: "The <b>Parent / Teacher View</b> is a clean, read-only summary to show a grown-up: homework done vs. still to do, tests coming in the next 14 days, weekly goals, this week&rsquo;s focus-minutes chart, your streak and your level. Nothing can be edited from that view — just open it and hand over the device.",
             more: ["stats", "streaks"] },
+          { id: "teacher-access", chip: "How does teacher access work?", view: "teacher-access",
+            keys: ["teacher access", "teacher login", "teacher log in", "share code", "class code", "qr code", "scan qr", "join class", "pair teacher", "request access", "approve teacher", "teacher see", "teacher view my", "revoke", "stop access", "teacher account", "let my teacher", "teacher overview", "class roster"],
+            a: "Your teacher makes a <b>class</b> and shows a <b>QR code</b> for the whole class! " + pic('qr') + " Point your phone camera at it (or type the class code on the <b>Teacher Access</b> page), check it&rsquo;s really your teacher, then <b>you</b> decide: approve for <b>1 day, 1 week, 1 month, or until end of term</b> — or decline. They see a read-only overview and stats (homework, streak, XP, focus time, Bee Garden), never your note text, and they can&rsquo;t change anything. Access ends by itself when the time runs out, and you can stop it anytime.",
+            more: ["parent", "stats"] },
           { id: "stats", chip: "Where are my study stats?", view: "stats",
             keys: ["study stats", "stats", "chart", "graph", "minutes", "how much have i studied", "focus minutes"],
             a: "Your <b>Study Stats</b> live on their own page: a friendly bar chart of your focus minutes for each day this week (Monday to Sunday), plus your week total and today&rsquo;s minutes. You don&rsquo;t have to add anything — just finish a <b>Focus Timer</b> session and DueBee adds the minutes all by itself.",
@@ -10800,7 +10885,7 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
           msgs.appendChild(row);
           scrollMsgs();
         }
-        var VIEW_LABELS = { home: "Home", today: "Today’s Plan", calendar: "Calendar", homework: "Homework", todos: "To-Dos", notes: "Notes", timer: "Focus Timer", goals: "Weekly Goals", rewards: "Streaks & Rewards", stats: "Study Stats", games: "Games", themes: "Themes", "parent-view": "Parent / Teacher View", help: "Help" };
+        var VIEW_LABELS = { home: "Home", today: "Today’s Plan", calendar: "Calendar", homework: "Homework", todos: "To-Dos", notes: "Notes", timer: "Focus Timer", goals: "Weekly Goals", rewards: "Streaks & Rewards", stats: "Study Stats", games: "Games", themes: "Themes", "parent-view": "Parent / Teacher View", "teacher-access": "Teacher Access", help: "Help" };
         function addBee(html, entry) {
           var row = document.createElement("div");
           row.className = "askbee-row bee";
@@ -10972,6 +11057,196 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
          users/<uid>/state/app, and (c) restores it on sign-in.
          Guest mode changes nothing: the app behaves as it always has. -->
     <script>
+      // QR Code Generator for JavaScript — Copyright (c) 2009 Kazuhiko Arase,
+      // MIT license (http://www.opensource.org/licenses/mit-license.php).
+      // Embedded locally so class QR codes are made on-device: the join
+      // link is never sent to any outside QR service.
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+      window.__duebeeQR = qrcode;
+    </script>
+    <script>
+      // ----- Teacher Access: pure helpers (no Firebase, unit-testable) -----
+      // Privacy model: a teacher makes a CLASS with a share code + QR
+      // code. A student scans/types the class code, checks it is really
+      // their teacher, and approves pairing for a set time or declines,
+      // and can revoke anytime. Teachers see a read-only stats snapshot the
+      // student's own app writes — never the student's private state,
+      // never note text. Expiry is enforced in Firestore rules too.
+      (function () {
+        var CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O/1/I/L mix-ups
+        var DURATIONS = [
+          { id: "1d", label: "1 day", days: 1 },
+          { id: "1w", label: "1 week", days: 7 },
+          { id: "1m", label: "1 month", days: 30 },
+          { id: "term", label: "Until end of term (90 days)", days: 90 }
+        ];
+        function genCode(rand) {
+          var out = "";
+          for (var i = 0; i < 6; i++) {
+            var r;
+            if (typeof rand === "function") r = rand();
+            else if (window.crypto && window.crypto.getRandomValues) {
+              var buf = new Uint32Array(1);
+              window.crypto.getRandomValues(buf);
+              r = buf[0] / 4294967296;
+            } else r = Math.random();
+            out += CODE_ALPHABET[Math.min(CODE_ALPHABET.length - 1, Math.floor(r * CODE_ALPHABET.length))];
+          }
+          return out;
+        }
+        function normalizeCode(s) {
+          return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        }
+        function isValidCode(s) {
+          var c = normalizeCode(s);
+          if (c.length !== 6) return false;
+          for (var i = 0; i < c.length; i++) if (CODE_ALPHABET.indexOf(c[i]) === -1) return false;
+          return true;
+        }
+        function durationById(id) {
+          for (var i = 0; i < DURATIONS.length; i++) if (DURATIONS[i].id === id) return DURATIONS[i];
+          return DURATIONS[1];
+        }
+        function expiryMs(nowMs, durationId) {
+          return nowMs + durationById(durationId).days * 86400000;
+        }
+        function isExpired(expiresAtMs, nowMs) {
+          return !(typeof expiresAtMs === "number" && expiresAtMs > nowMs);
+        }
+        function joinUrl(code, origin) {
+          var base = (typeof origin === "string" && /^https?:\/\//.test(origin))
+            ? origin.replace(/\/+$/, "") : "https://duebee.web.app";
+          return base + "/#join=" + normalizeCode(code);
+        }
+        // Pull a class code out of a join link, a scanned QR payload, or
+        // a bare typed code. Returns "" when there is no valid code.
+        function parseJoinText(text) {
+          var t = String(text || "").trim();
+          if (!t) return "";
+          var m = t.match(/[#?&]join=([A-Za-z0-9-]+)/);
+          var code = normalizeCode(m ? m[1] : t);
+          return isValidCode(code) ? code : "";
+        }
+        function parseJoinHash(hash) { return parseJoinText(hash); }
+        function cleanClassName(name) {
+          return String(name || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        }
+        function requestId(teacherUid, studentUid) { return teacherUid + "_" + studentUid; }
+        function viewId(studentUid, teacherUid) { return studentUid + "_" + teacherUid; }
+
+        // Build the read-only snapshot a teacher may see. Deliberately
+        // excludes: note text/titles, to-do text, event notes, Canvas
+        // link, reminder settings, I'm Stuck content.
+        function buildSnapshot(input) {
+          input = input || {};
+          var today = input.todayISO || "";
+          var hw = (Array.isArray(input.homework) ? input.homework : []).map(function (h) {
+            return {
+              subject: String((h && h.subject) || "Other"),
+              title: String((h && h.title) || ""),
+              dueDate: String((h && h.dueDate) || ""),
+              done: !!(h && h.done)
+            };
+          }).sort(function (a, b) { return a.dueDate < b.dueDate ? -1 : a.dueDate > b.dueDate ? 1 : 0; });
+          var done = hw.filter(function (h) { return h.done; });
+          var open = hw.filter(function (h) { return !h.done; });
+          var overdue = open.filter(function (h) { return today && h.dueDate && h.dueDate < today; });
+          var dueSoon = open.filter(function (h) {
+            if (!today || !h.dueDate) return false;
+            var diff = (Date.parse(h.dueDate + "T12:00:00") - Date.parse(today + "T12:00:00")) / 86400000;
+            return diff >= 0 && diff <= 3;
+          });
+          var focusLog = (input.focusLog && typeof input.focusLog === "object") ? input.focusLog : {};
+          var focusTotalMin = 0;
+          Object.keys(focusLog).forEach(function (k) {
+            focusTotalMin += Math.round((Number(focusLog[k]) || 0) / 60);
+          });
+          var last7 = [];
+          if (today) {
+            var base = new Date(today + "T12:00:00");
+            for (var i = 6; i >= 0; i--) {
+              var d = new Date(base); d.setDate(d.getDate() - i);
+              var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+              last7.push({ date: iso, minutes: Math.round((Number(focusLog[iso]) || 0) / 60) });
+            }
+          }
+          var g = (input.garden && typeof input.garden === "object") ? input.garden : {};
+          var nectar = Math.max(0, Number(g.nectar) || 0);
+          var todos = Array.isArray(input.todos) ? input.todos : [];
+          var goals = (Array.isArray(input.goals) ? input.goals : []).map(function (x) {
+            return {
+              text: String((x && x.text) || ""),
+              target: Math.max(0, Number(x && x.target) || 0),
+              progress: Math.max(0, Number(x && x.progress) || 0)
+            };
+          });
+          var events = (Array.isArray(input.events) ? input.events : [])
+            .filter(function (e) { return e && e.date && (!today || e.date >= today); })
+            .sort(function (a, b) { return a.date < b.date ? -1 : 1; })
+            .slice(0, 8)
+            .map(function (e) {
+              return { title: String(e.title || ""), date: String(e.date), kind: String(e.kind || "Event") };
+            });
+          return {
+            studentName: String(input.studentName || "Student"),
+            generatedAtMs: Number(input.nowMs) || 0,
+            homework: hw,
+            homeworkTotal: hw.length,
+            homeworkDone: done.length,
+            homeworkOpen: open.length,
+            homeworkPct: hw.length ? Math.round(done.length / hw.length * 100) : 0,
+            overdueCount: overdue.length,
+            dueSoonCount: dueSoon.length,
+            todosDone: todos.filter(function (t) { return t && t.done; }).length,
+            todosTotal: todos.length,
+            notesCount: Math.max(0, Number(input.notesCount) || 0),
+            goals: goals,
+            upcomingEvents: events,
+            streakDays: Math.max(0, Number(input.streakDays) || 0),
+            xp: Math.max(0, Number(input.xp) || 0),
+            level: Math.max(1, Number(input.level) || 1),
+            levelName: String(input.levelName || ""),
+            focusTotalMinutes: focusTotalMin,
+            focusTodayMinutes: today ? Math.round((Number(focusLog[today]) || 0) / 60) : 0,
+            focusLast7: last7,
+            garden: {
+              flowers: Math.max(0, Number(g.totalBlooms) || (Array.isArray(g.flowers) ? g.flowers.length : 0)),
+              bees: Array.isArray(g.bees) ? g.bees.length : 0,
+              honey: Math.max(0, Number(g.honey) || 0),
+              pollen: Math.max(0, Number(g.pollen) || 0),
+              nectar: nectar,
+              hiveTier: Math.min(5, Math.floor(nectar / 100) + 1),
+              treeLevel: Math.max(1, Number(g.treeLevel) || 1),
+              treeXP: Math.max(0, Number(g.treeXP) || 0),
+              completions: Math.max(0, Number(g.completions) || 0),
+              bestStreak: Math.max(0, Number(g.bestStreak) || 0)
+            },
+            recentActivity: done.slice(-8).reverse().map(function (h) {
+              return { label: "Finished " + h.subject + ": " + h.title, date: h.dueDate };
+            })
+          };
+        }
+
+        window.__taPure = {
+          CODE_ALPHABET: CODE_ALPHABET,
+          DURATIONS: DURATIONS,
+          genCode: genCode,
+          normalizeCode: normalizeCode,
+          isValidCode: isValidCode,
+          durationById: durationById,
+          expiryMs: expiryMs,
+          isExpired: isExpired,
+          joinUrl: joinUrl,
+          parseJoinText: parseJoinText,
+          parseJoinHash: parseJoinHash,
+          cleanClassName: cleanClassName,
+          requestId: requestId,
+          viewId: viewId,
+          buildSnapshot: buildSnapshot
+        };
+      })();
+    </script>
+    <script>
       // If the Firebase module below can't load (no connection, blocked CDN),
       // don't leave anyone stuck on the loading spinner: offer guest mode.
       window.__duebeeAuthTimer = setTimeout(function () {
@@ -10995,7 +11270,8 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
         signOut, updateProfile
       } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
       import {
-        getFirestore, doc, getDoc, setDoc, serverTimestamp
+        getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+        collection, query, where, getDocs, Timestamp, serverTimestamp
       } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
       const firebaseConfig = {
@@ -11151,6 +11427,7 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
           );
           lastHash = h; dirty = false;
           setStatus("Saved " + pic('check'));
+          taRefreshSnapshots(false);
         } catch (e) {
           setStatus("Not saved — offline?");
         }
@@ -11276,10 +11553,12 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
         try {
           const cred = await createUserWithEmailAndPassword(auth, email, pw);
           const displayName = name || email.split("@")[0];
+          const roleEl = document.querySelector('input[name="create-role"]:checked');
+          myRole = roleEl && roleEl.value === "teacher" ? "teacher" : "student";
           try { await updateProfile(cred.user, { displayName }); } catch (err) { /* name is a nice-to-have */ }
           try {
             await setDoc(doc(db, "users", cred.user.uid),
-              { displayName, email, createdAt: serverTimestamp() }, { merge: true });
+              { displayName, email, role: myRole, createdAt: serverTimestamp() }, { merge: true });
           } catch (err) { /* profile doc is best-effort; state doc is what matters */ }
           // onAuthStateChanged takes it from here.
         } catch (err) {
@@ -11307,14 +11586,700 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
       // Guest
       $("guest-btn").addEventListener("click", () => {
         mode = "guest";
-        hideGate(); updateChip();
+        hideGate(); updateChip(); renderTeacherAccess();
       });
+
+      // ----- Teacher Access: class QR pairing, student-approved -----
+      // Data model (see firestore.rules):
+      //   classes/{classId}              -> teacher's class + its code
+      //   classCodes/{code}              -> class/teacher info for the
+      //                                     join prompt (exact get only)
+      //   accessRequests/{teacher_student} -> pairing + status + expiresAt
+      //   sharedViews/{student_teacher}  -> stats snapshot, teacher-read
+      //                                     only while unexpired (rules)
+      // The QR code encodes only https://duebee.web.app/#join=CODE.
+      // The student's private users/<uid>/state/app is never shared.
+      let myRole = "student";
+      let taGrants = [];        // approved, unexpired grants (student side)
+      let taSnapshotHash = "";
+      let taBusy = false;
+      let taPendingJoinCode = window.__taPure.parseJoinHash(location.hash);
+      let taJoinInfo = null;    // class a student is about to join
+      let taClassesCache = {};  // teacher side: classId -> class
+      let taScanStream = null;  // in-app QR camera stream, when running
+      const TA = () => window.__taPure;
+
+      function taRoot() { return $("ta-root"); }
+      function taMsg(html, kind) {
+        const el = $("ta-msg");
+        if (el) { el.innerHTML = html || ""; el.className = "ta-msg " + (kind || "ok"); el.hidden = !html; }
+      }
+      function taFmtWhen(ms) {
+        if (!ms) return "";
+        return new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      }
+      function taTsMs(v) {
+        if (!v) return 0;
+        if (typeof v.toMillis === "function") return v.toMillis();
+        if (typeof v.seconds === "number") return v.seconds * 1000;
+        return Number(v) || 0;
+      }
+      function taFriendlyErr(e) {
+        const c = (e && e.code) || "";
+        if (c.includes("permission-denied"))
+          return "DueBee&rsquo;s sharing rules aren&rsquo;t switched on yet, so this can&rsquo;t work just now. (The grown-up who runs DueBee needs to paste the new Firestore rules — see the setup note.)";
+        if (c.includes("unavailable") || c.includes("network"))
+          return "The internet is being slow right now. Wait a moment and try again.";
+        return "Something didn&rsquo;t work. Try again in a moment.";
+      }
+      function taRoleRow() {
+        return '<div class="ta-role-row" role="group" aria-label="I am a">' +
+          '<button type="button" class="ta-role-btn' + (myRole === "student" ? " on" : "") + '" data-ta-role="student">' + pic('backpack') + ' I&rsquo;m a student</button>' +
+          '<button type="button" class="ta-role-btn' + (myRole === "teacher" ? " on" : "") + '" data-ta-role="teacher">' + pic('gradcap') + ' I&rsquo;m a teacher</button></div>';
+      }
+      function taBindRoleRow(root) {
+        root.querySelectorAll("[data-ta-role]").forEach((b) => {
+          b.addEventListener("click", async () => {
+            const role = b.getAttribute("data-ta-role");
+            if (role === myRole || taBusy) return;
+            myRole = role;
+            try {
+              await setDoc(doc(db, "users", currentUser.uid), { role }, { merge: true });
+            } catch (e) { /* role still applies this session */ }
+            renderTeacherAccess();
+          });
+        });
+      }
+
+      async function renderTeacherAccess() {
+        const root = taRoot();
+        if (!root) return;
+        taStopScan();
+        if (mode === "guest" || mode === "out" || mode === "loading") {
+          root.innerHTML = '<div class="ta-box"><h3>' + pic('lock') + ' Teacher access needs an account</h3>' +
+            (taPendingJoinCode
+              ? '<p class="ta-note">You scanned a class QR code! Sign in as a <b>student</b> (or create a student account) and DueBee will bring you right back here to join your teacher&rsquo;s class.</p>'
+              : '<p class="ta-note">Guests can look around DueBee, but teacher access needs a real account so pairings, approvals and expiry times can be saved safely. Sign in (or create an account and pick <b>Teacher</b> or <b>Student</b>), then come back here.</p>') +
+            '</div>';
+          return;
+        }
+        if (mode === "in-offline") {
+          root.innerHTML = '<div class="ta-box"><h3>' + pic('lock') + ' You&rsquo;re offline</h3>' +
+            '<p class="ta-note">Teacher access needs the internet to check requests and approvals. Reconnect and reopen this page.</p></div>';
+          return;
+        }
+        root.innerHTML = taRoleRow() + '<p class="ta-note">Loading…</p><p class="ta-msg" id="ta-msg" hidden></p>';
+        taBindRoleRow(root);
+        try {
+          if (myRole === "teacher") await taRenderTeacher(root);
+          else await taRenderStudent(root);
+        } catch (e) {
+          root.innerHTML = taRoleRow() +
+            '<div class="ta-box"><p class="ta-note">' + taFriendlyErr(e) + '</p>' +
+            '<div class="ta-row"><button type="button" class="ta-btn ghost" id="ta-retry">' + pic('refresh') + ' Try again</button></div></div>';
+          taBindRoleRow(root);
+          const r = $("ta-retry");
+          if (r) r.addEventListener("click", renderTeacherAccess);
+        }
+      }
+      window.renderTeacherAccess = renderTeacherAccess;
+      // Scanning a class QR while DueBee is already open lands here.
+      window.addEventListener("hashchange", () => {
+        const code = TA().parseJoinHash(location.hash);
+        if (!code) return;
+        taPendingJoinCode = code;
+        if (mode === "in" && typeof window.showView === "function") window.showView("teacher-access");
+        renderTeacherAccess();
+      });
+
+      // ----- Student side -----
+      async function taMyRequests(field) {
+        const q = query(collection(db, "accessRequests"), where(field, "==", currentUser.uid));
+        const snap = await getDocs(q);
+        const out = [];
+        snap.forEach((d) => out.push(Object.assign({ id: d.id }, d.data())));
+        return out;
+      }
+      async function taRenderStudent(root) {
+        const reqs = await taMyRequests("studentUid");
+        const now = Date.now();
+        const pending = reqs.filter((r) => r.status === "pending");
+        const active = reqs.filter((r) => r.status === "approved" && !TA().isExpired(taTsMs(r.expiresAt), now));
+        const past = reqs.filter((r) => r.status !== "pending" && !(r.status === "approved" && !TA().isExpired(taTsMs(r.expiresAt), now)));
+        taGrants = active;
+        const durOpts = TA().DURATIONS.map((d) =>
+          '<option value="' + d.id + '"' + (d.id === "1w" ? " selected" : "") + '>' + esc(d.label) + '</option>').join("");
+        const canScan = taCanScan();
+        root.innerHTML = taRoleRow() +
+          '<div id="ta-join-prompt"></div>' +
+          '<div class="ta-box"><h3>' + pic('qr') + ' Join your teacher&rsquo;s class</h3>' +
+          '<p class="ta-note">Point your phone camera at your teacher&rsquo;s class QR code, or type the 6-character class code here. You&rsquo;ll see your teacher&rsquo;s name first, and <b>you</b> choose how long they can look. Nothing is shared until you approve.</p>' +
+          '<div class="ta-row"><input class="ta-input" id="ta-class-input" maxlength="8" placeholder="K7M2PX" aria-label="Class code" autocomplete="off" value="' + esc(taPendingJoinCode || "") + '" />' +
+          '<button type="button" class="ta-btn" id="ta-join-btn">' + pic('key') + ' Join class</button>' +
+          (canScan ? '<button type="button" class="ta-btn ghost" id="ta-scan-btn">' + pic('camera') + ' Scan QR</button>' : "") +
+          '</div>' +
+          (canScan ? '<div id="ta-scan-box" hidden><video class="ta-scan-video" id="ta-scan-video" playsinline muted></video>' +
+            '<div class="ta-row" style="justify-content:center"><button type="button" class="ta-btn ghost" id="ta-scan-stop">' + pic('close') + ' Stop camera</button></div>' +
+            '<p class="ta-note" style="text-align:center">Hold your teacher&rsquo;s QR code in front of the camera.</p></div>'
+            : '<p class="ta-note" style="margin-top:.6rem">' + pic('camera') + ' Tip: your phone&rsquo;s own camera app can scan the QR code too — it opens DueBee right at the join screen.</p>') +
+          '<p class="ta-note" style="margin-top:.6rem">' + pic('lock') + ' A teacher who you approve sees an overview and stats: homework titles, due dates and done/not-done, streak, XP, focus time, goals and Bee Garden progress. They <b>never</b> see your note text, and they can&rsquo;t change anything.</p></div>' +
+          (pending.length ? '<div class="ta-box"><h3>' + pic('inbox') + ' Requests waiting for you (' + pending.length + ')</h3>' +
+            pending.map((r) =>
+            '<div class="ta-req"><span class="who">' + esc(r.teacherName || "A teacher") + '</span> ' +
+            '<span class="ta-pill wait">Waiting</span>' +
+            '<div class="meta">' + esc(r.teacherEmail || "") + ' wants to see your overview and stats.</div>' +
+            '<div class="ta-row"><label class="ta-note" for="ta-dur-' + esc(r.id) + '">Let them look for:</label>' +
+            '<select class="ta-select" id="ta-dur-' + esc(r.id) + '">' + durOpts + '</select>' +
+            '<button type="button" class="ta-btn" data-ta-approve="' + esc(r.id) + '">' + pic('check') + ' Approve</button>' +
+            '<button type="button" class="ta-btn danger" data-ta-decline="' + esc(r.id) + '">' + pic('close') + ' Decline</button></div></div>'
+            ).join("") + '</div>' : "") +
+          '<div class="ta-box"><h3>' + pic('eyes') + ' Teachers who can see your stats now (' + active.length + ')</h3>' +
+          (active.length ? active.map((r) =>
+            '<div class="ta-req"><span class="who">' + esc(r.teacherName || "A teacher") + '</span> ' +
+            '<span class="ta-pill ok">Approved</span>' +
+            '<div class="meta">' + esc(r.className ? r.className + ' · ' : "") + esc(r.teacherEmail || "") + ' · access ends ' + esc(taFmtWhen(taTsMs(r.expiresAt))) + '</div>' +
+            '<div class="ta-row"><button type="button" class="ta-btn danger" data-ta-revoke="' + esc(r.id) + '">' + pic('lock') + ' Stop access now</button></div></div>'
+          ).join("") : '<p class="ta-note">Nobody can see your stats right now. Join a class above when your teacher shows their QR code.</p>') +
+          '</div>' +
+          (past.length ? '<div class="ta-box"><h3>' + pic('hourglass') + ' Past pairings</h3>' + past.map((r) =>
+            '<div class="ta-req"><span class="who">' + esc(r.teacherName || "A teacher") + '</span> ' +
+            '<span class="ta-pill off">' + esc(r.status === "approved" ? "Expired" : r.status) + '</span>' +
+            '<div class="meta">' + esc(r.className ? r.className + ' · ' : "") + esc(r.teacherEmail || "") + '</div></div>').join("") + '</div>' : "") +
+          '<p class="ta-msg" id="ta-msg" hidden></p>';
+        taBindRoleRow(root);
+        const joinBtn = $("ta-join-btn");
+        if (joinBtn) joinBtn.addEventListener("click", () => {
+          const input = $("ta-class-input");
+          taShowJoinPrompt(input ? input.value : "");
+        });
+        const classInput = $("ta-class-input");
+        if (classInput) classInput.addEventListener("keydown", (e) => { if (e.key === "Enter") taShowJoinPrompt(classInput.value); });
+        const scanBtn = $("ta-scan-btn");
+        if (scanBtn) scanBtn.addEventListener("click", taStartScan);
+        const scanStop = $("ta-scan-stop");
+        if (scanStop) scanStop.addEventListener("click", taStopScan);
+        root.querySelectorAll("[data-ta-approve]").forEach((b) => b.addEventListener("click", () =>
+          taDecide(b.getAttribute("data-ta-approve"), "approved")));
+        root.querySelectorAll("[data-ta-decline]").forEach((b) => b.addEventListener("click", () =>
+          taDecide(b.getAttribute("data-ta-decline"), "declined")));
+        root.querySelectorAll("[data-ta-revoke]").forEach((b) => b.addEventListener("click", () =>
+          taDecide(b.getAttribute("data-ta-revoke"), "revoked")));
+        // Arrived by scanning the class QR code? Show the join prompt.
+        if (taPendingJoinCode) taShowJoinPrompt(taPendingJoinCode);
+        // Keep approved teachers' snapshots fresh.
+        taRefreshSnapshots(false);
+      }
+
+      // ----- Joining a class (scan QR / type code -> student approves) -----
+      function taClearPendingJoin() {
+        taPendingJoinCode = "";
+        try {
+          if (TA().parseJoinHash(location.hash))
+            history.replaceState(null, "", location.pathname + location.search);
+        } catch (e) { /* hash cleanup is cosmetic */ }
+      }
+      async function taShowJoinPrompt(rawCode) {
+        const code = TA().parseJoinText(rawCode);
+        const box = $("ta-join-prompt");
+        if (!box) return;
+        if (!code) {
+          taMsg("That class code doesn&rsquo;t look complete — it&rsquo;s 6 letters and numbers, like K7M2PX.", "err");
+          return;
+        }
+        box.innerHTML = '<div class="ta-box"><p class="ta-note">Checking class code <b>' + esc(code) + '</b>…</p></div>';
+        try {
+          const snap = await getDoc(doc(db, "classCodes", code));
+          if (!snap.exists()) {
+            box.innerHTML = "";
+            taMsg("That code doesn&rsquo;t match a class. Check it with your teacher — they may have made a new code.", "err");
+            return;
+          }
+          const info = Object.assign({ code }, snap.data());
+          if (info.teacherUid === currentUser.uid) {
+            box.innerHTML = "";
+            taMsg("That&rsquo;s your own class code — students scan it to pair with you.", "err");
+            return;
+          }
+          taJoinInfo = info;
+          const durOpts = TA().DURATIONS.map((d) =>
+            '<option value="' + d.id + '"' + (d.id === "1w" ? " selected" : "") + '>' + esc(d.label) + '</option>').join("");
+          box.innerHTML =
+            '<div class="ta-box"><h3>' + pic('gradcap') + ' Join ' + esc(info.className || "this class") + '?</h3>' +
+            '<p class="ta-note"><b>' + esc(info.teacherName || "Your teacher") + '</b>' +
+            (info.teacherEmail ? ' (' + esc(info.teacherEmail) + ')' : "") +
+            ' will be able to see your read-only overview and stats — homework, due dates, streak, XP, focus time and Bee Garden progress. Never your note text, and they can&rsquo;t change anything.</p>' +
+            '<p class="ta-note">Only approve if this is really your teacher. <b>You</b> pick how long, and you can stop access anytime.</p>' +
+            '<div class="ta-row"><label class="ta-note" for="ta-join-dur">Let them look for:</label>' +
+            '<select class="ta-select" id="ta-join-dur">' + durOpts + '</select>' +
+            '<button type="button" class="ta-btn" id="ta-join-approve">' + pic('check') + ' Approve &amp; pair</button>' +
+            '<button type="button" class="ta-btn danger" id="ta-join-decline">' + pic('close') + ' Decline</button></div></div>';
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+          $("ta-join-approve").addEventListener("click", taPairWithClass);
+          $("ta-join-decline").addEventListener("click", () => {
+            taJoinInfo = null;
+            taClearPendingJoin();
+            box.innerHTML = "";
+            taMsg("Declined. Nothing was shared.", "ok");
+          });
+        } catch (e) {
+          box.innerHTML = "";
+          taMsg(taFriendlyErr(e), "err");
+        }
+      }
+      async function taPairWithClass() {
+        if (taBusy || !taJoinInfo) return;
+        taBusy = true;
+        const info = taJoinInfo;
+        try {
+          const sel = $("ta-join-dur");
+          const expiresMs = TA().expiryMs(Date.now(), sel ? sel.value : "1w");
+          const id = TA().requestId(info.teacherUid, currentUser.uid);
+          const existing = await getDoc(doc(db, "accessRequests", id));
+          if (existing.exists()) {
+            const r = existing.data();
+            if (r.status === "approved" && !TA().isExpired(taTsMs(r.expiresAt), Date.now()) &&
+                r.classId === info.classId) {
+              taClearPendingJoin(); taJoinInfo = null;
+              await renderTeacherAccess();
+              taMsg("You&rsquo;re already paired with <b>" + esc(info.className || "this class") +
+                "</b> until " + esc(taFmtWhen(taTsMs(r.expiresAt))) + ".", "ok");
+              taBusy = false; return;
+            }
+          }
+          await setDoc(doc(db, "accessRequests", id), {
+            teacherUid: info.teacherUid,
+            studentUid: currentUser.uid,
+            studentName: currentUser.displayName || "Student",
+            teacherName: info.teacherName || "Teacher",
+            teacherEmail: info.teacherEmail || "",
+            classId: info.classId,
+            className: info.className || "",
+            status: "approved",
+            requestedAt: serverTimestamp(),
+            decidedAt: serverTimestamp(),
+            expiresAt: Timestamp.fromMillis(expiresMs)
+          });
+          await taWriteSnapshot(info.teacherUid, expiresMs);
+          taClearPendingJoin(); taJoinInfo = null;
+          await renderTeacherAccess();
+          taMsg("Paired with <b>" + esc(info.className || "your class") + "</b>! " +
+            esc(info.teacherName || "Your teacher") + " can see your overview until " +
+            esc(taFmtWhen(expiresMs)) + " — you can stop access anytime below.", "ok");
+        } catch (e) { taMsg(taFriendlyErr(e), "err"); }
+        taBusy = false;
+      }
+
+      // In-app QR scanning where the browser supports it (BarcodeDetector).
+      // Everywhere else, the phone camera app + typed code still work.
+      function taCanScan() {
+        return typeof window !== "undefined" && "BarcodeDetector" in window &&
+          !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+      }
+      function taStopScan() {
+        if (taScanStream) {
+          taScanStream.getTracks().forEach((t) => t.stop());
+          taScanStream = null;
+        }
+        const box = $("ta-scan-box");
+        if (box) box.hidden = true;
+      }
+      async function taStartScan() {
+        const box = $("ta-scan-box");
+        const video = $("ta-scan-video");
+        if (!box || !video) return;
+        try {
+          const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+          taScanStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" }, audio: false
+          });
+          video.srcObject = taScanStream;
+          box.hidden = false;
+          await video.play();
+          const tick = async () => {
+            if (!taScanStream) return;
+            try {
+              const codes = await detector.detect(video);
+              for (const c of codes || []) {
+                const code = TA().parseJoinText(c.rawValue || "");
+                if (code) {
+                  taStopScan();
+                  const input = $("ta-class-input");
+                  if (input) input.value = code;
+                  taShowJoinPrompt(code);
+                  return;
+                }
+              }
+            } catch (e) { /* keep looking */ }
+            if (taScanStream) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        } catch (e) {
+          taStopScan();
+          taMsg("The camera couldn&rsquo;t start here. Your phone&rsquo;s camera app can scan the QR code, or type the class code above.", "err");
+        }
+      }
+      async function taDecide(reqId, status) {
+        if (taBusy) return; taBusy = true;
+        try {
+          const ref = doc(db, "accessRequests", reqId);
+          const snap = await getDoc(ref);
+          if (!snap.exists()) throw new Error("gone");
+          const r = snap.data();
+          if (status === "approved") {
+            const sel = $("ta-dur-" + reqId);
+            const expiresMs = TA().expiryMs(Date.now(), sel ? sel.value : "1w");
+            await updateDoc(ref, {
+              status: "approved",
+              expiresAt: Timestamp.fromMillis(expiresMs),
+              decidedAt: serverTimestamp()
+            });
+            await taWriteSnapshot(r.teacherUid, expiresMs);
+          } else {
+            await updateDoc(ref, { status, decidedAt: serverTimestamp() });
+            if (status === "revoked") {
+              try { await deleteDoc(doc(db, "sharedViews", TA().viewId(currentUser.uid, r.teacherUid))); } catch (e) { /* already gone */ }
+            }
+          }
+          await renderTeacherAccess();
+          taMsg(status === "approved" ? "Approved — they can see your overview until the time you picked runs out."
+            : status === "revoked" ? "Access stopped. They can&rsquo;t see your stats anymore."
+            : "Declined. Nothing was shared.", "ok");
+        } catch (e) { taMsg(taFriendlyErr(e), "err"); }
+        taBusy = false;
+      }
+      function taCurrentSnapshot() {
+        const xp = (typeof window.calcXP === "function") ? window.calcXP() : 0;
+        const li = (typeof window.levelInfo === "function") ? window.levelInfo(xp) : { lvl: 1, name: "" };
+        return TA().buildSnapshot({
+          studentName: currentUser.displayName || "Student",
+          nowMs: Date.now(),
+          todayISO: (typeof window.todayISO === "function") ? window.todayISO() : "",
+          homework: window.state ? window.state.homework : [],
+          todos: window.state ? window.state.todos : [],
+          events: window.state ? window.state.events : [],
+          goals: window.state ? window.state.goals : [],
+          notesCount: window.state && window.state.notes ? window.state.notes.length : 0,
+          focusLog: window.focusLog || {},
+          streakDays: window.streakDays || 0,
+          xp, level: li.lvl, levelName: li.name,
+          garden: window.garden || {}
+        });
+      }
+      async function taWriteSnapshot(teacherUid, expiresMs) {
+        await setDoc(doc(db, "sharedViews", TA().viewId(currentUser.uid, teacherUid)), {
+          studentUid: currentUser.uid,
+          teacherUid,
+          expiresAt: Timestamp.fromMillis(expiresMs),
+          updatedAt: serverTimestamp(),
+          snapshot: taCurrentSnapshot()
+        });
+      }
+      async function taRefreshSnapshots(force) {
+        if (mode !== "in" || !currentUser || myRole !== "student" || !taGrants.length) return;
+        const snap = taCurrentSnapshot();
+        const h = JSON.stringify(snap);
+        if (!force && h === taSnapshotHash) return;
+        taSnapshotHash = h;
+        for (const g of taGrants) {
+          try { await taWriteSnapshot(g.teacherUid, taTsMs(g.expiresAt)); } catch (e) { /* retry next sync */ }
+        }
+      }
+      async function taLoadGrants() {
+        if (mode !== "in" || !currentUser || myRole !== "student") { taGrants = []; return; }
+        try {
+          const reqs = await taMyRequests("studentUid");
+          const now = Date.now();
+          taGrants = reqs.filter((r) => r.status === "approved" && !TA().isExpired(taTsMs(r.expiresAt), now));
+          taRefreshSnapshots(true);
+        } catch (e) { taGrants = []; }
+      }
+
+      // ----- Teacher side: classes, QR codes, roster -----
+      function taQrSvg(text) {
+        try {
+          const qr = window.__duebeeQR(0, "M");
+          qr.addData(text);
+          qr.make();
+          return qr.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+        } catch (e) {
+          return '<p class="ta-note">' + esc(text) + '</p>';
+        }
+      }
+      function taJoinLink(code) {
+        return TA().joinUrl(code, location.origin);
+      }
+      async function taMyClasses() {
+        const q = query(collection(db, "classes"), where("teacherUid", "==", currentUser.uid));
+        const snap = await getDocs(q);
+        const out = [];
+        snap.forEach((d) => out.push(Object.assign({ id: d.id }, d.data())));
+        out.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+        return out;
+      }
+      async function taFreshClassCode() {
+        for (let tries = 0; tries < 8; tries++) {
+          const code = TA().genCode();
+          const clash = await getDoc(doc(db, "classCodes", code));
+          if (!clash.exists()) return code;
+        }
+        throw new Error("code-collision");
+      }
+      function taClassCodeDoc(cls, code) {
+        return {
+          classId: cls.id,
+          teacherUid: currentUser.uid,
+          className: cls.name || "",
+          teacherName: currentUser.displayName || "Teacher",
+          teacherEmail: currentUser.email || "",
+          createdAt: serverTimestamp()
+        };
+      }
+      async function taRenderTeacher(root) {
+        const classes = await taMyClasses();
+        const reqs = await taMyRequests("teacherUid");
+        const now = Date.now();
+        taClassesCache = {};
+        classes.forEach((c) => { taClassesCache[c.id] = c; });
+        const classBoxes = [];
+        for (const cls of classes) {
+          const link = taJoinLink(cls.code);
+          const roster = reqs.filter((r) => r.classId === cls.id);
+          const activeCount = roster.filter((r) =>
+            r.status === "approved" && !TA().isExpired(taTsMs(r.expiresAt), now)).length;
+          let rosterHtml = "";
+          if (!roster.length) {
+            rosterHtml = '<p class="ta-note">No students paired yet. Show the QR code and students scan it to join — each student approves and picks how long you can look.</p>';
+          } else {
+            const parts = [];
+            for (const r of roster) {
+              const expired = r.status === "approved" && TA().isExpired(taTsMs(r.expiresAt), now);
+              if (r.status === "approved" && !expired) {
+                parts.push(await taTeacherOverview(r));
+              } else {
+                const label = r.status === "pending" ? "Waiting for the student to decide"
+                  : expired ? "Access expired — the student can scan again to re-pair"
+                  : r.status === "declined" ? "The student declined"
+                  : "The student stopped access";
+                const pill = r.status === "pending" ? "wait" : "off";
+                parts.push('<div class="ta-req"><span class="who">' + pic('backpack') + ' ' +
+                  esc(r.studentName || "Student") + '</span> <span class="ta-pill ' + pill + '">' +
+                  esc(label) + '</span></div>');
+              }
+            }
+            rosterHtml = parts.join("");
+          }
+          classBoxes.push(
+            '<div class="ta-box"><div class="ta-class-head"><h3>' + pic('gradcap') + ' ' + esc(cls.name || "My class") + '</h3>' +
+            '<span class="ta-pill ok">' + activeCount + ' paired</span></div>' +
+            '<p class="ta-note">Students scan this QR code with their phone camera to pair with your class. It only contains the join link and class code — no personal data.</p>' +
+            '<div class="ta-qr">' + taQrSvg(link) +
+            '<div class="ta-code" style="margin:.5rem 0 0">' + esc(cls.code) + '</div>' +
+            '<div class="ta-join-link">' + esc(link) + '</div></div>' +
+            '<div class="ta-row">' +
+            '<button type="button" class="ta-btn" data-ta-bigqr="' + esc(cls.id) + '">' + pic('expand') + ' Show big QR</button>' +
+            '<button type="button" class="ta-btn ghost" data-ta-printqr="' + esc(cls.id) + '">' + pic('clipboard') + ' Print QR poster</button>' +
+            '<button type="button" class="ta-btn ghost" data-ta-copylink="' + esc(cls.id) + '">' + pic('key') + ' Copy join link</button>' +
+            '<button type="button" class="ta-btn ghost" data-ta-regenclass="' + esc(cls.id) + '">' + pic('refresh') + ' Make a new code</button>' +
+            '</div>' +
+            '<div class="ta-roster"><h3>' + pic('eyes') + ' Class roster (' + roster.length + ')</h3>' + rosterHtml + '</div></div>');
+        }
+        const legacy = reqs.filter((r) => !r.classId);
+        let legacyHtml = "";
+        if (legacy.length) {
+          const parts = [];
+          for (const r of legacy) {
+            const expired = r.status === "approved" && TA().isExpired(taTsMs(r.expiresAt), now);
+            if (r.status === "approved" && !expired) parts.push(await taTeacherOverview(r));
+            else parts.push('<div class="ta-req"><span class="ta-pill ' +
+              (r.status === "pending" ? "wait" : "off") + '">' +
+              esc(r.status === "pending" ? "Waiting for the student to decide" : expired ? "Access expired" : "Not paired") +
+              '</span><div class="meta">Request sent ' + esc(taFmtWhen(taTsMs(r.requestedAt))) + '</div></div>');
+          }
+          legacyHtml = '<div class="ta-box"><h3>' + pic('inbox') + ' Earlier pairings</h3>' + parts.join("") + '</div>';
+        }
+        root.innerHTML = taRoleRow() +
+          '<div class="ta-box"><h3>' + pic('qr') + ' Make a class</h3>' +
+          '<p class="ta-note">Name your class and DueBee makes a class code and QR code for the whole class. Students scan it to pair — each student approves and chooses how long you can see their read-only overview and stats. You can&rsquo;t change anything, and you never see their note text.</p>' +
+          '<div class="ta-row"><input class="ta-input ta-name-input" id="ta-class-name" maxlength="60" placeholder="Ms. Lee&rsquo;s Math 7" aria-label="Class name" autocomplete="off" />' +
+          '<button type="button" class="ta-btn" id="ta-create-class">' + pic('gradcap') + ' Create class + QR</button></div></div>' +
+          (classes.length ? classBoxes.join("") :
+            '<div class="ta-box"><p class="ta-note">No classes yet. Create your first class above, then show or print its QR code for your students.</p></div>') +
+          legacyHtml +
+          '<p class="ta-msg" id="ta-msg" hidden></p>';
+        taBindRoleRow(root);
+        const createBtn = $("ta-create-class");
+        if (createBtn) createBtn.addEventListener("click", taCreateClass);
+        const nameInput = $("ta-class-name");
+        if (nameInput) nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") taCreateClass(); });
+        root.querySelectorAll("[data-ta-bigqr]").forEach((b) => b.addEventListener("click", () =>
+          taShowBigQr(b.getAttribute("data-ta-bigqr"))));
+        root.querySelectorAll("[data-ta-printqr]").forEach((b) => b.addEventListener("click", () =>
+          taPrintQr(b.getAttribute("data-ta-printqr"))));
+        root.querySelectorAll("[data-ta-copylink]").forEach((b) => b.addEventListener("click", () =>
+          taCopyJoinLink(b.getAttribute("data-ta-copylink"))));
+        root.querySelectorAll("[data-ta-regenclass]").forEach((b) => b.addEventListener("click", () =>
+          taRegenClassCode(b.getAttribute("data-ta-regenclass"))));
+        root.querySelectorAll("[data-ta-refresh]").forEach((b) =>
+          b.addEventListener("click", renderTeacherAccess));
+      }
+      async function taCreateClass() {
+        if (taBusy) return;
+        const input = $("ta-class-name");
+        const name = TA().cleanClassName(input ? input.value : "");
+        if (!name) { taMsg("Give your class a name first — like <b>Ms. Lee&rsquo;s Math 7</b>.", "err"); return; }
+        taBusy = true;
+        try {
+          const code = await taFreshClassCode();
+          const classRef = doc(collection(db, "classes"));
+          const cls = { id: classRef.id, name, code };
+          await setDoc(classRef, {
+            teacherUid: currentUser.uid,
+            teacherName: currentUser.displayName || "Teacher",
+            teacherEmail: currentUser.email || "",
+            name, code,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          await setDoc(doc(db, "classCodes", code), taClassCodeDoc(cls, code));
+          await renderTeacherAccess();
+          taMsg("Class <b>" + esc(name) + "</b> is ready! Show the QR code to your students — they scan it to pair.", "ok");
+        } catch (e) { taMsg(taFriendlyErr(e), "err"); }
+        taBusy = false;
+      }
+      async function taRegenClassCode(classId) {
+        if (taBusy) return;
+        const cls = taClassesCache[classId];
+        if (!cls) return;
+        taBusy = true;
+        try {
+          const code = await taFreshClassCode();
+          await setDoc(doc(db, "classCodes", code), taClassCodeDoc(cls, code));
+          await updateDoc(doc(db, "classes", classId), { code, updatedAt: serverTimestamp() });
+          try { await deleteDoc(doc(db, "classCodes", cls.code)); } catch (e) { /* old code cleanup is best-effort */ }
+          await renderTeacherAccess();
+          taMsg("New class code made. The old QR code and code no longer work — students who already paired stay paired.", "ok");
+        } catch (e) { taMsg(taFriendlyErr(e), "err"); }
+        taBusy = false;
+      }
+      async function taCopyJoinLink(classId) {
+        const cls = taClassesCache[classId];
+        if (!cls) return;
+        const link = taJoinLink(cls.code);
+        try { await navigator.clipboard.writeText(link); taMsg("Join link copied — share it with your class.", "ok"); }
+        catch (e) { taMsg("Your join link is <b>" + esc(link) + "</b>", "ok"); }
+      }
+      function taShowBigQr(classId) {
+        const cls = taClassesCache[classId];
+        if (!cls) return;
+        const overlay = document.createElement("div");
+        overlay.className = "ta-qr-overlay";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-label", "Class QR code, big");
+        overlay.innerHTML =
+          '<div class="ta-qr-card"><h3>' + pic('gradcap') + ' ' + esc(cls.name || "My class") + '</h3>' +
+          '<p class="ta-note">Scan with your phone camera to pair with your teacher in DueBee.</p>' +
+          '<div class="ta-qr">' + taQrSvg(taJoinLink(cls.code)) + '</div>' +
+          '<div class="ta-code">' + esc(cls.code) + '</div>' +
+          '<p class="ta-note">No camera? Open DueBee, tap Teacher Access, and type the class code.</p>' +
+          '<div class="ta-row" style="justify-content:center"><button type="button" class="ta-btn" id="ta-qr-close">' +
+          pic('close') + ' Close</button></div></div>';
+        document.body.appendChild(overlay);
+        const close = () => overlay.remove();
+        overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+        overlay.querySelector("#ta-qr-close").addEventListener("click", close);
+      }
+      function taPrintQr(classId) {
+        const cls = taClassesCache[classId];
+        if (!cls) return;
+        const link = taJoinLink(cls.code);
+        const html = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>" +
+          esc(cls.name || "DueBee class") + " — DueBee QR</title>" +
+          "<style>body{font-family:Verdana,sans-serif;text-align:center;color:#38260A;padding:2rem}" +
+          "h1{font-size:2.2rem;margin:.4rem 0}.qr{max-width:26rem;margin:1rem auto}.qr svg{width:100%;height:auto}" +
+          ".code{font-size:2.6rem;font-weight:900;letter-spacing:.35em;border:3px dashed #D9930D;border-radius:1rem;" +
+          "display:inline-block;padding:.5rem 1.4rem}p{font-size:1.1rem;font-weight:700;color:#6B5B33}</style></head><body>" +
+          "<h1>" + esc(cls.name || "My class") + "</h1>" +
+          "<p>Scan with your phone camera to pair with your teacher in DueBee.<br>" +
+          "You choose how long they can see your overview and stats.</p>" +
+          "<div class=\"qr\">" + taQrSvg(link) + "</div>" +
+          "<div class=\"code\">" + esc(cls.code) + "</div>" +
+          "<p>No camera? Open DueBee, tap Teacher Access, and type the class code.<br>" + esc(link) + "</p>" +
+          "<script>window.onload=function(){window.print();};<\/script></body></html>";
+        const win = window.open("", "_blank");
+        if (!win) { taMsg("Your browser blocked the print window. Use <b>Show big QR</b> instead, or allow pop-ups and try again.", "err"); return; }
+        win.document.write(html);
+        win.document.close();
+      }
+
+      async function taTeacherOverview(r) {
+        let snap = null;
+        try {
+          const docSnap = await getDoc(doc(db, "sharedViews", TA().viewId(r.studentUid, currentUser.uid)));
+          if (docSnap.exists()) snap = docSnap.data().snapshot;
+        } catch (e) { snap = null; }
+        if (!snap) {
+          return '<div class="ta-req"><span class="ta-pill wait">Approved</span>' +
+            '<div class="meta">Access ends ' + esc(taFmtWhen(taTsMs(r.expiresAt))) +
+            '. The overview appears after the student next opens DueBee.</div>' +
+            '<div class="ta-row"><button type="button" class="ta-btn ghost" data-ta-refresh="1">' + pic('refresh') + ' Check again</button></div></div>';
+        }
+        const today = (typeof window.todayISO === "function") ? window.todayISO() : "";
+        const hwRows = (snap.homework || []).map((h) => {
+          const over = !h.done && today && h.dueDate < today;
+          return '<li>' + pic(h.done ? 'check-badge' : over ? 'warning' : 'hourglass') +
+            '<span><b>' + esc(h.subject) + ':</b> ' + esc(h.title) + '</span>' +
+            '<span class="due' + (over ? ' over' : '') + '">' + (h.done ? 'Done · ' : over ? 'Overdue · ' : 'Due ') + esc(h.dueDate) + '</span></li>';
+        }).join("");
+        const maxMin = Math.max(1, ...(snap.focusLast7 || []).map((d) => d.minutes));
+        const bars = (snap.focusLast7 || []).map((d) =>
+          '<div class="ta-bar"><span>' + d.minutes + 'm</span><div class="fill" style="height:' +
+          Math.max(3, Math.round(d.minutes / maxMin * 56)) + 'px"></div><span>' +
+          esc(new Date(d.date + "T12:00:00").toLocaleDateString(undefined, { weekday: "narrow" })) + '</span></div>').join("");
+        const g = snap.garden || {};
+        return '<div class="ta-req"><span class="who">' + pic('backpack') + ' ' + esc(snap.studentName) + '</span> ' +
+          '<span class="ta-pill ok">Approved until ' + esc(taFmtWhen(taTsMs(r.expiresAt))) + '</span>' +
+          '<div class="meta">Read-only overview · updated ' + esc(taFmtWhen(snap.generatedAtMs)) + '</div>' +
+          '<div class="ta-stats">' +
+          '<div class="ta-stat"><div class="num">' + snap.homeworkPct + '%</div><div class="lab">Homework done</div></div>' +
+          '<div class="ta-stat"><div class="num">' + snap.homeworkOpen + '</div><div class="lab">Still to do</div></div>' +
+          '<div class="ta-stat"><div class="num">' + snap.overdueCount + '</div><div class="lab">Overdue</div></div>' +
+          '<div class="ta-stat"><div class="num">' + snap.dueSoonCount + '</div><div class="lab">Due in 3 days</div></div>' +
+          '<div class="ta-stat"><div class="num">' + pic('flame') + ' ' + snap.streakDays + '</div><div class="lab">Day streak</div></div>' +
+          '<div class="ta-stat"><div class="num">' + snap.xp + ' XP</div><div class="lab">Level ' + snap.level + ' ' + esc(snap.levelName) + '</div></div>' +
+          '<div class="ta-stat"><div class="num">' + snap.focusTotalMinutes + 'm</div><div class="lab">Focus total</div></div>' +
+          '<div class="ta-stat"><div class="num">' + snap.focusTodayMinutes + 'm</div><div class="lab">Focus today</div></div>' +
+          '</div>' +
+          '<h3>' + pic('book') + ' Homework</h3><ul class="ta-hw">' + (hwRows || '<li>No homework yet.</li>') + '</ul>' +
+          '<h3>' + pic('chart') + ' Focus minutes — last 7 days</h3><div class="ta-bars">' + bars + '</div>' +
+          '<h3>' + pic('target') + ' Weekly goals</h3><ul class="ta-hw">' +
+          ((snap.goals || []).map((x) => '<li>' + pic('target') + '<span>' + esc(x.text) + '</span><span class="due">' + x.progress + ' / ' + x.target + '</span></li>').join("") || '<li>No goals set.</li>') + '</ul>' +
+          '<h3>' + pic('calendar') + ' Coming up</h3><ul class="ta-hw">' +
+          ((snap.upcomingEvents || []).map((e) => '<li>' + pic('calendar') + '<span><b>' + esc(e.kind) + ':</b> ' + esc(e.title) + '</span><span class="due">' + esc(e.date) + '</span></li>').join("") || '<li>Nothing coming up.</li>') + '</ul>' +
+          '<h3>' + pic('flower') + ' Bee Garden</h3>' +
+          '<div class="ta-stats">' +
+          '<div class="ta-stat"><div class="num">' + g.flowers + '</div><div class="lab">Flowers bloomed</div></div>' +
+          '<div class="ta-stat"><div class="num">' + g.bees + '</div><div class="lab">Bees</div></div>' +
+          '<div class="ta-stat"><div class="num">' + g.honey + '</div><div class="lab">Honey</div></div>' +
+          '<div class="ta-stat"><div class="num">' + g.pollen + '</div><div class="lab">Pollen</div></div>' +
+          '<div class="ta-stat"><div class="num">Tier ' + g.hiveTier + '</div><div class="lab">Hive</div></div>' +
+          '<div class="ta-stat"><div class="num">Lv ' + g.treeLevel + '</div><div class="lab">Giant tree</div></div>' +
+          '</div>' +
+          '<p class="ta-note">To-dos done: ' + snap.todosDone + ' of ' + snap.todosTotal +
+          ' · Notes written: ' + snap.notesCount + ' (note text stays private)' +
+          ' · Best streak: ' + g.bestStreak + ' days · Garden completions: ' + g.completions + '</p>' +
+          ((snap.recentActivity || []).length
+            ? '<h3>' + pic('sparkles') + ' Recent activity</h3><ul class="ta-hw">' +
+              snap.recentActivity.map((a) => '<li>' + pic('check') + '<span>' + esc(a.label) + '</span><span class="due">' + esc(a.date) + '</span></li>').join("") + '</ul>'
+            : '') +
+          '<div class="ta-row"><button type="button" class="ta-btn ghost" data-ta-refresh="1">' + pic('refresh') + ' Refresh overview</button></div></div>';
+      }
 
       // ----- Auth state
       onAuthStateChanged(auth, async (user) => {
         if (!user) {
           const wasIn = (mode === "in" || mode === "in-offline");
           currentUser = null; mode = "out"; dirty = false; lastHash = "";
+          myRole = "student"; taGrants = []; taSnapshotHash = ""; taJoinInfo = null; taClassesCache = {}; taStopScan();
           if (wasIn) applyState(clone(seedSnapshot)); // never leave the last student's data on screen
           showForms(); updateChip();
           return;
@@ -11335,7 +12300,16 @@ body.garden-zoomed .askbee-fab,body.garden-zoomed #askbee-panel{display:none!imp
             await saveNow();
           }
           mode = "in";
+          try {
+            const prof = await getDoc(doc(db, "users", user.uid));
+            const r = prof.exists() ? prof.data().role : null;
+            if (r === "teacher" || r === "student") myRole = r;
+          } catch (e) { /* existing accounts default to student */ }
           hideGate(); updateChip();
+          taLoadGrants();
+          renderTeacherAccess();
+          if ((myRole === "teacher" || taPendingJoinCode) && typeof window.showView === "function")
+            window.showView("teacher-access");
           // Signed in and auto-update on? Quietly check Canvas (the
           // 6-hour rule inside decides whether it is actually due).
           if (typeof window.__duebeeCanvasAutoCheck === "function") window.__duebeeCanvasAutoCheck(false);
